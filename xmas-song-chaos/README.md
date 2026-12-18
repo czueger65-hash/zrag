@@ -16,7 +16,7 @@ Browser-Spiel: Eine Blaskapelle mit fünf Musikern und zwei Sängern musiziert g
 | 6 | Ruedi | Trommel | Rhythmus mit Wirbel am Liedende |
 | 7 | Bruno | Gesang (Bariton) | Melodie eine Oktave tiefer |
 
-Die Stimmen singen den echten (gemeinfreien) Liedtext: „Stille Nacht“ und „O Tannenbaum“ auf Deutsch, die übrigen Lieder auf Englisch. Der Text läuft unter der Bühne mit, das aktuelle Wort ist hervorgehoben.
+Die Stimmen singen den echten (gemeinfreien) Liedtext: „Stille Nacht“, „O Tannenbaum“ und „Ihr Kinderlein kommet“ auf Deutsch, die übrigen Lieder auf Englisch. Der Text läuft unter der Bühne mit, das aktuelle Wort ist hervorgehoben.
 
 ### Gesang neu rendern
 
@@ -34,7 +34,9 @@ Im Spiel wird jede Silbe einzeln aus der Spur abgespielt, deshalb funktionieren 
 
 ## Lieder
 
-Jingle Bells · Stille Nacht · O Tannenbaum · We Wish You a Merry Christmas · Deck the Halls · Joy to the World (alle gemeinfrei, Endlosschleife).
+Jingle Bells · Stille Nacht · O Tannenbaum · We Wish You a Merry Christmas · Deck the Halls · Joy to the World · Ihr Kinderlein kommet (alle gemeinfrei, Endlosschleife). „Ihr Kinderlein kommet“ folgt der gemeinfreien Notenfassung der Musikpiraten (Melodie J. A. P. Schulz 1794, Text C. von Schmid 1798).
+
+Urheberrechtlich geschützte Lieder (z. B. „White Christmas“, „Last Christmas“) werden bewusst nicht aufgenommen.
 
 ## Modi
 
