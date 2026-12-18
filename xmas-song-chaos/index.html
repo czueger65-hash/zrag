@@ -147,7 +147,7 @@ footer p{margin:4px 0}
 
 <footer class="band"><div class="wrap">
   <p>Alle sechs Melodien sind gemeinfrei; Arrangement und Klänge entstehen live im Browser.</p>
-  <p>Xmas Song Chaos · Version 1.0 · 18.12.2026 · © Chrizzz</p>
+  <p>Xmas Song Chaos · Version 1.01 · 18.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -254,6 +254,29 @@ SONGS.forEach((s, idx) => {
 /* ---------- Audio ---------- */
 let ctx = null, master, revIn, noise, sg = null, bus = {};
 const VOL = {fl:.75, tp:.85, su:1, tb:.8, dr:.85};
+/* Ton freischalten: muss direkt im Klick passieren. iPhone/iPad: Wiedergabe-Sitzung statt
+   "Umgebungston", damit der Stummschalter Web Audio nicht stumm schaltet. */
+let silentEl = null;
+function silentWav(){
+  const n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([b], {type:'audio/wav'}));
+}
+function unlockAudio(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try {
+    if (!silentEl) { silentEl = new Audio(silentWav()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); }
+    const pr = silentEl.play(); if (pr && pr.catch) pr.catch(() => {});
+  } catch (e) {}
+  initAudio();
+  if (ctx.state !== 'running') { const pr = ctx.resume(); if (pr && pr.catch) pr.catch(() => {}); }
+  try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch (e) {}
+  setTimeout(() => {
+    if (ctx && ctx.state !== 'running') $('nowB').textContent = 'Ton blockiert – bitte nochmals auf „Abspielen“ tippen';
+  }, 800);
+}
+addEventListener('pointerdown', () => { if (ctx && ctx.state !== 'running') unlockAudio(); }, true);
 function initAudio(){
   if (ctx) return;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -446,8 +469,7 @@ function tick(){
   }
 }
 function start(){
-  initAudio();
-  if (ctx.state === 'suspended') ctx.resume();
+  unlockAudio();
   stop(true);
   newBuses();
   pos = -cur.pickup; aP = pos; aT = ctx.currentTime + .12; tempoChaos = 1; tempoUntil = -1;
@@ -457,6 +479,7 @@ function start(){
 }
 function stop(quiet){
   playing = false; clearInterval(timer); nq.length = 0;
+  if (!quiet && silentEl) setTimeout(() => { if (!playing) silentEl.pause(); }, 2500);
   if (sg && ctx) { sg.gain.setTargetAtTime(0, ctx.currentTime, .03); }
   if (!quiet) { $('play').textContent = 'Abspielen'; $('play').setAttribute('aria-pressed', 'false'); $('nowB').textContent = 'Angehalten'; }
 }
@@ -683,7 +706,7 @@ function accuse(i){
   const ok = i === Q.culprit, c = M[Q.culprit];
   if (ok) hits++;
   stop();
-  initAudio(); const t = ctx.currentTime + .08, out = fxOut();
+  unlockAudio(); const t = ctx.currentTime + .08, out = fxOut();
   if (ok) {
     [[60, 'tb'], [64, 'tp'], [67, 'tp'], [72, 'fl'], [79, 'fl'], [36, 'su']].forEach(([m, k]) => tone(k, m, t, 1.1, 1, out));
     tone('dr', 0, t, .2, 1, out); tone('cym', 0, t, 1, 1, out);
