@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xmas Song Chaos</title>
+<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel spielt gemeinfreie Weihnachtslieder auf einer verschneiten Bühne. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c2a21;--panel:#123a2e;--line:#22543f;--ink:#f3f7f1;--mut:#b9cdc2;--red:#d62839;--red2:#a3161f;--snow:#e8f1ff;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding-top:18px;padding-bottom:6px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
+h1{font:700 clamp(36px,6vw,52px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0;color:var(--snow)}
+.lead{margin:4px 0 0;color:var(--mut);max-width:62ch}
+.tabs{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:999px}
+.tabs button{border:0;background:none;color:var(--mut);font:800 16px Nunito,sans-serif;padding:10px 18px;border-radius:999px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.stage{margin-top:12px;border-radius:18px;overflow:hidden;background:#0f1d3b;box-shadow:0 10px 0 #081d17}
+.stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.mus{cursor:pointer}
+.mus:focus{outline:none}
+.mus:focus-visible .hit{stroke:var(--snow);stroke-width:4;stroke-dasharray:8 6}
+.mus.muted .bob{opacity:.35}
+.nowbar{display:flex;align-items:center;gap:14px;background:var(--panel);padding:12px 14px;border-radius:0 0 18px 18px;margin-top:-8px;padding-top:20px}
+.play{border:0;background:var(--red);color:#fff;font:800 17px Nunito,sans-serif;border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;flex:none}
+.play[aria-pressed=true]{background:var(--snow);color:#14231d}
+.now{flex:1}
+.now b{display:block;font-size:18px;line-height:1.2}
+.now span{color:var(--mut);font-size:14px}
+.prog{height:6px;border-radius:3px;background:#0b2a20;margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold)}
+main{padding-bottom:28px}
+.panel{background:var(--panel);border-radius:18px;padding:16px;margin-top:14px}
+.panel h2{font:800 18px Nunito,sans-serif;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.btn{border:2px solid var(--line);background:#0e3125;color:var(--ink);font:700 15px Nunito,sans-serif;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--snow);color:#14231d;border-color:var(--snow)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.chip:focus-visible,.btn:focus-visible,.play:focus-visible,.tabs button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sl{display:grid;grid-template-columns:auto minmax(120px,240px) 4.5em;gap:10px;align-items:center;font-weight:700}
+.sl output{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--red);height:44px;width:100%}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+#log{list-style:none;margin:0;padding:0;font-size:15px;color:var(--mut)}
+#log li{padding:5px 0;border-top:1px solid var(--line)}
+#log li:first-child{color:var(--ink);border-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.card{background:var(--panel);border-radius:16px;padding:12px;display:grid;gap:8px;border-top:6px solid var(--c)}
+.card h3{margin:0;font-size:18px;line-height:1.2}
+.card small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.card .btn{width:100%;padding:0 10px}
+.card .btn[aria-pressed=true]{background:#081d17;border-color:var(--snow)}
+select{width:100%;min-height:44px;font:16px Nunito,sans-serif;background:#0e3125;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:0 10px}
+.card label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+body[data-mode=k] .qOnly,body[data-mode=q] .kOnly{display:none!important}
+.score{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.score b{font:700 44px/1 "Mountains of Christmas",Georgia,serif;color:var(--gold)}
+.score span{color:var(--mut)}
+#qmsg{font-size:17px;margin:12px 0 0;min-height:3em}
+#qmsg.ok{color:#9fe3b9}#qmsg.no{color:#ffb3b9}
+.keys{color:var(--mut);font-size:14px;margin:10px 0 0}
+footer{color:var(--mut);font-size:13px;padding-bottom:24px}
+footer p{margin:4px 0}
+/* Bühne */
+.fl{animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-30px)}to{transform:translate(40px,600px)}}
+.lt{animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
+.puff{font:700 30px Nunito,sans-serif;animation:puff 1.3s ease-out forwards;pointer-events:none}
+@keyframes puff{from{transform:translate(0,0);opacity:1}to{transform:translate(26px,-80px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fl,.lt,.puff{animation:none}.fl{display:none}.puff{opacity:0}}
+</style>
+</head>
+<body data-mode="k">
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>Xmas Song Chaos</h1>
+    <p class="lead">Die Blaskapelle spielt Weihnachtslieder. Tippe auf einen Musiker, um ihn stummzuschalten, stifte Unfug – oder errate, wer falsch spielt.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Spielmodus">
+    <button id="tabK" role="tab" aria-selected="true">Konzert</button>
+    <button id="tabQ" role="tab" aria-selected="false">Wer spielt falsch?</button>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section class="stage" aria-label="Bühne mit der Blaskapelle">
+    <svg id="stage" viewBox="0 0 1000 560" role="img" aria-label="Fünf Musiker auf einer verschneiten Weihnachtsbühne"></svg>
+  </section>
+  <div class="nowbar">
+    <button id="play" class="play" aria-pressed="false">Abspielen</button>
+    <div class="now"><b id="nowT">Jingle Bells</b><span id="nowB">Bereit</span><div class="prog"><i id="progI"></i></div></div>
+  </div>
+
+  <section class="panel kOnly">
+    <div class="grid2">
+      <div>
+        <h2>Lied</h2>
+        <div class="chips" id="songs"></div>
+        <div class="row" style="margin-top:14px">
+          <label class="sl" for="tempo">Tempo <input id="tempo" type="range" min="50" max="150" step="5" value="100"><output id="tempoO">100 %</output></label>
+          <label class="sl" for="chaos">Chaos-Automatik <input id="chaos" type="range" min="0" max="100" step="5" value="30"><output id="chaosO">30 %</output></label>
+        </div>
+        <div class="row" style="margin-top:8px"><button id="order" class="btn">Alle zur Ordnung!</button><button id="mayhem" class="btn red">Totales Chaos</button></div>
+      </div>
+      <div>
+        <h2>Was gerade passiert</h2>
+        <ol id="log" aria-live="polite"><li>Die Kapelle stimmt die Instrumente.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel qOnly">
+    <div class="grid2">
+      <div>
+        <h2>Wer spielt falsch?</h2>
+        <p style="margin:0 0 10px;color:var(--mut)">Ein Musiker sabotiert das Lied. Hört genau hin, schaltet Verdächtige stumm und tippt dann auf den Schuldigen.</p>
+        <div class="row">
+          <div class="chips" id="levels" role="group" aria-label="Niveau">
+            <button class="chip" id="lv0" aria-pressed="false">Einfach</button>
+            <button class="chip" id="lv1" aria-pressed="true">Mittel</button>
+            <button class="chip" id="lv2" aria-pressed="false">Hart</button>
+          </div>
+          <button id="round" class="btn red">Neue Runde</button>
+        </div>
+        <p id="qmsg" aria-live="polite">Wählt ein Niveau und startet eine Runde.</p>
+      </div>
+      <div>
+        <div class="score"><div><b id="hits">0</b> <span>Treffer</span></div><div><b id="rounds">0</b> <span>Runden</span></div></div>
+        <button id="reset" class="btn" style="margin-top:12px">Punkte zurücksetzen</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards" id="cards" aria-label="Musiker"></section>
+  <p class="keys">Tasten: Leertaste = Abspielen/Stopp · 1–5 = Musiker stumm (Konzert) bzw. beschuldigen (Ratespiel) · N = neue Runde</p>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <p>Alle sechs Melodien sind gemeinfrei; Arrangement und Klänge entstehen live im Browser.</p>
+  <p>Xmas Song Chaos · Version 1.0 · 18.12.2026 · © Chrizzz</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- Lieder (gemeinfrei). Dauer in Viertelnoten. ---------- */
+const SONGS = [
+ {title:'Jingle Bells', meter:'44', bpm:132, pickup:0, style:'march',
+  mel:'E4:1 E4:1 E4:2 | E4:1 E4:1 E4:2 | E4:1 G4:1 C4:1.5 D4:.5 | E4:4 | F4:1 F4:1 F4:1.5 F4:.5 | F4:1 E4:1 E4:1 E4:.5 E4:.5 | E4:1 D4:1 D4:1 E4:1 | D4:2 G4:2 | E4:1 E4:1 E4:2 | E4:1 E4:1 E4:2 | E4:1 G4:1 C4:1.5 D4:.5 | E4:4 | F4:1 F4:1 F4:1.5 F4:.5 | F4:1 E4:1 E4:1 E4:.5 E4:.5 | G4:1 G4:1 F4:1 D4:1 | C4:4',
+  ch:'C:4 C:4 C:4 C:4 F:4 C:4 D7:4 G7:4 C:4 C:4 C:4 C:4 F:4 C:4 G7:4 C:4'},
+ {title:'Stille Nacht', meter:'68', bpm:104, pickup:0, style:'hymn',
+  mel:'G4:1.5 A4:.5 G4:1 | E4:3 | G4:1.5 A4:.5 G4:1 | E4:3 | D5:2 D5:1 | B4:3 | C5:2 C5:1 | G4:3 | A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 | A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 | D5:2 D5:1 | F5:1.5 D5:.5 B4:1 | C5:3 | E5:3 | C5:1 G4:1 E4:1 | G4:1.5 F4:.5 D4:1 | C4:3 | R:3',
+  ch:'C:3 C:3 C:3 C:3 G7:3 G7:3 C:3 C:3 F:3 F:3 C:3 C:3 F:3 F:3 C:3 C:3 G7:3 G7:3 C:3 C:3 C:3 G7:3 C:3 C:3'},
+ {title:'O Tannenbaum', meter:'34', bpm:112, pickup:1, style:'march',
+  mel:'C4:1 | F4:.75 F4:.25 F4:1.5 G4:.5 | A4:.75 A4:.25 A4:1.5 A4:.5 | G4:.5 A4:.5 Bb4:1 E4:1 | G4:1 F4:1 C5:1 | C5:.5 A4:.5 D5:1.5 C5:.5 | C5:.5 Bb4:.5 Bb4:1.5 Bb4:.5 | Bb4:.5 G4:.5 C5:1.5 Bb4:.5 | Bb4:.5 A4:.5 A4:1 C4:1 | F4:.75 F4:.25 F4:1.5 G4:.5 | A4:.75 A4:.25 A4:1.5 A4:.5 | G4:.5 A4:.5 Bb4:1 E4:1 | G4:1 F4:1',
+  ch:'F:3 F:3 C7:3 C7:1 F:2 F:3 C7:3 C7:3 F:2 C7:1 F:3 F:3 C7:3 C7:1 F:2'},
+ {title:'We Wish You a Merry Christmas', meter:'34', bpm:150, pickup:1, style:'march',
+  mel:'D4:1 | G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 | E4:1 C4:1 E4:1 | A4:1 A4:.5 B4:.5 A4:.5 G4:.5 | F#4:1 D4:1 D4:1 | B4:1 B4:.5 C5:.5 B4:.5 A4:.5 | G4:1 E4:1 D4:.5 D4:.5 | E4:1 A4:1 F#4:1 | G4:2',
+  ch:'G:3 C:3 A7:3 D:3 B7:3 Em:3 C:1 D7:2 G:3'},
+ {title:'Deck the Halls', meter:'44', bpm:126, pickup:0, style:'march',
+  mel:'G4:1.5 F4:.5 E4:1 D4:1 | C4:1 D4:1 E4:1 C4:1 | D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 | C4:1 B3:1 C4:2 | G4:1.5 F4:.5 E4:1 D4:1 | C4:1 D4:1 E4:1 C4:1 | D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 | C4:1 B3:1 C4:2 | D4:1.5 E4:.5 F4:1 D4:1 | E4:1.5 F4:.5 G4:1 D4:1 | E4:.5 F#4:.5 G4:1 A4:.5 B4:.5 C5:1 | B4:1 A4:1 G4:2 | G4:1.5 F4:.5 E4:1 D4:1 | C4:1 D4:1 E4:1 C4:1 | A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 | E4:1 D4:1 C4:2',
+  ch:'C:4 C:4 G7:2 C:2 C:1 G7:1 C:2 C:4 C:4 G7:2 C:2 C:1 G7:1 C:2 G7:4 C:2 G:2 D7:4 G:4 C:4 C:4 F:2 G7:2 C:1 G7:1 C:2'},
+ {title:'Joy to the World', meter:'44', bpm:120, pickup:0, style:'march',
+  mel:'C5:2 B4:1.5 A4:.5 | G4:3 F4:1 | E4:2 D4:2 | C4:3 G4:1 | A4:3 A4:1 | B4:3 B4:1 | C5:3 C5:1 | C5:1 B4:1 A4:1 G4:1 | G4:1.5 F4:.5 E4:1 C5:1 | C5:1 B4:1 A4:1 G4:1 | G4:1.5 F4:.5 E4:1 E4:1 | E4:1 E4:1 E4:1 E4:.5 F4:.5 | G4:3 F4:.5 E4:.5 | D4:1 D4:1 D4:1 D4:.5 E4:.5 | F4:3 E4:.5 D4:.5 | C4:1 C5:2 A4:1 | G4:1.5 F4:.5 E4:1 F4:1 | E4:2 D4:2 | C4:4',
+  ch:'C:4 C:3 G7:1 C:2 G7:2 C:4 F:4 G:4 C:4 C:4 G7:2 C:2 C:4 G7:2 C:2 C:4 C:4 G7:4 G7:4 C:2 F:2 C:4 C:2 G7:2 C:4'}
+];
+
+/* ---------- Musiker ---------- */
+const MUS = [
+ {id:'fl', name:'Flurina', inst:'Flöte',     x:118, jacket:'#1f7a4d', skin:'#f3cfb1', hair:'#9a4a22', hat:'elf',     c:'#3fbf7f'},
+ {id:'tp', name:'Toni',    inst:'Trompete',  x:305, jacket:'#c8202f', skin:'#d29a72', hair:'#2b1d14', hat:'antlers', c:'#f2c14e'},
+ {id:'su', name:'Sepp',    inst:'Sousaphon', x:495, jacket:'#c8202f', skin:'#f0c4a0', hair:'#eeeeee', hat:'santa',   c:'#d62839', beard:1},
+ {id:'tb', name:'Pia',     inst:'Posaune',   x:668, jacket:'#1f7a4d', skin:'#8d5a3b', hair:'#1a1a1a', hat:'bobble',  c:'#7fb2ff'},
+ {id:'dr', name:'Ruedi',   inst:'Trommel',   x:880, jacket:'#c8202f', skin:'#e9b98f', hair:'#c9772e', hat:'tophat',  c:'#e8f1ff'}
+];
+const IDS = MUS.map(m => m.id);
+const M = Object.fromEntries(MUS.map(m => [m.id, m]));
+
+/* ---------- Lieder aufbereiten: Melodie, Akkorde, Stimmen ---------- */
+const NOTE = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const acc = s => s === '#' ? 1 : s === 'b' ? -1 : 0;
+const midi = n => { const m = n.match(/^([A-G])([#b]?)(\d)$/); return 12 * (+m[3] + 1) + NOTE[m[1]] + acc(m[2]); };
+const pc = x => ((x % 12) + 12) % 12;
+function chordOf(s){
+  const m = s.match(/^([A-G])([#b]?)(m7|m|7)?$/);
+  const r = pc(NOTE[m[1]] + acc(m[2]));
+  const iv = {m:[0,3,7], '7':[0,4,7,10], m7:[0,3,7,10]}[m[3]] || [0,4,7];
+  return {r, tones: iv.map(i => pc(r + i))};
+}
+SONGS.forEach((s, idx) => {
+  s.idx = idx;
+  const bl = s.bl = s.meter === '44' ? 4 : 3;
+  s.beat = s.meter === '68' ? 1.5 : 1;
+  const mel = []; let t = -s.pickup;
+  for (const tok of s.mel.split(/[\s|]+/)) { if (!tok) continue; const [n, d] = tok.split(':'); if (n !== 'R') mel.push({t, d:+d, m:midi(n)}); t += +d; }
+  s.len = t + s.pickup;
+  const ch = []; let c = 0;
+  for (const tok of s.ch.split(/\s+/)) { if (!tok) continue; const [n, d] = tok.split(':'); ch.push({t:c, d:+d, ...chordOf(n)}); c += +d; }
+  const norm = x => ((x % s.len) + s.len) % s.len;
+  const at = x => { x = norm(x); return ch.find(k => x >= k.t && x < k.t + k.d) || ch[ch.length - 1]; };
+  const P = {tp:[], fl:[], tb:[], su:[], dr:[]};
+  const hymn = s.style === 'hymn';
+  mel.forEach(e => {
+    P.tp.push({t:norm(e.t), d:e.d * .9, m:e.m});
+    P.fl.push({t:norm(e.t), d:e.d * (hymn ? .95 : .7), m:e.m + 12});
+  });
+  if (hymn) {
+    mel.forEach(e => {
+      const k = at(e.t); let h = e.m - 5;
+      for (let x = e.m - 3; x >= e.m - 14; x--) if (k.tones.includes(pc(x))) { h = x; break; }
+      while (h > 64) h -= 12;
+      P.tb.push({t:norm(e.t), d:e.d * .95, m:h});
+    });
+  } else {
+    const ab = s.meter === '44' ? [1, 3] : [1, 2];
+    for (let b = 0; b < s.len; b += bl) ab.forEach((o, i) => {
+      const k = at(b + o); let m = 48 + pc(k.tones[1 + i % 2]); if (m < 53) m += 12;
+      P.tb.push({t:b + o, d:.42, m});
+    });
+  }
+  const bp = s.meter === '44' ? [0, 2] : s.meter === '68' ? [0, 1.5] : [0];
+  for (let b = 0; b < s.len; b += bl) {
+    const pts = new Set(bp.map(o => b + o));
+    ch.forEach(k => { if (k.t >= b && k.t < b + bl) pts.add(k.t); });
+    [...pts].sort((x, y) => x - y).forEach(x => {
+      const k = at(x), root = 33 + pc(k.r - 9);
+      const first = x === b || ch.some(q => q.t === x);
+      P.su.push({t:x, d:hymn ? 1.3 : .8, m:first ? root : (root + 7 <= 47 ? root + 7 : root - 5)});
+    });
+  }
+  const pat = hymn ? [[0,0,.8],[1.5,2,1]] :
+    s.meter === '44' ? [[0,0,1],[1,1,1],[2,0,1],[3,1,1],[3.5,2,1]] : [[0,0,1],[1,1,.8],[2,1,.8]];
+  const fill = [[0,0,1],[1,1,1],[2,1,.8],[2.5,1,.9],[3,1,.8],[3.25,1,.85],[3.5,1,.9],[3.75,1,1]];
+  for (let b = 0; b < s.len; b += bl) {
+    const p = (!hymn && s.meter === '44' && b + bl >= s.len) ? fill : pat;
+    p.forEach(([o, k, v]) => P.dr.push({t:b + o, d:.2, m:k, v}));
+  }
+  for (const i in P) P[i].sort((a, b) => a.t - b.t);
+  s.P = P;
+});
+
+/* ---------- Audio ---------- */
+let ctx = null, master, revIn, noise, sg = null, bus = {};
+const VOL = {fl:.75, tp:.85, su:1, tb:.8, dr:.85};
+function initAudio(){
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const comp = ctx.createDynamicsCompressor(); comp.connect(ctx.destination);
+  master = ctx.createGain(); master.gain.value = .75; master.connect(comp);
+  const rev = ctx.createConvolver(), len = ctx.sampleRate * 2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3; }
+  rev.buffer = ir; revIn = ctx.createGain(); revIn.gain.value = .2; revIn.connect(rev); rev.connect(comp);
+  noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+}
+function newBuses(){
+  if (sg) { const old = sg; old.gain.setTargetAtTime(0, ctx.currentTime, .03); setTimeout(() => old.disconnect(), 600); }
+  sg = ctx.createGain(); sg.connect(master); sg.connect(revIn);
+  bus = {};
+  IDS.forEach(i => { const g = ctx.createGain(); g.gain.value = muted[i] ? 0 : VOL[i]; g.connect(sg); bus[i] = g; });
+}
+function fxOut(){ const g = ctx.createGain(); g.connect(master); g.connect(revIn); return g; }
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+function osc(type, f, t, out){ const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.connect(out); o.start(t); return o; }
+function env(g, t, d, a, peak, sus, r){
+  d = Math.max(d, a + .06);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a);
+  g.gain.linearRampToValueAtTime(peak * sus, t + a + .07); g.gain.setValueAtTime(peak * sus, t + d);
+  g.gain.linearRampToValueAtTime(0, t + d + r); return t + d + r + .05;
+}
+function vib(os, t, end, rate, cents){
+  const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = rate;
+  lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(cents, t + .35);
+  l.connect(lg); os.forEach(o => lg.connect(o.detune)); l.start(t); l.stop(end);
+}
+function noiseSrc(t, out){ const n = ctx.createBufferSource(); n.buffer = noise; n.connect(out); n.start(t); return n; }
+function tone(i, m, t, d, v, out){
+  v = v || 1; out = out || bus[i];
+  if (!out) return;
+  const g = ctx.createGain(); g.connect(out); const f = hz(m);
+  if (i === 'tp') {
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1.5; lp.connect(g);
+    lp.frequency.setValueAtTime(f * 1.2, t); lp.frequency.linearRampToValueAtTime(f * 7, t + .05); lp.frequency.exponentialRampToValueAtTime(f * 4, t + .3);
+    const o = [osc('sawtooth', f, t, lp), osc('sawtooth', f * 1.004, t, lp)];
+    const end = env(g, t, d, .03, .2 * v, .7, .08); vib(o, t, end, 5.6, 7); o.forEach(x => x.stop(end));
+  } else if (i === 'fl') {
+    const o = [osc('sine', f, t, g)], tg = ctx.createGain(); tg.gain.value = .25; tg.connect(g); o.push(osc('triangle', f, t, tg));
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 2; bp.Q.value = 2;
+    const ng = ctx.createGain(); ng.gain.value = .06; bp.connect(ng); ng.connect(g); const n = noiseSrc(t, bp);
+    const end = env(g, t, d, .05, .2 * v, .85, .1); vib(o, t, end, 5, 9); o.forEach(x => x.stop(end)); n.stop(end);
+  } else if (i === 'tb') {
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1; lp.connect(g);
+    lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.linearRampToValueAtTime(f * 4.5, t + .07); lp.frequency.exponentialRampToValueAtTime(f * 3, t + .35);
+    const o = osc('sawtooth', f * .985, t, lp); o.frequency.linearRampToValueAtTime(f, t + .05);
+    const end = env(g, t, d, .045, .24 * v, .7, .1); vib([o], t, end, 5, 5); o.stop(end);
+  } else if (i === 'su') {
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 1.2; lp.connect(g);
+    const o = [osc('sawtooth', f, t, lp), osc('square', f / 2 * 2, t, lp)];
+    const end = env(g, t, Math.min(d, .55), .025, .34 * v, .6, .09); o.forEach(x => x.stop(end));
+  } else if (i === 'dr') {
+    if (m === 0) {
+      const o = osc('sine', 140, t, g); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+      g.gain.setValueAtTime(.95 * v, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.stop(t + .32);
+    } else {
+      const a = (m === 2 ? .14 : .5) * v;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1300; hp.connect(g);
+      const n = noiseSrc(t, hp); g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(.001, t + .17); n.stop(t + .2);
+      const g2 = ctx.createGain(); g2.connect(out); const o = osc('triangle', 200, t, g2); o.frequency.exponentialRampToValueAtTime(140, t + .07);
+      g2.gain.setValueAtTime(a * .6, t); g2.gain.exponentialRampToValueAtTime(.001, t + .09); o.stop(t + .1);
+    }
+  } else if (i === 'cym') {
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5000; hp.connect(g);
+    const n = noiseSrc(t, hp); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + 1); n.stop(t + 1);
+  }
+}
+
+/* ---------- Zustand ---------- */
+let mode = 'k', cur = SONGS[0], tempoF = 1, chaosL = .3, level = 1, hits = 0, rounds = 0;
+const muted = {}; IDS.forEach(i => muted[i] = false);
+const manual = {}, auto = {};
+let Q = null;           // {culprit, o, done}
+let playing = false, timer = 0, pos = 0, aT = 0, aP = 0, tempoChaos = 1, tempoUntil = -1;
+const nq = [], vis = {}; IDS.forEach(i => vis[i] = {m:60, hit:0, side:0, last:0});
+
+const bpm = () => cur.bpm * tempoF * tempoChaos;
+const posAt = time => aP + (time - aT) * bpm() / 60;
+const timeAt = p => aT + (p - aP) * 60 / bpm();
+const effOf = i => (manual[i] && manual[i].mode !== 'none') ? manual[i] : (auto[i] || null);
+
+const MODES = {
+  wrong:'Falsche Töne', late:'Aus dem Takt', key:'Falsche Tonart', song:'Falsches Lied', sleep:'Eingeschlafen'
+};
+const modesFor = i => i === 'dr' ? ['wrong', 'late', 'song', 'sleep'] : ['wrong', 'late', 'key', 'song', 'sleep'];
+const label = (i, k) => i === 'dr' && k === 'wrong' ? 'Wildes Getrommel' : MODES[k];
+
+function makeChaos(i, k, lv){
+  const o = {mode:k};
+  if (k === 'key') o.semi = lv === 0 ? 6 : lv === 2 ? pick([1, -1]) : lv === 1 ? pick([1, 2, -1]) : pick([1, 6, -1, -2]);
+  if (k === 'wrong') { o.p = lv === 2 ? .22 : lv === 1 ? .4 : .5; o.steps = lv === 2 ? [-1, 1] : [-2, -1, 1, 2, 6]; }
+  if (k === 'late') { o.off = lv === 2 ? .09 : lv === 1 ? .17 : .22; o.jit = lv === 2 ? .04 : .1; }
+  if (k === 'song') {
+    let pool = SONGS.filter(s => s !== cur);
+    if (i === 'dr') { const other = pool.filter(s => s.meter !== cur.meter); if (other.length) pool = other; }
+    o.song = pick(pool).idx;
+  }
+  return o;
+}
+function describe(i, o){
+  switch (o.mode) {
+    case 'sleep': return 'ist eingeschlafen';
+    case 'song': return `spielt „${SONGS[o.song].title}“ statt „${cur.title}“`;
+    case 'key': return o.semi === 6 || o.semi === -6 ? 'spielt in einer völlig falschen Tonart' : `spielt ${Math.abs(o.semi) === 1 ? 'einen Halbton' : 'einen Ganzton'} zu ${o.semi > 0 ? 'hoch' : 'tief'}`;
+    case 'wrong': return i === 'dr' ? 'trommelt wild drauflos' : 'spielt immer wieder falsche Töne';
+    case 'late': return 'hinkt dem Takt hinterher';
+  }
+  return '';
+}
+function bubbleText(i, o){
+  switch (o.mode) {
+    case 'sleep': return 'Zzz …';
+    case 'song': return '♪ ' + SONGS[o.song].title;
+    case 'key': return 'falsche Tonart';
+    case 'wrong': return i === 'dr' ? 'wild!' : 'falsche Töne';
+    case 'late': return 'zu spät';
+  }
+  return '';
+}
+
+/* ---------- Sequenzer ---------- */
+function rangeEvents(arr, L, a, b){
+  const out = [];
+  for (let k = Math.floor(a / L); k * L < b; k++) for (const e of arr) { const x = k * L + e.t; if (x >= a && x < b) out.push([x, e]); }
+  return out;
+}
+function fire(i, x, e, o){
+  let t = timeAt(x), d = e.d * 60 / bpm(), m = e.m, v = e.v || 1;
+  if (o) {
+    if (o.mode === 'key' && i !== 'dr') m += o.semi;
+    if (o.mode === 'wrong') {
+      if (i === 'dr') {
+        if (Math.random() < o.p * .8) return;
+        m = pick([0, 1, 1, 2]);
+        if (Math.random() < o.p) { const t2 = t + Math.random() * 60 / bpm() * .75; tone(i, pick([0, 1]), t2, .2, .9); nq.push({t:t2, i, m:1}); }
+      } else if (Math.random() < o.p) m += pick(o.steps);
+    }
+    if (o.mode === 'late') t += o.off + (Math.random() - .5) * o.jit;
+  }
+  if (t < ctx.currentTime) return;
+  tone(i, m, t, d, v);
+  nq.push({t, i, m});
+}
+function scheduleRange(a, b){
+  IDS.forEach(i => {
+    const o = effOf(i);
+    if (o && o.mode === 'sleep') return;
+    const src = o && o.mode === 'song' ? SONGS[o.song] : cur;
+    rangeEvents(src.P[i], src.len, a, b).forEach(([x, e]) => fire(i, x, e, o));
+  });
+}
+function onBar(n){
+  const bars = cur.len / cur.bl, inSong = ((n % bars) + bars) % bars;
+  $('nowB').textContent = `Takt ${inSong + 1} von ${bars}` + (tempoChaos !== 1 ? ' · Tempo außer Kontrolle' : '');
+  if (mode !== 'k') return;
+  IDS.forEach(i => {
+    const a = auto[i];
+    if (a && n >= a.until) { delete auto[i]; if (!manual[i] || manual[i].mode === 'none') log(`${M[i].name} (${M[i].inst}) ist wieder bei der Sache.`); }
+  });
+  if (n >= tempoUntil && tempoChaos !== 1) { reanchor(); tempoChaos = 1; log('Das Tempo hat sich wieder eingependelt.'); }
+  if (chaosL <= 0) { drawState(); return; }
+  IDS.forEach(i => {
+    if (auto[i] || (manual[i] && manual[i].mode !== 'none')) return;
+    if (Math.random() < chaosL * .14) {
+      const k = pick(modesFor(i)); auto[i] = makeChaos(i, k, 3); auto[i].until = n + 2 + Math.floor(Math.random() * 3);
+      log(`${M[i].name} (${M[i].inst}) ${describe(i, auto[i])}.`);
+    }
+  });
+  if (chaosL > .5 && tempoChaos === 1 && Math.random() < (chaosL - .5) * .4) {
+    reanchor(); tempoChaos = pick([.72, .8, 1.25, 1.35]); tempoUntil = n + 2;
+    log(tempoChaos > 1 ? 'Die Kapelle wird immer schneller!' : 'Die Kapelle schleppt sich dahin …');
+  }
+  drawState();
+}
+function reanchor(){ if (!playing) return; aT = timeAt(pos); aP = pos; }
+function tick(){
+  if (!playing) return;
+  const until = ctx.currentTime + .2;
+  for (let guard = 0; guard < 50; guard++) {
+    const pEnd = posAt(until);
+    if (pEnd <= pos) break;
+    const nextBar = (Math.floor(pos / cur.bl + 1e-9) + 1) * cur.bl;
+    const b = Math.min(pEnd, nextBar);
+    scheduleRange(pos, b); pos = b;
+    if (b === nextBar) onBar(Math.round(b / cur.bl));
+  }
+}
+function start(){
+  initAudio();
+  if (ctx.state === 'suspended') ctx.resume();
+  stop(true);
+  newBuses();
+  pos = -cur.pickup; aP = pos; aT = ctx.currentTime + .12; tempoChaos = 1; tempoUntil = -1;
+  playing = true; timer = setInterval(tick, 25); tick();
+  $('play').textContent = 'Stopp'; $('play').setAttribute('aria-pressed', 'true');
+  $('nowB').textContent = cur.pickup ? 'Auftakt' : 'Takt 1 von ' + cur.len / cur.bl;
+}
+function stop(quiet){
+  playing = false; clearInterval(timer); nq.length = 0;
+  if (sg && ctx) { sg.gain.setTargetAtTime(0, ctx.currentTime, .03); }
+  if (!quiet) { $('play').textContent = 'Abspielen'; $('play').setAttribute('aria-pressed', 'false'); $('nowB').textContent = 'Angehalten'; }
+}
+
+/* ---------- Bühne zeichnen ---------- */
+const BR = 'url(#br)', SIL = 'url(#sil)';
+const arm = (j, x1, y1, x2, y2, cls) => `<path ${cls ? `class="${cls}"` : ''} d="M${x1},${y1} Q${(x1 + x2) / 2 + 6},${Math.max(y1, y2) + 18} ${x2},${y2}" stroke="${j}" stroke-width="17" stroke-linecap="round" fill="none"/>`;
+const hand = (s, x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="${s}"/>`;
+function hat(d){
+  switch (d.hat) {
+    case 'santa': return `<path d="M-37,-220 Q-14,-292 44,-268 Q30,-250 36,-222Z" fill="#d62839"/><path d="M8,-262 Q30,-262 36,-222 L44,-268Z" fill="#000" opacity=".15"/><rect x="-41" y="-232" width="82" height="17" rx="8.5" fill="#fff"/><circle cx="46" cy="-268" r="10" fill="#fff"/>`;
+    case 'elf': return `<path d="M-35,-222 Q-4,-300 60,-292 Q22,-268 35,-222Z" fill="#2fa36b"/><rect x="-39" y="-232" width="78" height="14" rx="7" fill="#d62839"/><circle cx="62" cy="-292" r="8" fill="#f2c14e"/><path d="M-30,-215 L-46,-232 L-36,-208Z M30,-215 L46,-232 L36,-208Z" fill="${d.skin}"/>`;
+    case 'antlers': return `<path d="M-36,-226 Q0,-246 36,-226" stroke="#5b3319" stroke-width="7" fill="none"/><path d="M-24,-236 Q-34,-270 -22,-292 M-29,-258 Q-48,-262 -54,-278 M-27,-275 Q-12,-280 -8,-292 M24,-236 Q34,-270 22,-292 M29,-258 Q48,-262 54,-278 M27,-275 Q12,-280 8,-292" stroke="#8a5530" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="0" cy="-200" r="7" fill="#e0262f"/>`;
+    case 'bobble': return `<path d="M-37,-212 A37,40 0 0 1 37,-212Z" fill="#e8f1ff"/><path d="M-33,-232 L33,-232 M-26,-246 L26,-246" stroke="#d62839" stroke-width="6"/><rect x="-40" y="-218" width="80" height="13" rx="6.5" fill="#d62839"/><circle cx="0" cy="-252" r="12" fill="#d62839"/><circle cx="-38" cy="-186" r="10" fill="${d.hair}"/><circle cx="38" cy="-186" r="10" fill="${d.hair}"/>`;
+    case 'tophat': return `<rect x="-27" y="-292" width="54" height="62" rx="4" fill="#1b1b22"/><rect x="-27" y="-246" width="54" height="11" fill="#d62839"/><rect x="-44" y="-236" width="88" height="9" rx="4" fill="#1b1b22"/><ellipse cx="18" cy="-250" rx="10" ry="5" fill="#2fa36b" transform="rotate(-25 18 -250)"/><ellipse cx="30" cy="-246" rx="10" ry="5" fill="#2fa36b" transform="rotate(25 30 -246)"/><circle cx="24" cy="-246" r="4.5" fill="#e0262f"/>`;
+  }
+  return '';
+}
+function instrument(d){
+  const j = d.jacket, s = d.skin;
+  switch (d.id) {
+    case 'fl': return {front:`
+      ${arm(j, -30, -160, 52, -186)}${arm(j, 30, -160, 112, -186)}
+      <rect x="2" y="-196" width="162" height="8" rx="4" fill="${SIL}"/>
+      ${[38, 56, 74, 94, 112, 130].map(x => `<circle cx="${x}" cy="-196" r="3.2" fill="#8c98a6"/>`).join('')}
+      <rect x="154" y="-197" width="12" height="10" rx="3" fill="#c9d2dc"/>
+      ${hand(s, 52, -188)}${hand(s, 112, -188)}`, bell:[166, -192]};
+    case 'tp': return {front:`
+      ${arm(j, -30, -160, 40, -183)}${arm(j, 30, -160, 64, -180)}
+      <rect x="4" y="-194" width="12" height="6" rx="2" fill="${BR}"/>
+      <rect x="12" y="-198" width="96" height="9" rx="4" fill="${BR}"/>
+      <path d="M34,-189 Q20,-182 34,-174 L96,-174" stroke="${BR}" stroke-width="8" fill="none" stroke-linecap="round"/>
+      ${[48, 59, 70].map(x => `<rect x="${x}" y="-212" width="8" height="40" rx="3" fill="${BR}"/><rect x="${x - 1}" y="-216" width="10" height="5" rx="2" fill="#fff3c4"/>`).join('')}
+      <path d="M104,-199 Q124,-201 146,-220 L146,-164 Q124,-184 104,-187Z" fill="${BR}"/>
+      <ellipse cx="146" cy="-192" rx="7" ry="28" fill="#b5801f"/><ellipse cx="147" cy="-192" rx="3" ry="20" fill="#6e4a0f"/>
+      ${hand(s, 40, -185)}${hand(s, 64, -180)}`, bell:[150, -192]};
+    case 'tb': return {front:`
+      ${arm(j, -30, -160, 30, -183)}
+      <rect x="4" y="-198" width="76" height="7" rx="3" fill="${BR}"/>
+      <path d="M78,-199 Q100,-202 118,-224 L118,-166 Q100,-188 78,-191Z" fill="${BR}"/>
+      <ellipse cx="118" cy="-195" rx="7" ry="29" fill="#b5801f"/><ellipse cx="119" cy="-195" rx="3" ry="21" fill="#6e4a0f"/>
+      <rect x="4" y="-184" width="70" height="5" rx="2" fill="${BR}"/><rect x="4" y="-174" width="70" height="5" rx="2" fill="${BR}"/>
+      <path class="sarm" d="" stroke="${j}" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <g class="slide">
+        <rect x="40" y="-186" width="112" height="8" rx="3" fill="${BR}"/><rect x="40" y="-176" width="112" height="8" rx="3" fill="${BR}"/>
+        <path d="M150,-182 a9,5 0 0 1 0,10" stroke="${BR}" stroke-width="7" fill="none"/>
+        ${hand(s, 128, -176)}
+      </g>
+      ${hand(s, 30, -185)}`, bell:[122, -195]};
+    case 'su': return {behind:`
+      <path d="M-44,-110 Q-78,-220 -34,-262" stroke="${BR}" stroke-width="18" fill="none"/>
+      <ellipse cx="-14" cy="-298" rx="64" ry="60" fill="${BR}"/><ellipse cx="-14" cy="-298" rx="50" ry="46" fill="#a06d14"/><ellipse cx="-12" cy="-296" rx="30" ry="27" fill="#5c3c0a"/>`,
+      front:`
+      <ellipse cx="0" cy="-124" rx="70" ry="50" fill="none" stroke="${BR}" stroke-width="16"/>
+      <path d="M44,-150 Q36,-184 6,-189" stroke="${BR}" stroke-width="6" fill="none"/>
+      ${[34, 44, 54].map(x => `<rect x="${x}" y="-168" width="8" height="30" rx="3" fill="${BR}"/>`).join('')}
+      ${arm(j, 30, -160, 48, -150)}${arm(j, -30, -160, -60, -122)}
+      ${hand(s, 48, -152)}${hand(s, -60, -122)}`, bell:[-14, -330]};
+    case 'dr': return {front:`
+      <path d="M-30,-162 L40,-120" stroke="#f4f1e8" stroke-width="7"/>
+      <rect x="-60" y="-138" width="120" height="66" fill="#c8202f"/>
+      <rect x="20" y="-138" width="40" height="66" fill="#000" opacity=".16"/>
+      <path d="M-60,-136 ${[-40, -20, 0, 20, 40, 60].map((x, k) => `L${x},${k % 2 ? -136 : -76}`).join(' ')}" stroke="#f4f1e8" stroke-width="3" fill="none"/>
+      <path d="M-60,-74 A60,13 0 0 0 60,-74" stroke="#d8b35a" stroke-width="6" fill="none"/>
+      <ellipse cx="0" cy="-138" rx="60" ry="14" fill="#f4f1e8" stroke="#d8b35a" stroke-width="6"/>
+      ${arm(j, -30, -160, -44, -168)}${arm(j, 30, -160, 44, -168)}
+      <g class="stL"><line x1="-44" y1="-168" x2="-8" y2="-142" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/><circle cx="-8" cy="-142" r="5" fill="#f4f1e8"/></g>
+      <g class="stR"><line x1="44" y1="-168" x2="8" y2="-142" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="-142" r="5" fill="#f4f1e8"/></g>
+      ${hand(s, -44, -168)}${hand(s, 44, -168)}`, bell:[0, -150]};
+  }
+}
+function musician(d, n){
+  const I = instrument(d), j = d.jacket;
+  const by = d.id === 'su' ? -400 : -326;
+  return `<g class="mus" id="m-${d.id}" transform="translate(${d.x},505) scale(.85)" tabindex="0" role="button" aria-label="${d.name}, ${d.inst}">
+  <rect class="hit" x="-80" y="${d.id === 'su' ? -370 : -310}" width="${d.id === 'fl' || d.id === 'tp' || d.id === 'tb' ? 230 : 160}" height="${d.id === 'su' ? 380 : 320}" fill="transparent" rx="20"/>
+  <ellipse cx="${d.id === 'dr' ? 0 : 20}" cy="2" rx="${d.id === 'su' || d.id === 'dr' ? 80 : 62}" ry="11" fill="#000" opacity=".3"/>
+  <g class="bob">
+    ${I.behind || ''}
+    <rect x="-27" y="-76" width="21" height="73" rx="7" fill="#20243a"/><rect x="6" y="-76" width="21" height="73" rx="7" fill="#20243a"/>
+    <ellipse cx="-19" cy="-4" rx="18" ry="8" fill="#111"/><ellipse cx="19" cy="-4" rx="18" ry="8" fill="#111"/>
+    <path d="M-40,-164 Q-50,-118 -45,-70 L45,-70 Q50,-118 40,-164 Q0,-180 -40,-164Z" fill="${j}"/>
+    <path d="M10,-172 Q44,-160 45,-70 L22,-70 Q26,-124 10,-172Z" fill="#000" opacity=".16"/>
+    <rect x="-45" y="-94" width="90" height="13" fill="#1b1b1b"/><rect x="-10" y="-97" width="20" height="19" rx="3" fill="none" stroke="#f2c14e" stroke-width="4"/>
+    ${[-150, -130, -110].map(y => `<circle cx="0" cy="${y}" r="4.5" fill="#f2c14e"/>`).join('')}
+    <path d="M-34,-170 Q0,-152 34,-170 Q0,-160 -34,-170Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="-9" y="-182" width="18" height="16" fill="${d.skin}"/>
+    <ellipse cx="0" cy="-214" rx="38" ry="30" fill="${d.hair}"/>
+    <circle cx="0" cy="-205" r="34" fill="${d.skin}"/>
+    <path d="M14,-232 A34,34 0 0 1 14,-178 A40,40 0 0 0 14,-232Z" fill="#000" opacity=".1"/>
+    <g class="eyes"><circle cx="-12" cy="-208" r="4.5" fill="#1a1a1a"/><circle cx="12" cy="-208" r="4.5" fill="#1a1a1a"/><circle cx="-10.5" cy="-209.5" r="1.4" fill="#fff"/><circle cx="13.5" cy="-209.5" r="1.4" fill="#fff"/></g>
+    <g class="shut" display="none"><path d="M-18,-207 Q-12,-202 -6,-207 M6,-207 Q12,-202 18,-207" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <circle cx="-21" cy="-195" r="6" fill="#ff7b8a" opacity=".45"/><circle cx="21" cy="-195" r="6" fill="#ff7b8a" opacity=".45"/>
+    ${d.beard ? `<path d="M-31,-204 Q-36,-158 0,-146 Q36,-158 31,-204 Q20,-184 0,-186 Q-20,-184 -31,-204Z" fill="#f4f4f4"/><path d="M-16,-192 Q0,-200 16,-192 Q0,-188 -16,-192Z" fill="#fff" stroke="#ddd" stroke-width="2"/>` : `<ellipse cx="0" cy="-190" rx="5" ry="4" fill="#6b2a2a"/>`}
+    ${hat(d)}
+    ${I.front}
+    <g class="zz" display="none"><text x="34" y="-250" font-size="30" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">Z</text><text x="56" y="-276" font-size="22" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">z</text></g>
+  </g>
+  <g class="bub" display="none" transform="translate(0,${by})"><rect rx="16" height="40" y="-28" fill="#fff"/><path d="M-8,10 L0,26 L10,10Z" fill="#fff"/><text text-anchor="middle" y="0" font-size="24" font-weight="800" fill="#14231d" font-family="Nunito,sans-serif"></text></g>
+  <text x="0" y="40" text-anchor="middle" font-size="25" font-weight="800" fill="#fff6e0" font-family="Nunito,sans-serif">${n}. ${d.name}</text>
+  </g>`;
+}
+function drawStage(){
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const stars = Array.from({length:60}, () => `<circle cx="${(rnd() * 1000).toFixed(0)}" cy="${(rnd() * 300).toFixed(0)}" r="${(rnd() * 1.6 + .6).toFixed(1)}" fill="#fff" opacity="${(rnd() * .6 + .3).toFixed(2)}"/>`).join('');
+  const flakes = Array.from({length:46}, () => `<circle class="fl" cx="${(rnd() * 1000).toFixed(0)}" cy="0" r="${(rnd() * 2.4 + 1.2).toFixed(1)}" fill="#fff" opacity=".85" style="animation-duration:${(rnd() * 6 + 7).toFixed(1)}s;animation-delay:-${(rnd() * 12).toFixed(1)}s"/>`).join('');
+  const trees = [[60, 360, 1], [170, 372, .7], [760, 364, .8], [820, 372, .6], [395, 378, .55]].map(([x, y, s]) => `<path d="M${x},${y - 120 * s} L${x + 40 * s},${y} L${x - 40 * s},${y}Z" fill="#183a52"/>`).join('');
+  const bulbs = ['#ff4d5e', '#4fd27a', '#ffd34d', '#5ab0ff'];
+  const lights = Array.from({length:23}, (_, k) => { const x = 40 + k * 41, y = 58 + Math.sin(k * 1.4) * 0 + (k % 2 ? 10 : 4); return `<circle class="lt" cx="${x}" cy="${y + 10}" r="6.5" fill="${bulbs[k % 4]}" style="animation-delay:${(k % 5) * .3}s"/>`; }).join('');
+  const tree = `<g transform="translate(965,470)"><rect x="-10" y="-30" width="20" height="30" fill="#5b3319"/>
+    <path d="M0,-260 L62,-150 L36,-150 L80,-70 L50,-70 L96,-28 L-96,-28 L-50,-70 L-80,-70 L-36,-150 L-62,-150Z" fill="#1f6b45"/>
+    <path d="M0,-260 L62,-150 L36,-150 L80,-70 L50,-70 L96,-28 L0,-28Z" fill="#000" opacity=".18"/>
+    ${[[-20, -170], [18, -130], [-40, -95], [30, -70], [-60, -45], [55, -40], [0, -100], [-10, -55]].map(([x, y], k) => `<circle class="lt" cx="${x}" cy="${y}" r="7" fill="${bulbs[k % 4]}" style="animation-delay:${k * .25}s"/>`).join('')}
+    <path d="M0,-284 l7,16 17,1 -13,11 4,17 -15,-9 -15,9 4,-17 -13,-11 17,-1Z" fill="#ffd34d"/></g>`;
+  const planks = Array.from({length:9}, (_, k) => `<line x1="0" y1="${478 + k * 10}" x2="1000" y2="${478 + k * 10}" stroke="#4a2a14" stroke-width="1.5" opacity=".5"/>`).join('');
+  $('stage').innerHTML = `
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1838"/><stop offset="1" stop-color="#2b3f72"/></linearGradient>
+    <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e6ad2e"/><stop offset="1" stop-color="#a87414"/></linearGradient>
+    <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa8b8"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6136"/><stop offset="1" stop-color="#5b3319"/></linearGradient>
+    <linearGradient id="cur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0f18"/><stop offset=".5" stop-color="#c41e2b"/><stop offset="1" stop-color="#7d0f18"/></linearGradient>
+  </defs>
+  <rect width="1000" height="560" fill="url(#sky)"/>
+  ${stars}
+  <circle cx="800" cy="130" r="36" fill="#f6f2dc"/><circle cx="788" cy="122" r="7" fill="#e3dcbd"/><circle cx="812" cy="144" r="5" fill="#e3dcbd"/>
+  <path d="M0,350 Q180,290 380,335 T760,320 T1000,330 L1000,480 L0,480Z" fill="#9fb6d6"/>
+  ${trees}
+  <path d="M0,390 Q220,350 470,385 T1000,375 L1000,480 L0,480Z" fill="#dfe9f5"/>
+  <rect y="470" width="1000" height="90" fill="url(#wood)"/>${planks}
+  <rect y="540" width="1000" height="20" fill="#3d220f"/>
+  <path d="M0,0 L48,0 Q36,250 58,470 L0,470Z" fill="url(#cur)"/><path d="M1000,0 L952,0 Q964,250 942,470 L1000,470Z" fill="url(#cur)"/>
+  <path d="M0,0 H1000 V44 ${Array.from({length:10}, (_, k) => `Q${1000 - k * 100 - 50},84 ${1000 - (k + 1) * 100},44`).join(' ')} Z" fill="#a3161f"/>
+  <path d="M0,44 ${Array.from({length:10}, (_, k) => `Q${k * 100 + 50},84 ${(k + 1) * 100},44`).join(' ')}" stroke="#f2c14e" stroke-width="4" fill="none"/>
+  ${lights}
+  ${tree}
+  ${MUS.map((d, n) => musician(d, n + 1)).join('')}
+  <g id="fx"></g>
+  <g>${flakes}</g>`;
+  MUS.forEach(d => {
+    const g = $('m-' + d.id);
+    g.addEventListener('click', () => tapMusician(d.id));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tapMusician(d.id); } });
+    vis[d.id].g = g; vis[d.id].bob = g.querySelector('.bob'); vis[d.id].bell = instrument(d).bell;
+  });
+}
+
+/* ---------- Karten und Bedienung ---------- */
+function drawCards(){
+  $('cards').innerHTML = MUS.map((d, n) => `<article class="card" style="--c:${d.c}">
+    <h3>${n + 1}. ${d.name}<small>${d.inst}</small></h3>
+    <button class="btn" id="mute-${d.id}" aria-pressed="false">Stumm</button>
+    <label class="kOnly" for="u-${d.id}">Unfug<select id="u-${d.id}"><option value="none">Keiner – spielt brav</option>${modesFor(d.id).map(k => `<option value="${k}">${label(d.id, k)}</option>`).join('')}</select></label>
+    <button class="btn red qOnly" id="g-${d.id}">Der war's!</button>
+  </article>`).join('');
+  MUS.forEach(d => {
+    $('mute-' + d.id).addEventListener('click', () => toggleMute(d.id));
+    $('u-' + d.id).addEventListener('change', e => {
+      const k = e.target.value;
+      manual[d.id] = k === 'none' ? {mode:'none'} : makeChaos(d.id, k, 3);
+      delete auto[d.id];
+      log(k === 'none' ? `${d.name} (${d.inst}) spielt wieder brav.` : `${d.name} (${d.inst}) ${describe(d.id, manual[d.id])}.`);
+      drawState();
+    });
+    $('g-' + d.id).addEventListener('click', () => accuse(d.id));
+  });
+}
+function toggleMute(i){
+  muted[i] = !muted[i];
+  if (bus[i] && ctx) bus[i].gain.setTargetAtTime(muted[i] ? 0 : VOL[i], ctx.currentTime, .02);
+  drawState();
+}
+function tapMusician(i){ if (mode === 'q' && Q && !Q.done) accuse(i); else toggleMute(i); }
+function drawSongs(){
+  $('songs').innerHTML = SONGS.map(s => `<button class="chip" id="s-${s.idx}" aria-pressed="${s === cur}">${s.title}</button>`).join('');
+  SONGS.forEach(s => $('s-' + s.idx).addEventListener('click', () => {
+    cur = s; drawSongs(); drawState(); save();
+    // Unfug "Falsches Lied" darf nicht auf das neue Lied zeigen
+    IDS.forEach(i => { if (manual[i] && manual[i].mode === 'song' && manual[i].song === s.idx) manual[i] = makeChaos(i, 'song', 3); });
+    if (playing) start();
+  }));
+}
+function drawState(){
+  $('nowT').textContent = cur.title;
+  IDS.forEach(i => {
+    const o = effOf(i), v = vis[i], g = v.g; if (!g) return;
+    g.classList.toggle('muted', muted[i]);
+    const mb = $('mute-' + i); if (mb) { mb.setAttribute('aria-pressed', muted[i]); mb.textContent = muted[i] ? 'Stumm – wieder an' : 'Stumm'; }
+    const show = o && (mode === 'k' || (Q && Q.done && Q.culprit === i));
+    const sleep = show && o.mode === 'sleep';
+    g.querySelector('.eyes').setAttribute('display', sleep ? 'none' : 'inline');
+    g.querySelector('.shut').setAttribute('display', sleep ? 'inline' : 'none');
+    g.querySelector('.zz').setAttribute('display', sleep ? 'inline' : 'none');
+    const b = g.querySelector('.bub'), txt = show ? bubbleText(i, o) : '';
+    b.setAttribute('display', txt ? 'inline' : 'none');
+    if (txt) { b.querySelector('text').textContent = txt; const w = Math.max(90, txt.length * 13 + 32); const r = b.querySelector('rect'); r.setAttribute('width', w); r.setAttribute('x', -w / 2); }
+    const sel = $('u-' + i); if (sel) sel.value = manual[i] ? manual[i].mode : 'none';
+  });
+}
+function log(msg){
+  const li = document.createElement('li'); li.textContent = msg;
+  const ol = $('log'); ol.prepend(li); while (ol.children.length > 5) ol.lastChild.remove();
+}
+
+/* ---------- Ratespiel ---------- */
+function newRound(){
+  stop(true);
+  IDS.forEach(i => { delete auto[i]; manual[i] = {mode:'none'}; muted[i] = false; });
+  cur = pick(SONGS);
+  const i = pick(IDS);
+  const pool = level === 0 ? (i === 'dr' ? ['sleep', 'song'] : ['sleep', 'song', 'key'])
+             : level === 1 ? (i === 'dr' ? ['wrong', 'late'] : ['wrong', 'key', 'late', 'song'])
+             : (i === 'dr' ? ['late', 'wrong'] : ['wrong', 'late', 'key']);
+  const o = makeChaos(i, pick(pool), level);
+  manual[i] = o;
+  Q = {culprit:i, o, done:false};
+  setMsg('Die Kapelle spielt „' + cur.title + '“. Wer spielt falsch? Tippt auf den Musiker.', '');
+  drawSongs(); drawState(); start();
+}
+function accuse(i){
+  if (mode !== 'q') return;
+  if (!Q || Q.done) { setMsg('Startet zuerst eine neue Runde.', ''); return; }
+  Q.done = true; rounds++;
+  const ok = i === Q.culprit, c = M[Q.culprit];
+  if (ok) hits++;
+  stop();
+  initAudio(); const t = ctx.currentTime + .08, out = fxOut();
+  if (ok) {
+    [[60, 'tb'], [64, 'tp'], [67, 'tp'], [72, 'fl'], [79, 'fl'], [36, 'su']].forEach(([m, k]) => tone(k, m, t, 1.1, 1, out));
+    tone('dr', 0, t, .2, 1, out); tone('cym', 0, t, 1, 1, out);
+  } else {
+    [55, 54, 53].forEach((m, k) => tone('tb', m, t + k * .5, .42, 1.1, out));
+    tone('tb', 52, t + 1.5, 1.5, 1.1, out);
+  }
+  setMsg((ok ? 'Richtig! ' : `Daneben – ${M[i].name} war unschuldig. `) + `${c.name} (${c.inst}) ${describe(Q.culprit, Q.o)}.`, ok ? 'ok' : 'no');
+  $('hits').textContent = hits; $('rounds').textContent = rounds;
+  drawState(); save();
+}
+function setMsg(t, cls){ const m = $('qmsg'); m.textContent = t; m.className = cls; }
+function setMode(m){
+  mode = m; document.body.dataset.mode = m;
+  $('tabK').setAttribute('aria-selected', m === 'k'); $('tabQ').setAttribute('aria-selected', m === 'q');
+  stop();
+  IDS.forEach(i => { delete auto[i]; manual[i] = {mode:'none'}; });
+  Q = null;
+  if (m === 'q') setMsg('Wählt ein Niveau und startet eine Runde.', '');
+  drawSongs(); drawState(); save();
+}
+function setLevel(l){ level = l; [0, 1, 2].forEach(k => $('lv' + k).setAttribute('aria-pressed', k === l)); save(); }
+
+/* ---------- Animation ---------- */
+function frame(){
+  requestAnimationFrame(frame);
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  for (let k = nq.length - 1; k >= 0; k--) {
+    const n = nq[k]; if (n.t > now) continue;
+    nq.splice(k, 1);
+    const v = vis[n.i]; v.m = n.m; v.hit = now; v.side ^= 1;
+    if (mode === 'k' && n.i !== 'dr' && !muted[n.i] && now - v.last > .14 && document.querySelectorAll('.puff').length < 30) {
+      v.last = now;
+      const d = M[n.i], [bx, by] = v.bell, t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', d.x + bx * .85); t.setAttribute('y', 505 + by * .85); t.setAttribute('class', 'puff'); t.setAttribute('fill', d.c);
+      t.textContent = Math.random() < .5 ? '♪' : '♫';
+      t.addEventListener('animationend', () => t.remove());
+      $('fx').appendChild(t);
+    }
+  }
+  const p = playing ? posAt(now) : null;
+  if (playing && p >= -cur.pickup) $('progI').style.width = (((p % cur.len) + cur.len) % cur.len / cur.len * 100).toFixed(1) + '%';
+  IDS.forEach(i => {
+    const v = vis[i]; if (!v.bob) return;
+    const o = effOf(i), asleep = o && o.mode === 'sleep' && mode === 'k';
+    let y = 0;
+    if (playing && p != null && !asleep && !muted[i]) { const ph = ((p / cur.beat) % 1 + 1) % 1; y = 7 * (1 - ph) ** 3; }
+    v.bob.setAttribute('transform', `translate(0,${(-y).toFixed(2)})`);
+    if (i === 'tb') {
+      const target = Math.max(0, Math.min(44, (62 - v.m) * 3.5));
+      v.dx = (v.dx || 0) + (target - (v.dx || 0)) * .25;
+      v.g.querySelector('.slide').setAttribute('transform', `translate(${v.dx.toFixed(1)},0)`);
+      const hx = 128 + v.dx; v.g.querySelector('.sarm').setAttribute('d', `M30,-160 Q${(30 + hx) / 2},-140 ${hx},-176`);
+    }
+    if (i === 'dr') {
+      const lift = 30 * (1 - Math.exp(-(now - v.hit) * 14));
+      const L = v.side ? lift : 30, R = v.side ? 30 : lift;
+      v.g.querySelector('.stL').setAttribute('transform', `rotate(${(-L).toFixed(1)} -44 -168)`);
+      v.g.querySelector('.stR').setAttribute('transform', `rotate(${R.toFixed(1)} 44 -168)`);
+    }
+  });
+}
+
+/* ---------- Speichern ---------- */
+function state(){ return {mode, song:cur.idx, tempo:Math.round(tempoF * 100), chaos:Math.round(chaosL * 100), level, hits, rounds}; }
+function save(){ try { localStorage.setItem('xsc1', JSON.stringify(state())); } catch (e) {} }
+function boot(d){
+  if (!d || d.song == null) { try { d = JSON.parse(localStorage.getItem('xsc1')) || {}; } catch (e) { d = {}; } }
+  if (SONGS[d.song]) cur = SONGS[d.song];
+  if (d.tempo) tempoF = d.tempo / 100;
+  if (d.chaos != null) chaosL = d.chaos / 100;
+  hits = d.hits | 0; rounds = d.rounds | 0;
+  $('tempo').value = Math.round(tempoF * 100); $('tempoO').textContent = Math.round(tempoF * 100) + ' %';
+  $('chaos').value = Math.round(chaosL * 100); $('chaosO').textContent = Math.round(chaosL * 100) + ' %';
+  $('hits').textContent = hits; $('rounds').textContent = rounds;
+  drawStage(); drawCards(); setLevel(d.level != null ? d.level : 1); setMode(d.mode === 'q' ? 'q' : 'k');
+  requestAnimationFrame(frame);
+}
+
+$('play').addEventListener('click', () => {
+  if (playing) { stop(); return; }
+  if (mode === 'q' && (!Q || Q.done)) newRound(); else start();
+});
+$('tempo').addEventListener('input', e => { reanchor(); tempoF = e.target.value / 100; $('tempoO').textContent = e.target.value + ' %'; save(); });
+$('chaos').addEventListener('input', e => { chaosL = e.target.value / 100; $('chaosO').textContent = e.target.value + ' %'; save(); });
+$('order').addEventListener('click', () => {
+  IDS.forEach(i => { delete auto[i]; manual[i] = {mode:'none'}; });
+  if (tempoChaos !== 1) { reanchor(); tempoChaos = 1; }
+  log('Alle zur Ordnung gerufen – die Kapelle spielt wieder brav.'); drawState();
+});
+$('mayhem').addEventListener('click', () => {
+  IDS.forEach(i => { manual[i] = makeChaos(i, pick(modesFor(i).filter(k => k !== 'sleep')), 3); });
+  log('Totales Chaos: Jeder spielt, was er will!'); drawState();
+  if (!playing) start();
+});
+$('tabK').addEventListener('click', () => setMode('k'));
+$('tabQ').addEventListener('click', () => setMode('q'));
+[0, 1, 2].forEach(k => $('lv' + k).addEventListener('click', () => setLevel(k)));
+$('round').addEventListener('click', newRound);
+$('reset').addEventListener('click', () => { hits = rounds = 0; $('hits').textContent = 0; $('rounds').textContent = 0; save(); });
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,select,textarea,button,[role=button]')) return;
+  if (e.key === ' ') { e.preventDefault(); $('play').click(); }
+  else if (/^[1-5]$/.test(e.key)) { const i = IDS[+e.key - 1]; if (mode === 'q') accuse(i); else toggleMute(i); }
+  else if ((e.key === 'n' || e.key === 'N') && mode === 'q') newRound();
+});
+
+const hot = window.claude && window.claude.hot;
+if (hot) hot.snapshot(state);
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
+}
+</script>
+</body>
+</html>
