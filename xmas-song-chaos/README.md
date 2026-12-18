@@ -16,7 +16,21 @@ Browser-Spiel: Eine Blaskapelle mit fünf Musikern und zwei Sängern musiziert g
 | 6 | Ruedi | Trommel | Rhythmus mit Wirbel am Liedende |
 | 7 | Bruno | Gesang (Bariton) | Melodie eine Oktave tiefer |
 
-Die Stimmen entstehen per Formant-Synthese und singen Vokalsilben („lu-a“, „lu-o“ …), keinen Liedtext.
+Die Stimmen singen den echten (gemeinfreien) Liedtext: „Stille Nacht“ und „O Tannenbaum“ auf Deutsch, die übrigen Lieder auf Englisch. Der Text läuft unter der Bühne mit, das aktuelle Wort ist hervorgehoben.
+
+### Gesang neu rendern
+
+Der Gesang liegt als vorgerenderte Spuren in `voices/<Lied>-<al|ba>.mp3` (Lied = Index in `SONGS`). Erzeugt werden sie mit:
+
+```
+apt-get install espeak-ng mbrola mbrola-de6 mbrola-de7 mbrola-us1 mbrola-us2 ffmpeg
+pip install numpy
+python3 tools/sing.py
+```
+
+`tools/sing.py` liest Noten und Liedtexte über `tools/dump-notes.js` (Node + Playwright) direkt aus `index.html`, zerlegt jedes Wort mit espeak-ng in Phoneme, legt die Silben auf die Noten (Tonhöhe der Note, Vibrato, Melismen mit `_`) und lässt MBROLA singen (Alt: de7/us1, Bariton: de6/us2). Nach jeder Änderung an Melodie, Liedtext oder Tempo eines Liedes neu rendern.
+
+Im Spiel wird jede Silbe einzeln aus der Spur abgespielt, deshalb funktionieren Tempo und Unfug (Tonart, falsche Töne, zu spät, falsches Lied) auch beim Gesang. Die Spuren werden per `fetch` geladen: Wird `index.html` direkt als Datei geöffnet (ohne Webserver), singen die Stimmen ersatzweise nur Vokale.
 
 ## Lieder
 

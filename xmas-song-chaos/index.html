@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xmas Song Chaos</title>
-<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren gemeinfreie Weihnachtslieder auf einer verschneiten Bühne. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
+<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext gemeinfreie Weihnachtslieder auf einer verschneiten Bühne. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
@@ -36,6 +36,9 @@ h1{font:700 clamp(36px,6vw,52px)/1.05 "Mountains of Christmas",Georgia,serif;mar
 .now span{color:var(--mut);font-size:14px}
 .prog{height:6px;border-radius:3px;background:#0b2a20;margin-top:6px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--gold)}
+.lyr{font-size:18px;line-height:1.35;margin-top:6px;min-height:1.35em;color:var(--mut)}
+.lyr .on{color:var(--snow);font-weight:800}
+.lyr small{font-size:13px}
 main{padding-bottom:28px}
 .panel{background:var(--panel);border-radius:18px;padding:16px;margin-top:14px}
 .panel h2{font:800 18px Nunito,sans-serif;margin:0 0 10px}
@@ -98,7 +101,7 @@ footer p{margin:4px 0}
   </section>
   <div class="nowbar">
     <button id="play" class="play" aria-pressed="false">Abspielen</button>
-    <div class="now"><b id="nowT">Jingle Bells</b><span id="nowB">Bereit</span><div class="prog"><i id="progI"></i></div></div>
+    <div class="now"><b id="nowT">Jingle Bells</b><span id="nowB">Bereit</span><div class="prog"><i id="progI"></i></div><div class="lyr" id="lyr" aria-live="off"></div></div>
   </div>
 
   <section class="panel kOnly">
@@ -146,8 +149,8 @@ footer p{margin:4px 0}
 </div></main>
 
 <footer class="band"><div class="wrap">
-  <p>Alle sechs Melodien sind gemeinfrei; Arrangement und Klänge entstehen live im Browser.</p>
-  <p>Xmas Song Chaos · Version 1.02 · 18.12.2026 · © Chrizzz</p>
+  <p>Alle sechs Melodien und Liedtexte sind gemeinfrei. Instrumente entstehen live im Browser; der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert.</p>
+  <p>Xmas Song Chaos · Version 1.03 · 18.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -157,22 +160,28 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- Lieder (gemeinfrei). Dauer in Viertelnoten. ---------- */
 const SONGS = [
- {title:'Jingle Bells', meter:'44', bpm:132, pickup:0, style:'march',
+ {title:'Jingle Bells', meter:'44', bpm:132, pickup:0, style:'march', lang:'en',
+  lyr:'Jin-gle bells, jin-gle bells, jin-gle all the way! / Oh what fun it is to ride in a one horse o-pen sleigh, hey! / Jin-gle bells, jin-gle bells, jin-gle all the way! / Oh what fun it is to ride in a one horse o-pen sleigh!',
   mel:'E4:1 E4:1 E4:2 | E4:1 E4:1 E4:2 | E4:1 G4:1 C4:1.5 D4:.5 | E4:4 | F4:1 F4:1 F4:1.5 F4:.5 | F4:1 E4:1 E4:1 E4:.5 E4:.5 | E4:1 D4:1 D4:1 E4:1 | D4:2 G4:2 | E4:1 E4:1 E4:2 | E4:1 E4:1 E4:2 | E4:1 G4:1 C4:1.5 D4:.5 | E4:4 | F4:1 F4:1 F4:1.5 F4:.5 | F4:1 E4:1 E4:1 E4:.5 E4:.5 | G4:1 G4:1 F4:1 D4:1 | C4:4',
   ch:'C:4 C:4 C:4 C:4 F:4 C:4 D7:4 G7:4 C:4 C:4 C:4 C:4 F:4 C:4 G7:4 C:4'},
- {title:'Stille Nacht', meter:'68', bpm:104, pickup:0, style:'hymn',
+ {title:'Stille Nacht', meter:'68', bpm:104, pickup:0, style:'hymn', lang:'de',
+  lyr:'Stil-_-le Nacht, hei-li-ge Nacht! / Al-les schläft, ein-sam wacht / nur das trau-te hoch-hei-li-ge Paar. / Hol-der Kna-be im lo-cki-gen Haar, / schlaf in himm-li-scher Ruh, _ / schlaf in himm-li-_-scher Ruh!',
   mel:'G4:1.5 A4:.5 G4:1 | E4:3 | G4:1.5 A4:.5 G4:1 | E4:3 | D5:2 D5:1 | B4:3 | C5:2 C5:1 | G4:3 | A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 | A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 | D5:2 D5:1 | F5:1.5 D5:.5 B4:1 | C5:3 | E5:3 | C5:1 G4:1 E4:1 | G4:1.5 F4:.5 D4:1 | C4:3 | R:3',
   ch:'C:3 C:3 C:3 C:3 G7:3 G7:3 C:3 C:3 F:3 F:3 C:3 C:3 F:3 F:3 C:3 C:3 G7:3 G7:3 C:3 C:3 C:3 G7:3 C:3 C:3'},
- {title:'O Tannenbaum', meter:'34', bpm:112, pickup:1, style:'march',
+ {title:'O Tannenbaum', meter:'34', bpm:112, pickup:1, style:'march', lang:'de',
+  lyr:'O Tan-nen-baum, o Tan-nen-baum, wie treu sind dei-ne Blät-ter! / Du grünst nicht nur zur Som-mer-zeit, nein auch im Win-ter, wenn es schneit. / O Tan-nen-baum, o Tan-nen-baum, wie treu sind dei-ne Blät-ter!',
   mel:'C4:1 | F4:.75 F4:.25 F4:1.5 G4:.5 | A4:.75 A4:.25 A4:1.5 A4:.5 | G4:.5 A4:.5 Bb4:1 E4:1 | G4:1 F4:1 C5:1 | C5:.5 A4:.5 D5:1.5 C5:.5 | C5:.5 Bb4:.5 Bb4:1.5 Bb4:.5 | Bb4:.5 G4:.5 C5:1.5 Bb4:.5 | Bb4:.5 A4:.5 A4:1 C4:1 | F4:.75 F4:.25 F4:1.5 G4:.5 | A4:.75 A4:.25 A4:1.5 A4:.5 | G4:.5 A4:.5 Bb4:1 E4:1 | G4:1 F4:1',
   ch:'F:3 F:3 C7:3 C7:1 F:2 F:3 C7:3 C7:3 F:2 C7:1 F:3 F:3 C7:3 C7:1 F:2'},
- {title:'We Wish You a Merry Christmas', meter:'34', bpm:150, pickup:1, style:'march',
+ {title:'We Wish You a Merry Christmas', meter:'34', bpm:150, pickup:1, style:'march', lang:'en',
+  lyr:'We wish you a mer-ry Christ-mas, / we wish you a mer-ry Christ-mas, / we wish you a mer-ry Christ-mas / and a hap-py new year!',
   mel:'D4:1 | G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 | E4:1 C4:1 E4:1 | A4:1 A4:.5 B4:.5 A4:.5 G4:.5 | F#4:1 D4:1 D4:1 | B4:1 B4:.5 C5:.5 B4:.5 A4:.5 | G4:1 E4:1 D4:.5 D4:.5 | E4:1 A4:1 F#4:1 | G4:2',
   ch:'G:3 C:3 A7:3 D:3 B7:3 Em:3 C:1 D7:2 G:3'},
- {title:'Deck the Halls', meter:'44', bpm:126, pickup:0, style:'march',
+ {title:'Deck the Halls', meter:'44', bpm:126, pickup:0, style:'march', lang:'en',
+  lyr:'Deck the halls with boughs of hol-ly, fa la la la la, la la la la! / Tis the sea-son to be jol-ly, fa la la la la, la la la la! / Don we now our gay ap-par-el, fa la la, la la la, la la la! / Troll the an-cient Yule-tide ca-rol, fa la la la la, la la la la!',
   mel:'G4:1.5 F4:.5 E4:1 D4:1 | C4:1 D4:1 E4:1 C4:1 | D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 | C4:1 B3:1 C4:2 | G4:1.5 F4:.5 E4:1 D4:1 | C4:1 D4:1 E4:1 C4:1 | D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 | C4:1 B3:1 C4:2 | D4:1.5 E4:.5 F4:1 D4:1 | E4:1.5 F4:.5 G4:1 D4:1 | E4:.5 F#4:.5 G4:1 A4:.5 B4:.5 C5:1 | B4:1 A4:1 G4:2 | G4:1.5 F4:.5 E4:1 D4:1 | C4:1 D4:1 E4:1 C4:1 | A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 | E4:1 D4:1 C4:2',
   ch:'C:4 C:4 G7:2 C:2 C:1 G7:1 C:2 C:4 C:4 G7:2 C:2 C:1 G7:1 C:2 G7:4 C:2 G:2 D7:4 G:4 C:4 C:4 F:2 G7:2 C:1 G7:1 C:2'},
- {title:'Joy to the World', meter:'44', bpm:120, pickup:0, style:'march',
+ {title:'Joy to the World', meter:'44', bpm:120, pickup:0, style:'march', lang:'en',
+  lyr:'Joy to the world! the Lord is come; let earth re-ceive her King; / let ev-ery heart pre-pare Him room, and heav-en and na-ture _ sing, / and heav-en and na-ture sing, and heav-en and na-ture _ sing, _ _ / and heav\'n, and heav\'n _ and na-ture _ sing!',
   mel:'C5:2 B4:1.5 A4:.5 | G4:3 F4:1 | E4:2 D4:2 | C4:3 G4:1 | A4:3 A4:1 | B4:3 B4:1 | C5:3 C5:1 | C5:1 B4:1 A4:1 G4:1 | G4:1.5 F4:.5 E4:1 C5:1 | C5:1 B4:1 A4:1 G4:1 | G4:1.5 F4:.5 E4:1 E4:1 | E4:1 E4:1 E4:1 E4:.5 F4:.5 | G4:3 F4:.5 E4:.5 | D4:1 D4:1 D4:1 D4:.5 E4:.5 | F4:3 E4:.5 D4:.5 | C4:1 C5:2 A4:1 | G4:1.5 F4:.5 E4:1 F4:1 | E4:2 D4:2 | C4:4',
   ch:'C:4 C:3 G7:1 C:2 G7:2 C:4 F:4 G:4 C:4 C:4 G7:2 C:2 C:4 G7:2 C:2 C:4 C:4 G7:4 G7:4 C:2 F:2 C:4 C:2 G7:2 C:4'}
 ];
@@ -208,6 +217,20 @@ SONGS.forEach((s, idx) => {
   const mel = []; let t = -s.pickup;
   for (const tok of s.mel.split(/[\s|]+/)) { if (!tok) continue; const [n, d] = tok.split(':'); if (n !== 'R') mel.push({t, d:+d, m:midi(n)}); t += +d; }
   s.len = t + s.pickup;
+  // Liedtext: "/" = neue Zeile, "-" trennt Silben, "_" = Silbe wird über die nächste Note gezogen
+  s.lines = []; s.words = []; const syl = [];
+  s.lyr.split('/').forEach((ln, li) => {
+    const Lw = []; s.lines.push(Lw);
+    ln.trim().split(/\s+/).forEach(tok => {
+      if (tok === '_') { syl.push({li, w:s.words.length - 1, mel:1}); return; }
+      const wi = s.words.length, parts = tok.split('-');
+      s.words.push({text:tok.replace(/[-_]/g, ''), n:parts.filter(x => x !== '_').length});
+      Lw.push(wi);
+      parts.forEach(x => syl.push({li, w:wi, mel:x === '_' ? 1 : 0}));
+    });
+  });
+  if (syl.length !== mel.length) console.warn('Liedtext passt nicht:', s.title, syl.length, mel.length);
+  mel.forEach((e, n) => e.ly = syl[n] || syl[syl.length - 1]);
   const ch = []; let c = 0;
   for (const tok of s.ch.split(/\s+/)) { if (!tok) continue; const [n, d] = tok.split(':'); ch.push({t:c, d:+d, ...chordOf(n)}); c += +d; }
   const norm = x => ((x % s.len) + s.len) % s.len;
@@ -223,9 +246,11 @@ SONGS.forEach((s, idx) => {
     const k = at(e.t); let h = e.m - 4;
     for (let x = e.m - 3; x >= e.m - 10; x--) if (k.tones.includes(pc(x))) { h = x; break; }
     while (h < 55) h += 12; while (h > 72) h -= 12;
-    P.al.push({t:norm(e.t), d:e.d * .95, m:h, w:n});
-    P.ba.push({t:norm(e.t), d:e.d * .95, m:e.m - 12, w:n});
+    const off = (e.t + s.pickup) * 60 / s.bpm;   // Stelle der Silbe in der gerenderten Gesangsspur
+    P.al.push({t:norm(e.t), d:e.d, m:h, w:n, off, so:idx});
+    P.ba.push({t:norm(e.t), d:e.d, m:e.m - 12, w:n, off, so:idx});
   });
+  s.ly = mel.map(e => ({t:norm(e.t), ly:e.ly})).sort((a, b) => a.t - b.t);
   if (hymn) {
     mel.forEach(e => {
       const k = at(e.t); let h = e.m - 5;
@@ -260,6 +285,7 @@ SONGS.forEach((s, idx) => {
   for (const i in P) P[i].sort((a, b) => a.t - b.t);
   s.P = P;
 });
+window.XSC_SONGS = SONGS;   // für tools/sing.py (Gesangsspuren rendern)
 
 /* ---------- Audio ---------- */
 const VOICE = 1.1;
@@ -288,6 +314,19 @@ function unlockAudio(){
   }, 800);
 }
 addEventListener('pointerdown', () => { if (ctx && ctx.state !== 'running') unlockAudio(); }, true);
+/* Gesangsspuren mit echtem Liedtext (voices/<Lied>-<al|ba>.mp3, erzeugt mit tools/sing.py).
+   Fehlen sie (z. B. index.html direkt als Datei geöffnet), singen die Stimmen Vokale. */
+const RAW = {}, VB = {};
+SONGS.forEach(s => ['al', 'ba'].forEach(i => {
+  RAW[s.idx + i] = fetch(`voices/${s.idx}-${i}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+}));
+function decodeVoices(){
+  Object.keys(RAW).forEach(k => RAW[k].then(ab => {
+    if (!ab) return;
+    const done = b => { VB[k] = b; };
+    try { const pr = ctx.decodeAudioData(ab.slice(0), done, () => {}); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+  }));
+}
 function initAudio(){
   if (ctx) return;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -296,6 +335,7 @@ function initAudio(){
   const rev = ctx.createConvolver(), len = ctx.sampleRate * 2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3; }
   rev.buffer = ir; revIn = ctx.createGain(); revIn.gain.value = .2; revIn.connect(rev); rev.connect(comp);
+  decodeVoices();
   noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
 }
@@ -343,11 +383,20 @@ function tone(i, m, t, d, v, out, w){
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 1.2; lp.connect(g);
     const o = [osc('sawtooth', f, t, lp), osc('square', f / 2 * 2, t, lp)];
     const end = env(g, t, Math.min(d, .55), .025, .34 * v, .6, .09); o.forEach(x => x.stop(end));
+  } else if ((i === 'al' || i === 'ba') && w && VB[w.so + i]) {
+    // Silbe aus der gerenderten Spur; Chaos-Verstimmung über die Abspielgeschwindigkeit
+    const src = ctx.createBufferSource(); src.buffer = VB[w.so + i];
+    src.playbackRate.value = 2 ** ((m - w.m) / 12);
+    src.connect(g);
+    const seg = w.d * 60 / SONGS[w.so].bpm, len = Math.min(d, seg / src.playbackRate.value) + .012;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.95 * v, t + .012);
+    g.gain.setValueAtTime(.95 * v, t + len - .012); g.gain.linearRampToValueAtTime(0, t + len);
+    src.start(t, Math.max(0, w.off - .006), len + .01); src.stop(t + len + .02);
   } else if (i === 'al' || i === 'ba') {
     // Formant-Synthese: Stimmband-Ton durch drei Vokal-Filter, Silben "lu-a", "lu-o" …
     const V = i === 'al' ? {a:[850,1220,2810], o:[500,900,2830], u:[380,800,2700], e:[480,1900,2800]}
                          : {a:[650,1080,2650], o:[420,800,2580], u:[330,650,2500], e:[420,1750,2550]};
-    const T = V[['a','o','a','u','e','a','o'][(w | 0) % 7]], L = V.u;
+    const T = V[['a','o','a','u','e','a','o'][((w && w.w) | 0) % 7]], L = V.u;
     const pre = ctx.createGain();
     const o = osc('sawtooth', f * .97, t, pre); o.frequency.linearRampToValueAtTime(f, t + .07);
     [[0, 1, 9], [1, .55, 11], [2, .25, 14]].forEach(([k, a, q]) => {
@@ -446,7 +495,7 @@ function fire(i, x, e, o){
     if (o.mode === 'late') t += o.off + (Math.random() - .5) * o.jit;
   }
   if (t < ctx.currentTime) return;
-  tone(i, m, t, d, v, null, e.w);
+  tone(i, m, t, d, v, null, e);
   nq.push({t, i, m, d});
 }
 function scheduleRange(a, b){
@@ -667,7 +716,7 @@ function drawCards(){
   $('cards').innerHTML = MUS.map((d, n) => `<article class="card" style="--c:${d.c}">
     <h3>${n + 1}. ${d.name}<small>${d.inst}</small></h3>
     <button class="btn" id="mute-${d.id}" aria-pressed="false">Stumm</button>
-    <label class="kOnly" for="u-${d.id}">Unfug<select id="u-${d.id}"><option value="none">Keiner (brav)</option>${modesFor(d.id).map(k => `<option value="${k}">${label(d.id, k)}</option>`).join('')}</select></label>
+    <label class="kOnly" for="u-${d.id}">Unfug<select id="u-${d.id}"><option value="none">Keiner</option>${modesFor(d.id).map(k => `<option value="${k}">${label(d.id, k)}</option>`).join('')}</select></label>
     <button class="btn red qOnly" id="g-${d.id}">Der war's!</button>
   </article>`).join('');
   MUS.forEach(d => {
@@ -765,6 +814,23 @@ function setMode(m){
 }
 function setLevel(l){ level = l; [0, 1, 2].forEach(k => $('lv' + k).setAttribute('aria-pressed', k === l)); save(); }
 
+/* ---------- Liedtext ---------- */
+let lyKey = '';
+function showLyrics(p){
+  const el = $('lyr');
+  if (p == null) { if (lyKey) { lyKey = ''; el.textContent = ''; } return; }
+  const q = ((p % cur.len) + cur.len) % cur.len;
+  let cu = cur.ly[cur.ly.length - 1];
+  for (const x of cur.ly) { if (x.t <= q + .02) cu = x; else break; }
+  const key = cur.idx + ':' + cu.ly.li + ':' + cu.ly.w;
+  if (key === lyKey) return; lyKey = key;
+  el.innerHTML = '';
+  cur.lines[cu.ly.li].forEach(wi => {
+    const b = document.createElement('span'); if (wi === cu.ly.w) b.className = 'on';
+    b.textContent = cur.words[wi].text; el.append(b, ' ');
+  });
+}
+
 /* ---------- Animation ---------- */
 function frame(){
   requestAnimationFrame(frame);
@@ -784,6 +850,7 @@ function frame(){
     }
   }
   const p = playing ? posAt(now) : null;
+  showLyrics(p);
   if (playing && p >= -cur.pickup) $('progI').style.width = (((p % cur.len) + cur.len) % cur.len / cur.len * 100).toFixed(1) + '%';
   IDS.forEach(i => {
     const v = vis[i]; if (!v.bob) return;
