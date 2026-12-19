@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xmas Song Chaos</title>
-<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne miauen vier Katzen mit Weihnachtsmützen mit, die Bengalkatzen Luna und Cleo und die Maine Coons Maxx und Teena, jede mit eigener Stimme. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, dazu das brasilianische Bate o Sino als Samba (die Katzen tragen dann grün-gelbe Mützen), die Nationalhymnen von Brasilien, der Schweiz, Italien, den Niederlanden, Österreich und Grossbritannien, zu denen eine Katze die passende Landesfahne schwenkt, sowie ein eigener Song, auf einer verschneiten Bühne vor einem Bergdorf mit Kirche, Laternen und Schlitten am Nachthimmel. Ein Wetterregler reicht von schön und ruhig bis Orkan: Wind verweht Töne, Musiker stemmen sich dagegen, Mützen fliegen. Ein Tageszeitregler ändert Himmel, Sonne, Mond und beleuchtete Fenster. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
+<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne miauen vier Katzen mit Weihnachtsmützen mit, die Bengalkatzen Luna und Cleo und die Maine Coons Maxx und Teena, jede mit eigener Stimme. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, dazu das brasilianische Bate o Sino als Samba (die Katzen tragen dann grün-gelbe Mützen), die Nationalhymnen von Brasilien, der Schweiz, Italien, den Niederlanden, Österreich und Grossbritannien, zu denen eine Katze die passende Landesfahne schwenkt, sowie ein eigener Song, auf einer verschneiten Bühne mit Glühweinstand vor einem Bergdorf mit Kirche, Laternen und Schlitten am Nachthimmel. Ein Wetterregler reicht von schön und ruhig bis Orkan: Wind verweht Töne, Musiker stemmen sich dagegen, Mützen fliegen. Ein Tageszeitregler ändert Himmel, Sonne, Mond und beleuchtete Fenster. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
@@ -84,6 +84,7 @@ footer p{margin:4px 0}
 /* Bühne */
 .lt{animation:tw 1.6s ease-in-out infinite}
 @keyframes tw{50%{opacity:.3}}
+#stall{cursor:pointer}#stall:focus:not(:focus-visible){outline:none}
 /* Brasilianisches Lied: Katzenmützen grün-gelb mit blauem Bommel */
 #stage.br .chat{fill:#009c3b}#stage.br .cbrim{fill:#ffdf00}#stage.br .cpom{fill:#1e40af}
 .puff{font:700 30px Nunito,sans-serif;animation:puff 1.3s ease-out forwards;pointer-events:none}
@@ -172,7 +173,7 @@ footer p{margin:4px 0}
 
 <footer class="band"><div class="wrap">
   <p>Die 14 klassischen Lieder sind gemeinfrei (Notensätze u. a. nach Musikpiraten und bbloomf/christmas-carols): Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Bate o Sino“: Melodie J. L. Pierpont (1857), brasilianischer Text Evaldo Rui, hier als Samba. Nationalhymnen (alle gemeinfrei): Brasilien (F. M. da Silva / O. Duque-Estrada), Schweiz (A. Zwyssig / L. Widmer), Italien (M. Novaro / G. Mameli), Niederlande (Wilhelmus, 16. Jh.), Österreich (Mozart/Holzer zugeschrieben / P. von Preradović), Grossbritannien (traditionell). „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
-  <p>Xmas Song Chaos · Version 1.11 · 19.12.2026 · © Chrizzz</p>
+  <p>Xmas Song Chaos · Version 1.12 · 19.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -956,7 +957,36 @@ function drawStage(){
     <rect class="win" x="${x - w * .32}" y="${y - h * .7}" width="${w * .22}" height="${h * .3}" fill="#ffd36b"/><rect class="win" x="${x + w * .1}" y="${y - h * .7}" width="${w * .22}" height="${h * .3}" fill="#ffd36b"/></g>`;
   const HOUSES = [[236, 322, 34, 24, '#a05a3c', 1], [278, 326, 28, 20, '#8a4b6b', 0], [620, 330, 32, 22, '#7a5a3a', 1], [662, 328, 26, 19, '#a05a3c', 0], [860, 333, 34, 24, '#5d6f8a', 1], [1065, 328, 30, 22, '#8a4b6b', 1]];
   SMOKE.length = 0; HOUSES.forEach(([x, y, w, h, , ch]) => { if (ch) SMOKE.push({x:x + w * .18 + 3.5, y:y - h - w * .42}); });
-  const smoke = SMOKE.map((c, k) => Array.from({length:4}, (_, j) => `<circle class="sm" data-c="${k}" data-j="${j}" r="5" fill="#e8eef8"/>`).join('')).join('');
+  // Glühweinstand links vorne; Dampf aus dem Topf weht wie der Kaminrauch mit dem Wind
+  const SX = 122, SY = 770, SS = .82, stalls = Array.from({length:8}, (_, k) => k);
+  SMOKE.push({x:SX - 38 * SS, y:SY - 102 * SS, s:1.6, stall:1});
+  const stall = `<g id="stall" transform="translate(${SX},${SY}) scale(${SS})" tabindex="0" role="button" aria-label="Glühweinstand">
+    <ellipse cx="0" cy="2" rx="104" ry="10" fill="#000" opacity=".3"/>
+    <circle class="glow" cx="0" cy="-110" r="120" fill="url(#glow)"/>
+    <rect x="-80" y="-165" width="160" height="165" fill="#6b3a1f"/>
+    ${[-50, -20, 10, 40].map(x => `<line x1="${x}" y1="-165" x2="${x}" y2="0" stroke="#4e2a15" stroke-width="2"/>`).join('')}
+    <rect x="-70" y="-150" width="140" height="6" fill="#4e2a15"/>
+    ${[[-58, '#2f6b3a'], [-44, '#7a1030'], [-30, '#7a1030'], [30, '#2f6b3a'], [44, '#7a1030'], [58, '#c8a24a']].map(([x, c]) => `<rect x="${x - 4}" y="-172" width="8" height="22" rx="3" fill="${c}"/><rect x="${x - 1.5}" y="-178" width="3" height="7" fill="${c}"/>`).join('')}
+    <rect class="win" x="-22" y="-148" width="44" height="30" rx="3" fill="#ffd36b" opacity=".9"/>
+    <text x="0" y="-128" text-anchor="middle" font-size="11" font-weight="800" fill="#6b3a1f" font-family="Nunito,sans-serif">heiss &amp; süss</text>
+    <rect x="-86" y="-200" width="8" height="200" fill="#5a3019"/><rect x="78" y="-200" width="8" height="200" fill="#5a3019"/>
+    <rect x="-88" y="-62" width="176" height="62" fill="#8a5230"/><rect x="-94" y="-68" width="188" height="9" rx="2" fill="#a8683a"/>
+    <path d="M-60,-40 h24 M-14,-40 h28 M36,-40 h24" stroke="#6b3a1f" stroke-width="3"/>
+    <path d="M-84,-30 Q-40,-16 0,-30 Q40,-16 84,-30" stroke="#1f6b45" stroke-width="7" fill="none"/>
+    ${[-62, -30, 0, 30, 62].map((x, k) => `<circle cx="${x}" cy="${-22 - (k % 2) * 3}" r="4" fill="#e0262f"/>`).join('')}
+    <rect x="-62" y="-100" width="46" height="32" rx="7" fill="#3a3d45"/><ellipse cx="-39" cy="-100" rx="23" ry="5" fill="#7a1030"/>
+    <path d="M-66,-92 q-8,4 0,10 M-12,-92 q8,4 0,10" stroke="#3a3d45" stroke-width="3" fill="none"/>
+    <path d="M-50,-104 v-14 q12,-8 24,0 v14" stroke="#8b8f99" stroke-width="3" fill="none"/>
+    ${[4, 24, 44, 64].map((x, k) => `<rect x="${x - 7}" y="-86" width="14" height="18" rx="2" fill="${k % 2 ? '#d62839' : '#f4f8ff'}"/><path d="M${x + 7},-82 q6,0 6,5 q0,5 -6,5" stroke="${k % 2 ? '#d62839' : '#f4f8ff'}" stroke-width="2.5" fill="none"/><ellipse cx="${x}" cy="-86" rx="6" ry="1.8" fill="#7a1030"/>`).join('')}
+    <path d="M-100,-206 L0,-246 L100,-206Z" fill="#7a3e1c"/><path d="M-104,-204 L0,-248 L104,-204 L96,-198 L0,-236 L-96,-198Z" fill="#f4f8ff"/>
+    ${stalls.map(k => `<rect x="${-96 + k * 24}" y="-206" width="24" height="26" fill="${k % 2 ? '#fff' : '#c8202f'}"/><circle cx="${-84 + k * 24}" cy="-180" r="12" fill="${k % 2 ? '#fff' : '#c8202f'}"/>`).join('')}
+    ${stalls.map(k => `<circle class="lt" cx="${-84 + k * 24}" cy="-166" r="4.5" fill="${bulbs[k % 4]}" style="animation-delay:${k * .2}s"/>`).join('')}
+    <rect x="-64" y="-240" width="128" height="30" rx="6" fill="#2b1a0e" stroke="#f2c14e" stroke-width="2.5"/>
+    <text x="0" y="-218" text-anchor="middle" font-size="21" font-weight="800" fill="#f2c14e" font-family="Nunito,sans-serif">Glühwein</text>
+    <path d="M-72,-232 l6,-12 6,12Z M72,-232 l-6,-12 -6,12Z" fill="#1f6b45"/><circle cx="-66" cy="-246" r="3" fill="#ffd34d"/><circle cx="66" cy="-246" r="3" fill="#ffd34d"/>
+  </g>`;
+  const steam = SMOKE.map((c, k) => c.stall ? Array.from({length:5}, (_, j) => `<circle class="sm" data-c="${k}" data-j="${j}" r="5" fill="#f4f8ff"/>`).join('') : '').join('');
+  const smoke = SMOKE.map((c, k) => c.stall ? '' : Array.from({length:4}, (_, j) => `<circle class="sm" data-c="${k}" data-j="${j}" r="5" fill="#e8eef8"/>`).join('')).join('');
   const church = `<g><rect x="452" y="300" width="44" height="36" fill="#c9b8a0"/><path d="M446,300 L474,278 L502,300Z" fill="#f4f8ff"/>
     <rect x="490" y="250" width="18" height="86" fill="#bfae95"/><path d="M486,252 L499,212 L512,252Z" fill="#f4f8ff"/><path d="M499,204 V216 M494,208 H504" stroke="#f2c14e" stroke-width="2.5"/>
     <path class="win" d="M466,330 V314 Q474,304 482,314 V330Z" fill="#ffd36b"/><circle class="win" cx="499" cy="268" r="4" fill="#ffd36b"/></g>`;
@@ -1002,6 +1032,7 @@ function drawStage(){
   <path d="M0,40 ${Array.from({length:W / 100}, (_, k) => `Q${k * 100 + 50},70 ${(k + 1) * 100},40`).join(' ')}" stroke="#1f6b45" stroke-width="9" fill="none" stroke-dasharray="3 3"/>
   ${lights}
   ${tree}
+  ${stall}<g id="steam">${steam}</g>
   ${MUS.map((d, n) => musician(d, n + 1)).join('')}
   <g id="fx"></g>
   <g id="snow">${flakes}</g>`;
@@ -1012,8 +1043,12 @@ function drawStage(){
     vis[d.id].g = g; vis[d.id].bob = g.querySelector('.bob'); vis[d.id].mouth = g.querySelector('.mouth'); vis[d.id].bell = d.cat ? [0, d.cat === 'coon' ? -92 : -84] : instrument(d).bell;
     vis[d.id].hat = g.querySelector('.hat');
   });
+  // Glühweinstand antippen: eine Runde für die Kapelle
+  const sip = () => log(pick(['Prost! Die Kapelle wärmt sich mit Glühwein auf.', 'Sepp bestellt einen Glühwein mit Schuss.', 'Pia verbrennt sich die Zunge am Glühwein.', 'Ruedi trommelt den Takt auf den Glühweinbecher.', 'Die Katzen schnuppern neugierig am Glühweintopf.', 'Eine Runde Glühwein für alle – die Finger tauen auf.']));
+  $('stall').addEventListener('click', sip);
+  $('stall').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); sip(); } });
   flagOn = null;
-  STG.fl = [...document.querySelectorAll('#snow .fl')]; STG.sm = [...document.querySelectorAll('#smoke .sm')];
+  STG.fl = [...document.querySelectorAll('#snow .fl')]; STG.sm = [...document.querySelectorAll('.sm')];
   STG.bt = [...document.querySelectorAll('.bt')]; STG.cl = [...document.querySelectorAll('#clouds .cl')];
   STG.win = [...document.querySelectorAll('.win')]; STG.glow = [...document.querySelectorAll('.glow')];
   applySky();
@@ -1105,9 +1140,9 @@ function weatherFrame(){
   });
   // Kaminrauch weht mit dem Wind
   STG.sm.forEach(el => {
-    const c = SMOKE[+el.dataset.c], ph = ((now * .35 + +el.dataset.j * .25 + +el.dataset.c * .13) % 1);
-    el.setAttribute('cx', (c.x + ph * (8 + wind * 140)).toFixed(1)); el.setAttribute('cy', (c.y - ph * 46 * (1 - wind * .7)).toFixed(1));
-    el.setAttribute('r', (3 + ph * 8).toFixed(1)); el.setAttribute('opacity', ((1 - ph) * .55).toFixed(2));
+    const c = SMOKE[+el.dataset.c], k = c.s || 1, ph = ((now * .35 + +el.dataset.j * (c.stall ? .2 : .25) + +el.dataset.c * .13) % 1);
+    el.setAttribute('cx', (c.x + ph * (8 + wind * 140) * k + (c.stall ? 4 * Math.sin(now * 2 + ph * 6) : 0)).toFixed(1)); el.setAttribute('cy', (c.y - ph * 46 * k * (1 - wind * .7)).toFixed(1));
+    el.setAttribute('r', ((3 + ph * 8) * k).toFixed(1)); el.setAttribute('opacity', ((1 - ph) * (c.stall ? .45 : .55)).toFixed(2));
   });
   if (REDUCED) return;
   // Bäume biegen sich, Wolken ziehen

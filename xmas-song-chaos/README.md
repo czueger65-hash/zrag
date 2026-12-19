@@ -67,7 +67,7 @@ Die Regler gelten in beiden Modi und werden gespeichert.
 
 **Tageszeit** (00:00–23:45): Himmelsfarben von Nacht über Morgenrot und Tageshimmel bis Abendrot, Sonne und Mond auf ihrer Bahn, Sterne nur bei Dunkelheit, Fenster und Laternen leuchten am Abend. Nachts zieht gelegentlich ein Rentierschlitten über den Himmel.
 
-Kulisse: Bergkette mit Schneegipfeln, Dorf mit Kirche, Häusern mit Kaminrauch und Laternen, Tannengirlande, Kränze an den Vorhängen, Geschenke unter dem Christbaum.
+Kulisse: Glühweinstand links vorne (dampfender Topf, Lichterkette, Becher; antippen für eine Runde Glühwein im Protokoll), Bergkette mit Schneegipfeln, Dorf mit Kirche, Häusern mit Kaminrauch und Laternen, Tannengirlande, Kränze an den Vorhängen, Geschenke unter dem Christbaum.
 
 ## Modi
 
