@@ -38,6 +38,10 @@ h1{font:700 clamp(36px,6vw,52px)/1.05 "Mountains of Christmas",Georgia,serif;mar
 .prog i{display:block;height:100%;width:0;background:var(--gold)}
 .lyr{font-size:18px;line-height:1.35;margin-top:6px;min-height:1.35em;color:var(--mut)}
 .lyr .on{color:var(--snow);font-weight:800}
+.reclyr{columns:2 260px;column-gap:32px}
+.reclyr div{break-inside:avoid;margin-bottom:14px}
+.reclyr h3{font-size:14px;color:var(--gold);margin:0 0 2px;font-weight:800}
+.reclyr p{margin:0;line-height:1.5}
 .lyr small{font-size:13px}
 main{padding-bottom:28px}
 .panel{background:var(--panel);border-radius:18px;padding:16px;margin-top:14px}
@@ -122,6 +126,13 @@ footer p{margin:4px 0}
     </div>
   </section>
 
+  <section class="panel kOnly" id="recPanel" hidden>
+    <h2 id="recT"></h2>
+    <p id="recBy" style="margin:-6px 0 10px;color:var(--mut)"></p>
+    <p style="margin:0 0 10px;color:var(--mut)">Dieses Lied ist eine fertige Aufnahme: Die Kapelle bewegt sich im Takt, Stummschalten und Unfug pro Musiker wirken hier nicht. Die Chaos-Automatik lässt stattdessen die Aufnahme leiern, aussetzen und springen – und ab und zu spielt jemand ein anderes Lied dazwischen.</p>
+    <div id="recLyr" class="reclyr"></div>
+  </section>
+
   <section class="panel qOnly">
     <div class="grid2">
       <div>
@@ -149,8 +160,8 @@ footer p{margin:4px 0}
 </div></main>
 
 <footer class="band"><div class="wrap">
-  <p>Alle sieben Melodien und Liedtexte sind gemeinfrei. Instrumente entstehen live im Browser; der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert.</p>
-  <p>Xmas Song Chaos · Version 1.04 · 18.12.2026 · © Chrizzz</p>
+  <p>Die sieben klassischen Lieder sind gemeinfrei: Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
+  <p>Xmas Song Chaos · Version 1.05 · 19.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -188,7 +199,11 @@ const SONGS = [
  {title:'Ihr Kinderlein kommet', meter:'44', bpm:100, pickup:.5, style:'march', lang:'de',
   lyr:'Ihr Kin-der-lein kom-met, o kom-met doch all! / Zur Krip-pe her kom-met in Beth-le-hems Stall / und seht, was in die-ser hoch-hei-li-gen Nacht / der Va-ter im Him-mel für Freu-de uns macht.',
   mel:'A4:.5 | A4:1 F#4:.5 A4:.5 A4:1 F#4:.5 A4:.5 | G4:1 E4:.5 G4:.5 F#4:1 R:.5 A4:.5 | A4:1 F#4:.5 A4:.5 A4:1 F#4:.5 A4:.5 | G4:1 E4:.5 G4:.5 F#4:1 R:.5 F#4:.5 | E4:1 E4:.5 E4:.5 G4:1 G4:.5 G4:.5 | F#4:1 F#4:.5 F#4:.5 B4:1 R:.5 B4:.5 | A4:1 A4:.5 A4:.5 D5:1 A4:.5 F#4:.5 | A4:1 G4:.5 E4:.5 D4:1.5',
-  ch:'D:4 A7:2 D:6 A7:2 D:2 A:2 A7:2 D:2 G:2 A:2 D:2 A7:2 D:2'}
+  ch:'D:4 A7:2 D:6 A7:2 D:2 A:2 A7:2 D:2 G:2 A:2 D:2 A7:2 D:2'},
+ // Aufnahme (eigener Song von Chrizzz, erstellt mit Suno): wird als Ganzes abgespielt, die Kapelle bewegt sich im Takt.
+ // 6/8-Takt mit 100 punktierten Vierteln pro Minute = 150 Viertel pro Minute; der erste Takt beginnt bei 0 s.
+ {title:'Peace on This Christmas', rec:'songs/peace-on-this-christmas.mp3', dur:158.184, meter:'68', bpm:150, pickup:0,
+  by:'Chrizzz, erstellt mit Suno', lyrText:"[Verse 1]\nSnow rests softly on the garden wall\nWarm bread waits beside the window pane\nLittle hands hang paper stars inside\nAnd we hear the sleigh bells far away\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Verse 2]\nGrandma tells us stories by the tree\nCousins pass the ribbons, red and green\nSomeone brought a mitten for a friend\nThere is room for all to join our scene\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Bridge]\nIf a neighbor’s far from home tonight\nWe can share a candle, share a song\nSmall acts of love can travel far\nAnd help the winter feel less long\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Outro]\nGoodnight, dear winter, goodnight, dear friends\nMay peace stay with us when the carol ends"}
 ];
 
 /* ---------- Musiker ---------- */
@@ -217,6 +232,11 @@ function chordOf(s){
 }
 SONGS.forEach((s, idx) => {
   s.idx = idx;
+  if (s.rec) {
+    s.bl = 3; s.beat = 1.5; s.len = s.dur * s.bpm / 60;
+    s.P = Object.fromEntries(IDS.map(i => [i, []])); s.lines = []; s.words = []; s.ly = [];
+    return;
+  }
   const bl = s.bl = s.meter === '44' ? 4 : 3;
   s.beat = s.meter === '68' ? 1.5 : 1;
   const mel = []; let t = -s.pickup;
@@ -290,7 +310,7 @@ SONGS.forEach((s, idx) => {
   for (const i in P) P[i].sort((a, b) => a.t - b.t);
   s.P = P;
 });
-window.XSC_SONGS = SONGS;   // für tools/sing.py (Gesangsspuren rendern)
+window.XSC_SONGS = SONGS.filter(s => !s.rec);   // für tools/sing.py (Gesangsspuren rendern)
 
 /* ---------- Audio ---------- */
 const VOICE = 1.1;
@@ -322,10 +342,30 @@ addEventListener('pointerdown', () => { if (ctx && ctx.state !== 'running') unlo
 /* Gesangsspuren mit echtem Liedtext (voices/<Lied>-<al|ba>.mp3, erzeugt mit tools/sing.py).
    Fehlen sie (z. B. index.html direkt als Datei geöffnet), singen die Stimmen Vokale. */
 const RAW = {}, VB = {};
-SONGS.forEach(s => ['al', 'ba'].forEach(i => {
+SONGS.filter(s => !s.rec).forEach(s => ['al', 'ba'].forEach(i => {
   RAW[s.idx + i] = fetch(`voices/${s.idx}-${i}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
 }));
+const RECRAW = {}, RECP = {}, RECB = {};
+SONGS.forEach(s => { if (s.rec) RECRAW[s.idx] = fetch(s.rec).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
+let recSrc = null, recGain = null;
+function recPlay(when){
+  const b = RECB[cur.idx]; if (!b || !playing) return;
+  recGain = ctx.createGain(); recGain.connect(sg);
+  recSrc = ctx.createBufferSource(); recSrc.buffer = b; recSrc.loop = true;
+  recSrc.playbackRate.value = tempoF * tempoChaos; recSrc.connect(recGain);
+  const off = ((posAt(when) * 60 / cur.bpm) % b.duration + b.duration) % b.duration;
+  recSrc.start(when, off);
+}
+function recStop(){ if (recSrc) { try { recSrc.stop(); } catch (e) {} recSrc = null; } }
+function rateSync(){ if (recSrc) recSrc.playbackRate.setValueAtTime(tempoF * tempoChaos, Math.max(aT, ctx.currentTime)); }
+function recJump(d){
+  const t0 = ctx.currentTime + .06; recStop();
+  aP = posAt(t0) + d; aT = t0; pos = aP; recPlay(t0);
+}
 function decodeVoices(){
+  Object.keys(RECRAW).forEach(k => RECP[k] = RECRAW[k].then(ab => ab && new Promise(res => {
+    try { const pr = ctx.decodeAudioData(ab, b => { RECB[k] = b; res(b); }, () => res(null)); if (pr && pr.catch) pr.catch(() => res(null)); } catch (e) { res(null); }
+  })));
   Object.keys(RAW).forEach(k => RAW[k].then(ab => {
     if (!ab) return;
     const done = b => { VB[k] = b; };
@@ -452,7 +492,7 @@ function makeChaos(i, k, lv){
   if (k === 'wrong') { o.p = lv === 2 ? .22 : lv === 1 ? .4 : .5; o.steps = lv === 2 ? [-1, 1] : [-2, -1, 1, 2, 6]; }
   if (k === 'late') { o.off = lv === 2 ? .09 : lv === 1 ? .17 : .22; o.jit = lv === 2 ? .04 : .1; }
   if (k === 'song') {
-    let pool = SONGS.filter(s => s !== cur);
+    let pool = SONGS.filter(s => s !== cur && !s.rec);
     if (i === 'dr') { const other = pool.filter(s => s.meter !== cur.meter); if (other.length) pool = other; }
     o.song = pick(pool).idx;
   }
@@ -512,15 +552,22 @@ function scheduleRange(a, b){
   });
 }
 function onBar(n){
-  const bars = cur.len / cur.bl, inSong = ((n % bars) + bars) % bars;
-  $('nowB').textContent = `Takt ${inSong + 1} von ${bars}` + (tempoChaos !== 1 ? ' · Tempo außer Kontrolle' : '');
+  if (n >= tempoUntil && tempoChaos !== 1) { reanchor(); tempoChaos = 1; rateSync(); log('Das Tempo hat sich wieder eingependelt.'); }
+  const mmss = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+  if (cur.rec) {
+    const sec = ((n * cur.bl % cur.len) + cur.len) % cur.len * 60 / cur.bpm;
+    $('nowB').textContent = `${mmss(sec)} von ${mmss(cur.dur)}` + (tempoChaos !== 1 ? ' · Tempo außer Kontrolle' : '');
+  } else {
+    const bars = cur.len / cur.bl, inSong = ((n % bars) + bars) % bars;
+    $('nowB').textContent = `Takt ${inSong + 1} von ${bars}` + (tempoChaos !== 1 ? ' · Tempo außer Kontrolle' : '');
+  }
   if (mode !== 'k') return;
   IDS.forEach(i => {
     const a = auto[i];
     if (a && n >= a.until) { delete auto[i]; if (!manual[i] || manual[i].mode === 'none') log(`${M[i].name} (${M[i].inst}) ist wieder bei der Sache.`); }
   });
-  if (n >= tempoUntil && tempoChaos !== 1) { reanchor(); tempoChaos = 1; log('Das Tempo hat sich wieder eingependelt.'); }
   if (chaosL <= 0) { drawState(); return; }
+  if (cur.rec) { recChaos(n); drawState(); return; }
   IDS.forEach(i => {
     if (auto[i] || (manual[i] && manual[i].mode !== 'none')) return;
     if (Math.random() < chaosL * .14) {
@@ -529,10 +576,29 @@ function onBar(n){
     }
   });
   if (chaosL > .5 && tempoChaos === 1 && Math.random() < (chaosL - .5) * .4) {
-    reanchor(); tempoChaos = pick([.72, .8, 1.25, 1.35]); tempoUntil = n + 2;
+    reanchor(); tempoChaos = pick([.72, .8, 1.25, 1.35]); tempoUntil = n + 2; rateSync();
     log(tempoChaos > 1 ? 'Die Kapelle wird immer schneller!' : 'Die Kapelle schleppt sich dahin …');
   }
   drawState();
+}
+// Chaos bei der Aufnahme: einzelne Spuren gibt es nicht, also trifft es die ganze Aufnahme
+function recChaos(n){
+  if (Math.random() >= chaosL * .3) return;
+  const k = pick(['tempo', 'drop', 'skip', 'crash']);
+  if (k === 'tempo' && tempoChaos === 1) {
+    reanchor(); tempoChaos = pick([.8, .88, 1.15, 1.25]); tempoUntil = n + 2; rateSync();
+    log(tempoChaos > 1 ? 'Die Aufnahme rast los!' : 'Die Aufnahme leiert …');
+  } else if (k === 'drop' && recGain) {
+    const t0 = timeAt(pos); recGain.gain.setValueAtTime(0, t0); recGain.gain.setValueAtTime(1, t0 + .7);
+    log('Stromausfall! Die Musik setzt kurz aus.');
+  } else if (k === 'skip' && recSrc) {
+    recJump(-cur.bl); log('Die Platte springt!');
+  } else {
+    const i = pick(IDS.filter(x => !auto[x]));
+    if (!i) return;
+    auto[i] = makeChaos(i, 'song', 3); auto[i].until = n + 2;
+    log(`${M[i].name} (${M[i].inst}) ${verb(i)} „${SONGS[auto[i].song].title}“ dazwischen!`);
+  }
 }
 function reanchor(){ if (!playing) return; aT = timeAt(pos); aP = pos; }
 function tick(){
@@ -555,9 +621,20 @@ function start(){
   playing = true; timer = setInterval(tick, 25); tick();
   $('play').textContent = 'Stopp'; $('play').setAttribute('aria-pressed', 'true');
   $('nowB').textContent = cur.pickup ? 'Auftakt' : 'Takt 1 von ' + cur.len / cur.bl;
+  if (cur.rec) {
+    if (RECB[cur.idx]) recPlay(aT);
+    else {
+      $('nowB').textContent = 'Aufnahme wird geladen …';
+      const s = cur;
+      (RECP[s.idx] || Promise.resolve(null)).then(b => {
+        if (!b) { $('nowB').textContent = 'Aufnahme nicht verfügbar (index.html über einen Webserver öffnen)'; return; }
+        if (playing && cur === s && !recSrc) recPlay(ctx.currentTime + .05);
+      });
+    }
+  }
 }
 function stop(quiet){
-  playing = false; clearInterval(timer); nq.length = 0;
+  playing = false; clearInterval(timer); nq.length = 0; recStop();
   if (!quiet && silentEl) setTimeout(() => { if (!playing) silentEl.pause(); }, 2500);
   if (sg && ctx) { sg.gain.setTargetAtTime(0, ctx.currentTime, .03); }
   if (!quiet) { $('play').textContent = 'Abspielen'; $('play').setAttribute('aria-pressed', 'false'); $('nowB').textContent = 'Angehalten'; }
@@ -753,6 +830,20 @@ function drawSongs(){
 }
 function drawState(){
   $('nowT').textContent = cur.title;
+  const rp = $('recPanel');
+  if (rp.hidden === !!cur.rec || rp.dataset.s !== String(cur.idx)) {
+    rp.hidden = !cur.rec; rp.dataset.s = cur.idx;
+    if (cur.rec) {
+      $('recT').textContent = cur.title; $('recBy').textContent = cur.by;
+      const box = $('recLyr'); box.innerHTML = '';
+      cur.lyrText.split(/\n(?=\[)/).forEach(part => {
+        const d = document.createElement('div'), [head, ...rows] = part.split('\n');
+        const h = document.createElement('h3'); h.textContent = head.replace(/[\[\]]/g, ''); d.append(h);
+        const pEl = document.createElement('p'); rows.forEach((r, k) => { if (k) pEl.append(document.createElement('br')); pEl.append(r); }); d.append(pEl);
+        box.append(d);
+      });
+    }
+  }
   IDS.forEach(i => {
     const o = effOf(i), v = vis[i], g = v.g; if (!g) return;
     g.classList.toggle('muted', muted[i]);
@@ -765,7 +856,7 @@ function drawState(){
     const b = g.querySelector('.bub'), txt = show ? bubbleText(i, o) : '';
     b.setAttribute('display', txt ? 'inline' : 'none');
     if (txt) { b.querySelector('text').textContent = txt; const w = Math.max(110, txt.length * 16 + 40); const r = b.querySelector('rect'); r.setAttribute('width', w); r.setAttribute('x', -w / 2); }
-    const sel = $('u-' + i); if (sel) sel.value = manual[i] ? manual[i].mode : 'none';
+    const sel = $('u-' + i); if (sel) { sel.value = manual[i] ? manual[i].mode : 'none'; sel.disabled = !!cur.rec; }
   });
 }
 function log(msg){
@@ -777,7 +868,7 @@ function log(msg){
 function newRound(){
   stop(true);
   IDS.forEach(i => { delete auto[i]; manual[i] = {mode:'none'}; muted[i] = false; });
-  cur = pick(SONGS);
+  cur = pick(SONGS.filter(s => !s.rec));
   const i = pick(IDS);
   const pool = level === 0 ? (i === 'dr' ? ['sleep', 'song'] : ['sleep', 'song', 'key'])
              : level === 1 ? (i === 'dr' ? ['wrong', 'late'] : ['wrong', 'key', 'late', 'song'])
@@ -823,7 +914,7 @@ function setLevel(l){ level = l; [0, 1, 2].forEach(k => $('lv' + k).setAttribute
 let lyKey = '';
 function showLyrics(p){
   const el = $('lyr');
-  if (p == null) { if (lyKey) { lyKey = ''; el.textContent = ''; } return; }
+  if (p == null || !cur.ly.length) { if (lyKey) { lyKey = ''; el.textContent = ''; } return; }
   const q = ((p % cur.len) + cur.len) % cur.len;
   let cu = cur.ly[cur.ly.length - 1];
   for (const x of cur.ly) { if (x.t <= q + .02) cu = x; else break; }
@@ -899,11 +990,11 @@ $('play').addEventListener('click', () => {
   if (playing) { stop(); return; }
   if (mode === 'q' && (!Q || Q.done)) newRound(); else start();
 });
-$('tempo').addEventListener('input', e => { reanchor(); tempoF = e.target.value / 100; $('tempoO').textContent = e.target.value + ' %'; save(); });
+$('tempo').addEventListener('input', e => { reanchor(); tempoF = e.target.value / 100; rateSync(); $('tempoO').textContent = e.target.value + ' %'; save(); });
 $('chaos').addEventListener('input', e => { chaosL = e.target.value / 100; $('chaosO').textContent = e.target.value + ' %'; save(); });
 $('order').addEventListener('click', () => {
   IDS.forEach(i => { delete auto[i]; manual[i] = {mode:'none'}; });
-  if (tempoChaos !== 1) { reanchor(); tempoChaos = 1; }
+  if (tempoChaos !== 1) { reanchor(); tempoChaos = 1; rateSync(); }
   log('Alle zur Ordnung gerufen – die Kapelle spielt wieder brav.'); drawState();
 });
 $('mayhem').addEventListener('click', () => {

@@ -36,6 +36,8 @@ Im Spiel wird jede Silbe einzeln aus der Spur abgespielt, deshalb funktionieren 
 
 Jingle Bells · Stille Nacht · O Tannenbaum · We Wish You a Merry Christmas · Deck the Halls · Joy to the World · Ihr Kinderlein kommet (alle gemeinfrei, Endlosschleife). „Ihr Kinderlein kommet“ folgt der gemeinfreien Notenfassung der Musikpiraten (Melodie J. A. P. Schulz 1794, Text C. von Schmid 1798).
 
+Zusätzlich: **Peace on This Christmas** – eigener Song von Chrizzz, erstellt mit Suno (`songs/peace-on-this-christmas.mp3`, 2:38, 6/8-Takt, 100 punktierte Viertel pro Minute). Er wird als fertige Aufnahme abgespielt; die Kapelle bewegt sich im Takt, der Liedtext steht vollständig unter der Bühne. Stummschalten und Unfug pro Musiker wirken hier nicht; die Chaos-Automatik lässt stattdessen die Aufnahme leiern oder rasen, kurz aussetzen, zurückspringen, und ab und zu spielt ein Musiker ein anderes Lied dazwischen. Im Ratespiel kommt der Song nicht vor.
+
 Urheberrechtlich geschützte Lieder (z. B. „White Christmas“, „Last Christmas“) werden bewusst nicht aufgenommen.
 
 ## Modi
