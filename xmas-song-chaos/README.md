@@ -29,12 +29,12 @@ Die Stimmen singen den echten (gemeinfreien) Liedtext: die deutschen Lieder auf 
 Der Gesang liegt als vorgerenderte Spuren in `voices/<Lied>-<al|ba>.mp3` (Lied = Index in `SONGS`). Erzeugt werden sie mit:
 
 ```
-apt-get install espeak-ng mbrola mbrola-de6 mbrola-de7 mbrola-us1 mbrola-us2 ffmpeg
+apt-get install espeak-ng mbrola mbrola-de6 mbrola-de7 mbrola-us1 mbrola-us2 mbrola-br3 mbrola-br4 ffmpeg
 pip install numpy
 python3 tools/sing.py
 ```
 
-`tools/sing.py` liest Noten und Liedtexte über `tools/dump-notes.js` (Node + Playwright) direkt aus `index.html`, zerlegt jedes Wort mit espeak-ng in Phoneme, legt die Silben auf die Noten (Tonhöhe der Note, Vibrato, Melismen mit `_`) und lässt MBROLA singen (Alt: de7/us1, Bariton: de6/us2). Nach jeder Änderung an Melodie, Liedtext oder Tempo eines Liedes neu rendern.
+`tools/sing.py` liest Noten und Liedtexte über `tools/dump-notes.js` (Node + Playwright) direkt aus `index.html`, zerlegt jedes Wort mit espeak-ng in Phoneme, legt die Silben auf die Noten (Tonhöhe der Note, Vibrato, Melismen mit `_`) und lässt MBROLA singen (Alt: de7/us1/br4, Bariton: de6/us2/br3). Nach jeder Änderung an Melodie, Liedtext oder Tempo eines Liedes neu rendern.
 
 Im Spiel wird jede Silbe einzeln aus der Spur abgespielt, deshalb funktionieren Tempo und Unfug (Tonart, falsche Töne, zu spät, falsches Lied) auch beim Gesang. Die Spuren werden per `fetch` geladen: Wird `index.html` direkt als Datei geöffnet (ohne Webserver), singen die Stimmen ersatzweise nur Vokale.
 
@@ -44,6 +44,7 @@ Alle gemeinfrei, in Endlosschleife, jeweils erste Strophe:
 
 - **Deutsch:** Stille Nacht · O Tannenbaum · Ihr Kinderlein kommet · O du fröhliche · Leise rieselt der Schnee · Alle Jahre wieder · Kling, Glöckchen · Morgen kommt der Weihnachtsmann
 - **Englisch:** Jingle Bells · We Wish You a Merry Christmas · Deck the Halls · Joy to the World · God Rest Ye Merry Gentlemen · Away in a Manger
+- **Brasilianisch:** Bate o Sino – die brasilianische Fassung von „Jingle Bells“ (Text Evaldo Rui), als Samba arrangiert: Surdo-artiger Bass, Tamborim-Rhythmus auf der Trommel, synkopierte Posaune. Gesungen auf Portugiesisch (MBROLA br4/br3). Bei diesem Lied tragen die Katzen grün-gelbe Mützen mit blauem Bommel.
 
 Die deutschen Neuzugänge folgen den gemeinfreien Notensätzen der Musikpiraten (`public-domain-season-songs`), „God Rest Ye Merry Gentlemen“ und „Away in a Manger“ (Melodie W. J. Kirkpatrick) den Sätzen aus `bbloomf/christmas-carols`; die Akkorde dieser beiden sind aus der Bassstimme abgeleitet. Bei „Morgen kommt der Weihnachtsmann“ wird der Originaltext von Hoffmann von Fallersleben gesungen.
 
