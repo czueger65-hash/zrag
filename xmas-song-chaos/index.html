@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xmas Song Chaos</title>
-<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne in der Mitte miaut eine Katze die Melodie mit. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, sowie ein eigener Song, auf einer verschneiten Bühne. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
+<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne miauen vier Katzen mit Weihnachtsmützen mit, die Bengalkatzen Luna und Cleo und die Maine Coons Maxx und Teena, jede mit eigener Stimme. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, sowie ein eigener Song, auf einer verschneiten Bühne. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
@@ -82,7 +82,7 @@ footer{color:var(--mut);font-size:13px;padding-bottom:24px}
 footer p{margin:4px 0}
 /* Bühne */
 .fl{animation:fall linear infinite}
-@keyframes fall{from{transform:translate(0,-30px)}to{transform:translate(40px,760px)}}
+@keyframes fall{from{transform:translate(0,-30px)}to{transform:translate(40px,830px)}}
 .lt{animation:tw 1.6s ease-in-out infinite}
 @keyframes tw{50%{opacity:.3}}
 .puff{font:700 30px Nunito,sans-serif;animation:puff 1.3s ease-out forwards;pointer-events:none}
@@ -94,7 +94,7 @@ footer p{margin:4px 0}
 <header class="band"><div class="wrap head">
   <div>
     <h1>Xmas Song Chaos</h1>
-    <p class="lead">Die Blaskapelle spielt Weihnachtslieder, Vreni (Alt) und Bruno (Bariton) singen dazu, Katze Mauzi miaut die Melodie mit. Tippe auf einen Musiker, um ihn stummzuschalten, stifte Unfug – oder errate, wer falsch spielt.</p>
+    <p class="lead">Die Blaskapelle spielt Weihnachtslieder, Vreni (Alt) und Bruno (Bariton) singen dazu, vorne miauen die Katzen Luna, Cleo, Maxx und Teena mit. Tippe auf einen Musiker, um ihn stummzuschalten, stifte Unfug – oder errate, wer falsch spielt.</p>
   </div>
   <div class="tabs" role="tablist" aria-label="Spielmodus">
     <button id="tabK" role="tab" aria-selected="true">Konzert</button>
@@ -104,7 +104,7 @@ footer p{margin:4px 0}
 
 <main class="band"><div class="wrap">
   <section class="stage" aria-label="Bühne mit der Blaskapelle">
-    <svg id="stage" viewBox="0 0 1200 720" role="img" aria-label="Zwei Sänger, fünf Musiker und eine singende Katze auf einer verschneiten Weihnachtsbühne"></svg>
+    <svg id="stage" viewBox="0 0 1200 790" role="img" aria-label="Zwei Sänger, fünf Musiker und vier miauende Katzen mit Weihnachtsmützen auf einer verschneiten Weihnachtsbühne"></svg>
   </section>
   <div class="nowbar">
     <button id="play" class="play" aria-pressed="false">Abspielen</button>
@@ -159,12 +159,12 @@ footer p{margin:4px 0}
   </section>
 
   <section class="cards" id="cards" aria-label="Musiker"></section>
-  <p class="keys">Tasten: Leertaste = Abspielen/Stopp · 1–8 = Musiker stumm (Konzert) bzw. beschuldigen (Ratespiel) · N = neue Runde</p>
+  <p class="keys">Tasten: Leertaste = Abspielen/Stopp · 1–7 = Musiker, L/C/M/T = Katzen stumm (Konzert) bzw. beschuldigen (Ratespiel) · N = neue Runde</p>
 </div></main>
 
 <footer class="band"><div class="wrap">
   <p>Die 14 klassischen Lieder sind gemeinfrei (Notensätze u. a. nach Musikpiraten und bbloomf/christmas-carols): Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
-  <p>Xmas Song Chaos · Version 1.07 · 19.12.2026 · © Chrizzz</p>
+  <p>Xmas Song Chaos · Version 1.08 · 19.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -247,9 +247,14 @@ const MUS = [
  {id:'tb', name:'Pia',     inst:'Posaune',          x:712,  jacket:'#1f7a4d', skin:'#8d5a3b', hair:'#1a1a1a', hat:'bobble',  c:'#7fb2ff'},
  {id:'dr', name:'Ruedi',   inst:'Trommel',          x:912,  jacket:'#c8202f', skin:'#e9b98f', hair:'#c9772e', hat:'tophat',  c:'#e8f1ff'},
  {id:'ba', name:'Bruno',   inst:'Bariton',          x:1040, jacket:'#1d3a6b', skin:'#c98d66', hair:'#3a2a1e', hat:'beanie',  c:'#9fc4ff', singer:1, mustache:1},
- {id:'ca', name:'Mauzi',   inst:'Katze',            x:600, y:698, s:1, c:'#ffb35c', singer:1, cat:1}
+ {id:'lu', name:'Luna',  inst:'Bengalkatze',  key:'L', x:285, y:742, s:.9,  c:'#e0a24c', singer:1, cat:'bengal', fur:'#d99a45', dark:'#4a2a12', light:'#f6e2b8', eye:'#9bd65a'},
+ {id:'cl', name:'Cleo',  inst:'Bengalkatze',  key:'C', x:480, y:742, s:.9,  c:'#c58a4e', singer:1, cat:'bengal', fur:'#b97f45', dark:'#33200f', light:'#ead0a2', eye:'#f0b432'},
+ {id:'mx', name:'Maxx',  inst:'Maine Coon',   key:'M', x:715, y:742, s:1,   c:'#a9b0b8', singer:1, cat:'coon',   fur:'#8e959c', dark:'#555b62', light:'#dfe2e6', eye:'#c8d84a'},
+ {id:'te', name:'Teena', inst:'Maine Coon',   key:'T', x:925, y:742, s:1,   c:'#f0a868', singer:1, cat:'coon',   fur:'#d9b98c', dark:'#2a2422', light:'#f7f1e6', eye:'#e2a93a', tortie:1}
 ];
 const IDS = MUS.map(m => m.id);
+MUS.forEach((d, n) => d.key = d.key || String(n + 1));   // Taste und Nummer im Namensschild
+const CATS = MUS.filter(d => d.cat).map(d => d.id);
 const M = Object.fromEntries(MUS.map(m => [m.id, m]));
 
 /* ---------- Lieder aufbereiten: Melodie, Akkorde, Stimmen ---------- */
@@ -293,7 +298,7 @@ SONGS.forEach((s, idx) => {
   for (const tok of s.ch.split(/\s+/)) { if (!tok) continue; const [n, d] = tok.split(':'); ch.push({t:c, d:+d, ...chordOf(n)}); c += +d; }
   const norm = x => ((x % s.len) + s.len) % s.len;
   const at = x => { x = norm(x); return ch.find(k => x >= k.t && x < k.t + k.d) || ch[ch.length - 1]; };
-  const P = {tp:[], fl:[], tb:[], su:[], dr:[], al:[], ba:[], ca:[]};
+  const P = Object.fromEntries(IDS.map(i => [i, []]));
   const hymn = s.style === 'hymn';
   mel.forEach(e => {
     P.tp.push({t:norm(e.t), d:e.d * .9, m:e.m});
@@ -307,7 +312,15 @@ SONGS.forEach((s, idx) => {
     const off = (e.t + s.pickup) * 60 / s.bpm;   // Stelle der Silbe in der gerenderten Gesangsspur
     P.al.push({t:norm(e.t), d:e.d, m:h, w:n, off, so:idx});
     P.ba.push({t:norm(e.t), d:e.d, m:e.m - 12, w:n, off, so:idx});
-    P.ca.push({t:norm(e.t), d:e.d * .92, m:e.m + 12, w:n});   // Katze: Melodie eine Oktave höher
+    // Katzen, jede mit eigener Stimme: Luna Melodie hoch, Cleo zweite Stimme hoch, Maxx Melodie tief, Teena Oberstimme
+    let o = e.m + 9;
+    for (let x = e.m + 3; x <= e.m + 9; x++) if (k.tones.includes(pc(x))) { o = x; break; }
+    if (o > 81) o -= 12;
+    const cd = e.d * .92;
+    P.lu.push({t:norm(e.t), d:cd, m:e.m + 12, w:n});
+    P.cl.push({t:norm(e.t), d:cd, m:h + 12, w:n});
+    P.mx.push({t:norm(e.t), d:cd, m:e.m, w:n});
+    P.te.push({t:norm(e.t), d:cd, m:o, w:n});
   });
   s.ly = mel.map(e => ({t:norm(e.t), ly:e.ly})).sort((a, b) => a.t - b.t);
   if (hymn) {
@@ -349,7 +362,9 @@ window.XSC_SONGS = SONGS.filter(s => !s.rec);   // für tools/sing.py (Gesangssp
 /* ---------- Audio ---------- */
 const VOICE = 1.1, CATV = .75;
 let ctx = null, master, revIn, noise, sg = null, bus = {};
-const VOL = {fl:.75, tp:.85, su:1, tb:.8, dr:.85, al:1, ba:1, ca:1};
+const VOL = {fl:.75, tp:.85, su:1, tb:.8, dr:.85, al:1, ba:1, lu:.6, cl:.5, mx:.75, te:.55};
+// Katzenstimmen: Formant-Faktor, Vibrato, Besonderheit (Maxx gurrt, Teena zirpt)
+const CATVO = {lu:{fm:1.08, vr:6.5, vc:30}, cl:{fm:1.2, vr:7.4, vc:42}, mx:{fm:.8, vr:4.8, vc:18, trill:1}, te:{fm:.95, vr:6, vc:26, chirp:1}};
 /* Ton freischalten: muss direkt im Klick passieren. iPhone/iPad: Wiedergabe-Sitzung statt
    "Umgebungston", damit der Stummschalter Web Audio nicht stumm schaltet. */
 let silentEl = null;
@@ -484,19 +499,27 @@ function tone(i, m, t, d, v, out, w){
       const fg = ctx.createGain(); fg.gain.value = a; pre.connect(bp); bp.connect(fg); fg.connect(g);
     });
     const end = env(g, t, d, .07, VOICE * v, .85, .16); vib([o], t, end, 5.2, 24); o.stop(end);
-  } else if (i === 'ca') {
-    // Katzenstimme: hoher, näselnder Ton durch Vokalfilter. Kurze Noten "la", lange Noten "miau".
-    const long = d > .45, pre = ctx.createGain(), o = osc('sawtooth', f, t, pre);
+  } else if (CATVO[i]) {
+    // Katzenstimme: näselnder Ton durch Vokalfilter. Kurze Noten "la" (Teena: "mrp"), lange Noten "miau" (Maxx: "mrrrau").
+    const C = CATVO[i], long = d > .45, pre = ctx.createGain(), o = osc('sawtooth', f, t, pre);
     if (long) { o.frequency.setValueAtTime(f * .93, t); o.frequency.linearRampToValueAtTime(f * 1.02, t + d * .3); o.frequency.linearRampToValueAtTime(f * .96, t + d); }
+    else if (C.chirp) { o.frequency.setValueAtTime(f * .8, t); o.frequency.exponentialRampToValueAtTime(f * 1.04, t + .05); o.frequency.linearRampToValueAtTime(f, t + .09); }
     else { o.frequency.setValueAtTime(f * .96, t); o.frequency.linearRampToValueAtTime(f, t + .04); }
     const F = long ? [[0, [320, 2400, 3400]], [d * .35, [950, 1550, 3000]], [d * .85, [430, 850, 2800]]]
-                   : [[0, [360, 1150, 2800]], [.045, [950, 1500, 3000]]];
+          : C.chirp ? [[0, [300, 900, 2600]], [.06, [700, 1300, 2900]]]
+                    : [[0, [360, 1150, 2800]], [.045, [950, 1500, 3000]]];
+    let dst = g;
+    if (C.trill && long) {   // Gurren: schnelles Flattern der Lautstärke im ersten Teil des Tons
+      const tg = ctx.createGain(); tg.connect(g); dst = tg;
+      const lg = ctx.createGain(), lfo = osc('square', 24, t, lg); lg.connect(tg.gain);
+      tg.gain.setValueAtTime(.6, t); lg.gain.setValueAtTime(.4, t); lg.gain.linearRampToValueAtTime(0, t + Math.min(.35, d * .5)); lfo.stop(t + d + .2);
+    }
     [[0, 1, 7], [1, .6, 9], [2, .3, 12]].forEach(([k, a, q]) => {
       const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q;
-      F.forEach(([x, fr], n) => n ? bp.frequency.linearRampToValueAtTime(fr[k], t + x) : bp.frequency.setValueAtTime(fr[k], t));
-      const fg = ctx.createGain(); fg.gain.value = a; pre.connect(bp); bp.connect(fg); fg.connect(g);
+      F.forEach(([x, fr], n) => n ? bp.frequency.linearRampToValueAtTime(fr[k] * C.fm, t + x) : bp.frequency.setValueAtTime(fr[k] * C.fm, t));
+      const fg = ctx.createGain(); fg.gain.value = a; pre.connect(bp); bp.connect(fg); fg.connect(dst);
     });
-    const end = env(g, t, d, long ? .07 : .025, CATV * v, .8, .09); vib([o], t, end, 6.5, 30); o.stop(end);
+    const end = env(g, t, d, long ? .07 : .025, CATV * v, .8, .09); vib([o], t, end, C.vr, C.vc); o.stop(end);
   } else if (i === 'dr') {
     if (m === 0) {
       const o = osc('sine', 140, t, g); o.frequency.exponentialRampToValueAtTime(42, t + .14);
@@ -688,36 +711,60 @@ function stop(quiet){
 }
 
 /* ---------- Bühne zeichnen ---------- */
-function catSvg(d, n){
-  const fur = '#e8873a', dark = '#b65e1c', light = '#f8dcb4';
+function catSvg(d){
+  // Bengalen schlank mit Rosetten, Maine Coons gross mit Halskrause, Ohrpinseln und buschigem Schwanz; alle mit Weihnachtsmütze
+  const coon = d.cat === 'coon', F = d.fur, D = d.dark, L = d.light;
+  const r = coon ? 38 : 34, hy = coon ? -112 : -104, bx = coon ? 48 : 40, by = coon ? 52 : 46;
+  const OR = '#e0863a', ros = (x, y, k) => `<ellipse cx="${x}" cy="${y}" rx="${7 * k}" ry="${5 * k}" fill="${D}"/><ellipse cx="${x}" cy="${y}" rx="${3.4 * k}" ry="${2.4 * k}" fill="#9a5a26"/>`;
+  const tailW = coon ? 24 : 11;
+  const tail = `<path d="M30,-12 Q92,-18 84,-68 Q80,-96 98,-106" stroke="${d.tortie ? OR : F}" stroke-width="${tailW}" stroke-linecap="round" fill="none"/>
+    ${coon ? `<path d="M30,-12 Q92,-18 84,-68 Q80,-96 98,-106" stroke="${D}" stroke-width="${tailW - 6}" stroke-dasharray="${d.tortie ? '22 30' : '8 13'}" fill="none" opacity="${d.tortie ? 1 : .55}"/>`
+           : `<path d="M30,-12 Q92,-18 84,-68 Q80,-96 98,-106" stroke="${D}" stroke-width="${tailW}" stroke-dasharray="5 11" fill="none"/><path d="M93,-99 Q96,-103 98,-106" stroke="#1d130a" stroke-width="${tailW}" stroke-linecap="round"/>`}`;
+  let pat = '', head = '';
+  if (!coon) {
+    pat = [[-30,-62],[-35,-40],[-25,-20],[29,-64],[34,-42],[25,-21],[-20,-82],[20,-84]].map(([x, y]) => ros(x, y, 1)).join('');
+    head = `<path d="M-12,${hy - 30} L-9,${hy - 18} M0,${hy - 33} L0,${hy - 19} M12,${hy - 30} L9,${hy - 18}" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/>`
+         + [[-24, hy - 6], [24, hy - 6], [-19, hy + 8], [19, hy + 8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${D}"/>`).join('')
+         + `<path d="M-9,${hy - 2} Q-20,${hy + 4} -28,${hy} M9,${hy - 2} Q20,${hy + 4} 28,${hy}" stroke="${D}" stroke-width="2.5" fill="none"/>`;
+  } else if (d.tortie) {
+    pat = `<path d="M-46,-62 Q-40,-92 -14,-96 Q-22,-66 -40,-30Z" fill="${OR}"/><path d="M48,-58 Q44,-88 20,-98 Q30,-60 22,-28 Q40,-30 48,-58Z" fill="${D}"/><path d="M-44,-28 Q-30,-14 -14,-8 L-40,-6Z" fill="${D}"/><path d="M30,-14 Q42,-20 46,-34 L40,-10Z" fill="${OR}"/>`;
+    head = `<path d="M-${r},${hy} A${r},${r} 0 0 1 -4,${hy - r} L-2,${hy - 4} Q-20,${hy + 8} -${r - 2},${hy + 10}Z" fill="${OR}"/><path d="M${r},${hy + 2} A${r},${r} 0 0 0 6,${hy - r} L4,${hy - 6} Q22,${hy + 4} ${r - 4},${hy + 16}Z" fill="${D}"/><path d="M-3,${hy - r} L3,${hy - r} L4,${hy - 4} L-4,${hy - 4}Z" fill="${L}"/>`;
+  } else {
+    pat = `<path d="M-44,-64 Q-32,-62 -28,-50 M-47,-44 Q-34,-42 -30,-30 M-44,-24 Q-34,-22 -30,-12 M44,-64 Q32,-62 28,-50 M47,-44 Q34,-42 30,-30 M44,-24 Q34,-22 30,-12" stroke="${D}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+    head = `<path d="M-12,${hy - 34} L-9,${hy - 20} M0,${hy - 37} L0,${hy - 21} M12,${hy - 34} L9,${hy - 20} M-${r - 2},${hy - 4} L-24,${hy - 2} M${r - 2},${hy - 4} L24,${hy - 2}" stroke="${D}" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  const ruff = coon ? `<path d="M-${r + 6},${hy + 6} L-${r - 2},${hy + 22} L-${r + 4},${hy + 30} L-26,${hy + 36} L-24,${hy + 48} L-10,${hy + 42} L0,${hy + 52} L10,${hy + 42} L24,${hy + 48} L26,${hy + 36} L${r + 4},${hy + 30} L${r - 2},${hy + 22} L${r + 6},${hy + 6}Z" fill="${L}"/>` : '';
+  const ear = (sx) => `<path d="M${sx * r * .9},${hy - r * .4} L${sx * r * 1.02},${hy - r * 1.42} L${sx * r * .22},${hy - r * .9}Z" fill="${d.tortie ? (sx < 0 ? OR : D) : F}"/><path d="M${sx * r * .8},${hy - r * .55} L${sx * r * .92},${hy - r * 1.22} L${sx * r * .38},${hy - r * .9}Z" fill="#f4a3b4"/>`
+    + (coon ? `<path d="M${sx * r * 1.02},${hy - r * 1.42} l${sx * 3},-14 M${sx * r * 1.02},${hy - r * 1.42} l${sx * -4},-11" stroke="${D}" stroke-width="3" stroke-linecap="round"/>` : '');
+  const by0 = hy - r * .72;
+  const hat = `<path d="M-${r * .86},${by0} Q-${r * .55},${hy - r * 1.95} ${r * .45},${hy - r * 1.7} Q${r * 1.2},${hy - r * 1.5} ${r * 1.5},${hy - r * .95} L${r * .86},${by0}Z" fill="#d62839"/>
+    <path d="M${r * .3},${hy - r * 1.62} Q${r * 1.1},${hy - r * 1.4} ${r * 1.5},${hy - r * .95} L${r * .86},${by0}Z" fill="#000" opacity=".15"/>
+    <rect x="-${r * .98}" y="${by0 - 8}" width="${r * 1.96}" height="16" rx="8" fill="#fff"/><circle cx="${r * 1.5}" cy="${hy - r * .95}" r="9" fill="#fff"/>`;
+  const eye = x => `<ellipse cx="${x}" cy="${hy - 5}" rx="8" ry="10" fill="${d.eye}"/><ellipse cx="${x}" cy="${hy - 5}" rx="2.6" ry="8" fill="#111"/><circle cx="${x + 2}" cy="${hy - 9}" r="2" fill="#fff"/>`;
   return `<g class="mus" id="m-${d.id}" transform="translate(${d.x},${d.y}) scale(${d.s})" tabindex="0" role="button" aria-label="${d.name}, ${d.inst}">
-  <rect class="hit" x="-75" y="-180" width="165" height="190" fill="transparent" rx="20"/>
-  <ellipse cx="6" cy="0" rx="62" ry="9" fill="#000" opacity=".3"/>
+  <rect class="hit" x="-70" y="${hy - r * 2}" width="180" height="${-hy + r * 2 + 40}" fill="transparent" rx="20"/>
+  <ellipse cx="10" cy="0" rx="62" ry="9" fill="#000" opacity=".3"/>
   <g class="bob">
-    <path d="M36,-12 Q92,-18 84,-68 Q80,-96 98,-104" stroke="${fur}" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <path d="M92,-96 Q96,-102 98,-104" stroke="${dark}" stroke-width="14" stroke-linecap="round"/>
-    <ellipse cx="0" cy="-46" rx="45" ry="48" fill="${fur}"/>
-    <path d="M14,-92 Q48,-80 45,-40 Q42,-6 8,0 Q34,-30 14,-92Z" fill="#000" opacity=".14"/>
-    <ellipse cx="0" cy="-38" rx="24" ry="33" fill="${light}"/>
-    <path d="M-42,-62 Q-30,-60 -26,-50 M-44,-44 Q-32,-42 -28,-32 M42,-62 Q30,-60 26,-50 M44,-44 Q32,-42 28,-32" stroke="${dark}" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <ellipse cx="-17" cy="-5" rx="14" ry="8" fill="${light}"/><ellipse cx="17" cy="-5" rx="14" ry="8" fill="${light}"/>
-    <path d="M-30,-128 L-36,-166 L-6,-142Z M30,-128 L36,-166 L6,-142Z" fill="${fur}"/>
-    <path d="M-27,-134 L-31,-156 L-14,-142Z M27,-134 L31,-156 L14,-142Z" fill="#f4a3b4"/>
-    <circle cx="0" cy="-108" r="37" fill="${fur}"/>
-    <path d="M18,-140 A37,37 0 0 1 18,-76 A44,44 0 0 0 18,-140Z" fill="#000" opacity=".12"/>
-    <path d="M-10,-143 L-8,-130 M0,-145 L0,-131 M10,-143 L8,-130" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="0" cy="-94" rx="20" ry="14" fill="${light}"/>
-    <g class="eyes"><ellipse cx="-14" cy="-113" rx="8" ry="10" fill="#8fd96a"/><ellipse cx="14" cy="-113" rx="8" ry="10" fill="#8fd96a"/><ellipse cx="-14" cy="-113" rx="2.6" ry="8" fill="#111"/><ellipse cx="14" cy="-113" rx="2.6" ry="8" fill="#111"/><circle cx="-12" cy="-117" r="2" fill="#fff"/><circle cx="16" cy="-117" r="2" fill="#fff"/></g>
-    <g class="shut" display="none"><path d="M-21,-112 Q-14,-106 -7,-112 M7,-112 Q14,-106 21,-112" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-    <path d="M-5,-101 L5,-101 L0,-96Z" fill="#e36b86"/>
-    <ellipse class="mouth" cx="0" cy="-88" rx="5" ry="3.5" fill="#6b2a2a"/>
-    <path d="M-9,-94 Q-4,-90 0,-95 Q4,-90 9,-94" stroke="#6b3a2a" stroke-width="2" fill="none"/>
-    <path d="M-16,-98 L-48,-104 M-16,-94 L-48,-92 M16,-98 L48,-104 M16,-94 L48,-92" stroke="#fff" stroke-width="1.8" opacity=".9"/>
-    <path d="M-30,-76 Q0,-62 30,-76 L28,-68 Q0,-54 -28,-68Z" fill="#d62839"/><circle cx="0" cy="-60" r="6" fill="#f2c14e"/>
-    <g class="zz" display="none"><text x="30" y="-150" font-size="28" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">Z</text><text x="50" y="-172" font-size="20" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">z</text></g>
+    ${tail}
+    <ellipse cx="0" cy="-${by}" rx="${bx}" ry="${by}" fill="${F}"/>
+    ${pat}
+    <ellipse cx="0" cy="-${by - 8}" rx="${bx * .5}" ry="${by * .68}" fill="${L}"/>
+    <ellipse cx="-17" cy="-5" rx="14" ry="8" fill="${coon ? L : F}"/><ellipse cx="17" cy="-5" rx="14" ry="8" fill="${coon ? L : F}"/>
+    ${ear(-1)}${ear(1)}
+    <circle cx="0" cy="${hy}" r="${r}" fill="${F}"/>
+    ${head}${ruff}
+    <ellipse cx="0" cy="${hy + 14}" rx="19" ry="13" fill="${L}"/>
+    <g class="eyes">${eye(-14)}${eye(14)}</g>
+    <g class="shut" display="none"><path d="M-21,${hy - 4} Q-14,${hy + 2} -7,${hy - 4} M7,${hy - 4} Q14,${hy + 2} 21,${hy - 4}" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <path d="M-5,${hy + 7} L5,${hy + 7} L0,${hy + 12}Z" fill="#e36b86"/>
+    <ellipse class="mouth" cx="0" cy="${hy + 20}" rx="5" ry="3.5" fill="#6b2a2a"/>
+    <path d="M-9,${hy + 14} Q-4,${hy + 18} 0,${hy + 13} Q4,${hy + 18} 9,${hy + 14}" stroke="#6b3a2a" stroke-width="2" fill="none"/>
+    <path d="M-16,${hy + 10} L-${r + 14},${hy + 4} M-16,${hy + 14} L-${r + 14},${hy + 16} M16,${hy + 10} L${r + 14},${hy + 4} M16,${hy + 14} L${r + 14},${hy + 16}" stroke="#fff" stroke-width="1.8" opacity=".9"/>
+    ${hat}
+    <g class="zz" display="none"><text x="${r}" y="${hy - r * 1.3}" font-size="28" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">Z</text><text x="${r + 20}" y="${hy - r * 1.9}" font-size="20" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">z</text></g>
   </g>
-  <g class="bub" display="none" transform="translate(-150,-110)"><rect rx="18" height="48" y="-34" fill="#fff"/><path d="M60,0 L90,10 L60,10Z" fill="#fff"/><text text-anchor="middle" y="0" font-size="30" font-weight="800" fill="#14231d" font-family="Nunito,sans-serif"></text></g>
-  <text x="-110" y="-20" text-anchor="middle" font-size="29" font-weight="800" fill="#fff6e0" font-family="Nunito,sans-serif">${n}. ${d.name}</text>
+  <g class="bub" display="none" transform="translate(0,${hy - r * 2.1})"><rect rx="18" height="48" y="-34" fill="#fff"/><path d="M-9,14 L0,30 L11,14Z" fill="#fff"/><text text-anchor="middle" y="0" font-size="30" font-weight="800" fill="#14231d" font-family="Nunito,sans-serif"></text></g>
+  <text x="0" y="${30 / d.s}" text-anchor="middle" font-size="${26 / d.s}" font-weight="800" fill="#fff6e0" font-family="Nunito,sans-serif">${d.key} · ${d.name}</text>
   </g>`;
 }
 const BR = 'url(#br)', SIL = 'url(#sil)', W = 1200, SC = .75;
@@ -796,7 +843,7 @@ function instrument(d){
   }
 }
 function musician(d, n){
-  if (d.cat) return catSvg(d, n);
+  if (d.cat) return catSvg(d);
   const I = instrument(d), j = d.jacket;
   const by = d.id === 'su' ? -400 : -326;
   return `<g class="mus" id="m-${d.id}" transform="translate(${d.x},505) scale(${SC})" tabindex="0" role="button" aria-label="${d.name}, ${d.inst}">
@@ -825,7 +872,7 @@ function musician(d, n){
     <g class="zz" display="none"><text x="34" y="-250" font-size="30" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">Z</text><text x="56" y="-276" font-size="22" font-weight="800" fill="#e8f1ff" font-family="Nunito,sans-serif">z</text></g>
   </g>
   <g class="bub" display="none" transform="translate(0,${by})"><rect rx="18" height="48" y="-34" fill="#fff"/><path d="M-9,14 L0,30 L11,14Z" fill="#fff"/><text text-anchor="middle" y="0" font-size="30" font-weight="800" fill="#14231d" font-family="Nunito,sans-serif"></text></g>
-  <text x="0" y="46" text-anchor="middle" font-size="29" font-weight="800" fill="#fff6e0" font-family="Nunito,sans-serif">${n}. ${d.name}</text>
+  <text x="0" y="46" text-anchor="middle" font-size="29" font-weight="800" fill="#fff6e0" font-family="Nunito,sans-serif">${d.key}. ${d.name}</text>
   </g>`;
 }
 function drawStage(){
@@ -840,7 +887,7 @@ function drawStage(){
     <path d="M0,-260 L62,-150 L36,-150 L80,-70 L50,-70 L96,-28 L0,-28Z" fill="#000" opacity=".18"/>
     ${[[-20, -170], [18, -130], [-40, -95], [30, -70], [-60, -45], [55, -40], [0, -100], [-10, -55]].map(([x, y], k) => `<circle class="lt" cx="${x}" cy="${y}" r="7" fill="${bulbs[k % 4]}" style="animation-delay:${k * .25}s"/>`).join('')}
     <path d="M0,-284 l7,16 17,1 -13,11 4,17 -15,-9 -15,9 4,-17 -13,-11 17,-1Z" fill="#ffd34d"/></g>`;
-  const planks = Array.from({length:23}, (_, k) => `<line x1="0" y1="${478 + k * 10}" x2="${W}" y2="${478 + k * 10}" stroke="#4a2a14" stroke-width="1.5" opacity=".5"/>`).join('');
+  const planks = Array.from({length:30}, (_, k) => `<line x1="0" y1="${478 + k * 10}" x2="${W}" y2="${478 + k * 10}" stroke="#4a2a14" stroke-width="1.5" opacity=".5"/>`).join('');
   $('stage').innerHTML = `
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1838"/><stop offset="1" stop-color="#2b3f72"/></linearGradient>
@@ -849,14 +896,14 @@ function drawStage(){
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6136"/><stop offset="1" stop-color="#5b3319"/></linearGradient>
     <linearGradient id="cur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0f18"/><stop offset=".5" stop-color="#c41e2b"/><stop offset="1" stop-color="#7d0f18"/></linearGradient>
   </defs>
-  <rect width="${W}" height="720" fill="url(#sky)"/>
+  <rect width="${W}" height="790" fill="url(#sky)"/>
   ${stars}
   <circle cx="980" cy="130" r="36" fill="#f6f2dc"/><circle cx="968" cy="122" r="7" fill="#e3dcbd"/><circle cx="992" cy="144" r="5" fill="#e3dcbd"/>
   <path d="M0,350 Q180,290 380,335 T760,320 T1000,330 T1200,325 L1200,480 L0,480Z" fill="#9fb6d6"/>
   ${trees}
   <path d="M0,390 Q220,350 470,385 T1000,375 T1200,380 L1200,480 L0,480Z" fill="#dfe9f5"/>
-  <rect y="470" width="${W}" height="250" fill="url(#wood)"/>${planks}
-  <rect y="704" width="${W}" height="16" fill="#3d220f"/>
+  <rect y="470" width="${W}" height="320" fill="url(#wood)"/>${planks}
+  <rect y="774" width="${W}" height="16" fill="#3d220f"/>
   <path d="M0,0 L48,0 Q36,250 58,470 L0,470Z" fill="url(#cur)"/><path d="M1200,0 L1152,0 Q1164,250 1142,470 L1200,470Z" fill="url(#cur)"/>
   <path d="M0,0 H${W} V44 ${Array.from({length:W / 100}, (_, k) => `Q${W - k * 100 - 50},84 ${W - (k + 1) * 100},44`).join(' ')} Z" fill="#a3161f"/>
   <path d="M0,44 ${Array.from({length:W / 100}, (_, k) => `Q${k * 100 + 50},84 ${(k + 1) * 100},44`).join(' ')}" stroke="#f2c14e" stroke-width="4" fill="none"/>
@@ -869,14 +916,14 @@ function drawStage(){
     const g = $('m-' + d.id);
     g.addEventListener('click', () => tapMusician(d.id));
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tapMusician(d.id); } });
-    vis[d.id].g = g; vis[d.id].bob = g.querySelector('.bob'); vis[d.id].mouth = g.querySelector('.mouth'); vis[d.id].bell = d.cat ? [12, -90] : instrument(d).bell;
+    vis[d.id].g = g; vis[d.id].bob = g.querySelector('.bob'); vis[d.id].mouth = g.querySelector('.mouth'); vis[d.id].bell = d.cat ? [0, d.cat === 'coon' ? -92 : -84] : instrument(d).bell;
   });
 }
 
 /* ---------- Karten und Bedienung ---------- */
 function drawCards(){
   $('cards').innerHTML = MUS.map((d, n) => `<article class="card" style="--c:${d.c}">
-    <h3>${n + 1}. ${d.name}<small>${d.inst}</small></h3>
+    <h3>${d.cat ? d.key + ' · ' : d.key + '. '}${d.name}<small>${d.inst}</small></h3>
     <button class="btn" id="mute-${d.id}" aria-pressed="false">Stumm</button>
     <label class="kOnly" for="u-${d.id}">Unfug<select id="u-${d.id}"><option value="none">Keiner</option>${modesFor(d.id).map(k => `<option value="${k}">${label(d.id, k)}</option>`).join('')}</select></label>
     <button class="btn red qOnly" id="g-${d.id}">Der war's!</button>
@@ -1103,7 +1150,7 @@ addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,select,textarea')) return;
   const onBtn = e.target.closest && e.target.closest('button,[role=button]');
   if (e.key === ' ' && !onBtn) { e.preventDefault(); $('play').click(); }
-  else if (/^[1-8]$/.test(e.key)) { const i = IDS[+e.key - 1]; if (mode === 'q') accuse(i); else toggleMute(i); }
+  else if (MUS.some(d => d.key === e.key.toUpperCase())) { const i = MUS.find(d => d.key === e.key.toUpperCase()).id; if (mode === 'q') accuse(i); else toggleMute(i); }
   else if ((e.key === 'n' || e.key === 'N') && mode === 'q') newRound();
 });
 

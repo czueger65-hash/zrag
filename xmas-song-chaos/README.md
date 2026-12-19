@@ -1,6 +1,6 @@
 # Xmas Song Chaos
 
-Browser-Spiel: Eine Blaskapelle mit fünf Musikern und zwei Sängern musiziert gemeinfreie Weihnachtslieder – bis das Chaos ausbricht.
+Browser-Spiel: Eine Blaskapelle mit fünf Musikern, zwei Sängern und vier Katzen musiziert gemeinfreie Weihnachtslieder – bis das Chaos ausbricht.
 
 `index.html` im Browser öffnen. Keine Abhängigkeiten; alle Klänge werden mit der Web Audio API live erzeugt.
 
@@ -15,7 +15,12 @@ Browser-Spiel: Eine Blaskapelle mit fünf Musikern und zwei Sängern musiziert g
 | 5 | Pia | Posaune | Nachschläge („Pa“) bzw. zweite Stimme bei Choralsätzen |
 | 6 | Ruedi | Trommel | Rhythmus mit Wirbel am Liedende |
 | 7 | Bruno | Gesang (Bariton) | Melodie eine Oktave tiefer |
-| 8 | Mauzi | Katze (vorne in der Mitte) | Melodie eine Oktave höher: kurze Noten „la“, lange Noten „miau“ (Formant-Synthese im Browser) |
+| L | Luna | Bengalkatze | Melodie eine Oktave höher |
+| C | Cleo | Bengalkatze | Zweite Stimme (wie Vreni) eine Oktave höher, helle Stimme |
+| M | Maxx | Maine Coon, grau | Melodie in Originallage, tiefe Stimme, gurrt auf langen Noten („mrrrau“) |
+| T | Teena | Maine Coon, orange-weiss-beige-schwarz | Oberstimme (Akkordton über der Melodie), zirpt auf kurzen Noten („mrp“) |
+
+Die vier Katzen sitzen vorne auf der Bühne, alle mit Weihnachtsmütze. Ihre Stimmen entstehen per Formant-Synthese im Browser (kurze Noten „la“, lange „miau“); jede lässt sich einzeln stummschalten und mit Unfug belegen.
 
 Die Stimmen singen den echten (gemeinfreien) Liedtext: die deutschen Lieder auf Deutsch, die englischen auf Englisch. Der Text läuft unter der Bühne mit, das aktuelle Wort ist hervorgehoben.
 
@@ -52,13 +57,13 @@ Urheberrechtlich geschützte Lieder (z. B. „White Christmas“, „Last Christ
 
 **Konzert**
 - Lied wählen (Liste oder ‹ ›), Tempo 50–150 %.
-- Musiker antippen (oder Taste 1–8) = stummschalten.
+- Musiker antippen (oder Taste 1–7, Katzen L/C/M/T) = stummschalten.
 - Unfug pro Musiker: Falsche Töne, Aus dem Takt, Falsche Tonart, Falsches Lied, Eingeschlafen (Trommel: Wildes Getrommel statt falscher Töne, keine Tonart).
 - Chaos-Automatik (0–100 %): Musiker stiften zufällig für 2–4 Takte Unfug; ab 50 % gerät auch das Tempo ausser Kontrolle. „Alle zur Ordnung!“ beendet jeden Unfug, „Totales Chaos“ lässt alle gleichzeitig danebenspielen.
 
 **Wer spielt falsch?**
-- Ein zufälliger Musiker sabotiert ein zufälliges Lied. Verdächtige stummschalten, dann den Schuldigen antippen („Der war's!“ oder Taste 1–8).
+- Ein zufälliger Musiker sabotiert ein zufälliges Lied. Verdächtige stummschalten, dann den Schuldigen antippen („Der war's!“ oder Taste 1–7 bzw. L/C/M/T).
 - Einfach: einschlafen, falsches Lied, völlig falsche Tonart. Mittel: falsche Töne, Halb-/Ganzton daneben, deutlich zu spät, falsches Lied. Hart: vereinzelte Halbtonfehler, leicht verschleppt, Halbton daneben.
 - Richtig = Tusch, falsch = traurige Posaune. Treffer und Runden werden im Browser gespeichert.
 
-Tasten: Leertaste = Abspielen/Stopp, 1–8 = Musiker, N = neue Runde.
+Tasten: Leertaste = Abspielen/Stopp, 1–7 = Musiker, L/C/M/T = Katzen, N = neue Runde.
