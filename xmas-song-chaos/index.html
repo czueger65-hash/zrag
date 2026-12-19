@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xmas Song Chaos</title>
-<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne miauen vier Katzen mit Weihnachtsmützen mit, die Bengalkatzen Luna und Cleo und die Maine Coons Maxx und Teena, jede mit eigener Stimme. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, dazu das brasilianische Bate o Sino als Samba (die Katzen tragen dann grün-gelbe Mützen) sowie ein eigener Song, auf einer verschneiten Bühne vor einem Bergdorf mit Kirche, Laternen und Schlitten am Nachthimmel. Ein Wetterregler reicht von schön und ruhig bis Orkan: Wind verweht Töne, Musiker stemmen sich dagegen, Mützen fliegen. Ein Tageszeitregler ändert Himmel, Sonne, Mond und beleuchtete Fenster. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
+<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne miauen vier Katzen mit Weihnachtsmützen mit, die Bengalkatzen Luna und Cleo und die Maine Coons Maxx und Teena, jede mit eigener Stimme. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, dazu das brasilianische Bate o Sino als Samba (die Katzen tragen dann grün-gelbe Mützen), die Nationalhymnen von Brasilien, der Schweiz, Italien, den Niederlanden, Österreich und Grossbritannien, zu denen eine Katze die passende Landesfahne schwenkt, sowie ein eigener Song, auf einer verschneiten Bühne vor einem Bergdorf mit Kirche, Laternen und Schlitten am Nachthimmel. Ein Wetterregler reicht von schön und ruhig bis Orkan: Wind verweht Töne, Musiker stemmen sich dagegen, Mützen fliegen. Ein Tageszeitregler ändert Himmel, Sonne, Mond und beleuchtete Fenster. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
@@ -171,8 +171,8 @@ footer p{margin:4px 0}
 </div></main>
 
 <footer class="band"><div class="wrap">
-  <p>Die 14 klassischen Lieder sind gemeinfrei (Notensätze u. a. nach Musikpiraten und bbloomf/christmas-carols): Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Bate o Sino“: Melodie J. L. Pierpont (1857), brasilianischer Text Evaldo Rui, hier als Samba. „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
-  <p>Xmas Song Chaos · Version 1.10 · 19.12.2026 · © Chrizzz</p>
+  <p>Die 14 klassischen Lieder sind gemeinfrei (Notensätze u. a. nach Musikpiraten und bbloomf/christmas-carols): Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Bate o Sino“: Melodie J. L. Pierpont (1857), brasilianischer Text Evaldo Rui, hier als Samba. Nationalhymnen (alle gemeinfrei): Brasilien (F. M. da Silva / O. Duque-Estrada), Schweiz (A. Zwyssig / L. Widmer), Italien (M. Novaro / G. Mameli), Niederlande (Wilhelmus, 16. Jh.), Österreich (Mozart/Holzer zugeschrieben / P. von Preradović), Grossbritannien (traditionell). „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
+  <p>Xmas Song Chaos · Version 1.11 · 19.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -248,7 +248,37 @@ const SONGS = [
  {title:'Bate o Sino', meter:'44', bpm:108, pickup:0, style:'samba', lang:'pt', br:1,
   lyr:'Ba-te‿o si-no pe-que-ni-no, si-no de Be-lém, / já nas-ceu o Deus me-ni-no pa-ra‿o nos-so bem. / Paz na ter-ra pe-de‿o si-no a-le-gre‿a can-tar: / a-ben-ço-e, Deus me-ni-no, es-te nos-so lar!',
   mel:'A4:1 A4:1 A4:1 A4:1 | A4:1 A4:1 A4:1 A4:1 | A4:1 C5:1 F4:1.5 G4:.5 | A4:4 | Bb4:1 Bb4:1 Bb4:1 Bb4:1 | Bb4:1 A4:1 A4:1 A4:1 | A4:1 G4:1 G4:1 A4:1 | G4:4 | A4:1 A4:1 A4:1 A4:1 | A4:1 A4:1 A4:1 A4:1 | A4:1 C5:1 F4:1.5 G4:.5 | A4:4 | Bb4:1 Bb4:1 Bb4:1 Bb4:1 | Bb4:1 A4:1 A4:1 A4:1 | C5:1 C5:1 Bb4:1 G4:1 | F4:4',
-  ch:'F:4 F:4 F:4 F:4 Bb:4 F:4 G7:4 C7:4 F:4 F:4 F:4 F:4 Bb:4 F:4 C7:4 F:4'}
+  ch:'F:4 F:4 F:4 F:4 Bb:4 F:4 G7:4 C7:4 F:4 F:4 F:4 F:4 Bb:4 F:4 C7:4 F:4'},
+ // Nationalhymne: Melodie Francisco Manuel da Silva (1831), Text Joaquim Osório Duque-Estrada (1909); Notensatz nach samuelsantanaoficial/LilyPond
+ {title:"Hino Nacional Brasileiro", meter:'44', bpm:108, pickup:1, style:'march', lang:'pt', anthem:'br', flagCat:'te',
+  lyr:"Ou-vi-ram do‿I-pi-ran-ga‿as mar-gens plá-ci-das / De‿um po-vo‿he-rói-co bra-do re-tun-ban-te, / E‿o sol da Li-ber-da-de‿em ra-ios fúl-gi-dos, / Bri-lhou no céu da Pá-tria nes-se‿ins-tan-te. / Se‿o pe-nhor-_ des-sa‿i-gual-da-de / Con-se-gui-mos con-quis-tar com bra-ço for-te, / Em teu sei-o, ó Li-ber-da-de, / De-sa-fi-a‿o nos-so pei-to‿a pró-pria mor-te! / Ó Pá-tria‿a-ma-da,‿I-do-la-tra-da, Sal-ve! Sal-ve! / Bra-sil, um so-nho‿in-ten-so,‿um ra-io ví-vi-do / De‿a-mor e de‿es-pe-ran-ça‿à ter-ra des-ce, / Se‿em teu for-mo-so céu, ri-so-nho‿e lím-pi-do, / A‿i-ma-gem do Cru-zei-ro res-plan-de-ce. / Gi-gan-te pe-la pró-pria na-tu-re-_-za, / És be-lo,‿és for-te,‿im-pá-vi-do co-los-_-so, / E‿o teu fu-tu-ro‿es-pe-lha‿es-sa gran-de-za. / Ter-ra‿a-do-ra-da, / En-tre‿ou-tras mil, És tu, Bra-sil, / Ó Pá-tria‿a-ma-da! / Dos fi-lhos des-te so-lo‿és mãe gen-til, / Pá-tria‿a-ma-da, Bra-sil!",
+  mel:'C4:1 F4:0.75 E4:0.25 F4:0.75 G4:0.25 A4:0.75 G4:0.25 A4:0.75 Bb4:0.25 B4:1.5 C5:0.5 F4:1 C4:1 F4:0.75 E4:0.25 G4:0.75 F4:0.25 A4:0.75 G4:0.25 Bb4:0.75 A4:0.25 F#4:1 G4:1 R:1 C4:1 G4:0.75 F#4:0.25 G4:0.75 A4:0.25 Bb4:0.75 A4:0.25 Bb4:0.75 C5:0.25 C#5:1.5 D5:0.5 G4:1 C4:1 G4:0.75 F#4:0.25 A4:0.75 G4:0.25 Bb4:0.75 A4:0.25 C5:0.75 Bb4:0.25 Ab4:1 A4:1 R:1 A4:0.75 A4:0.25 Bb4:1 A4:1 R:0.5 A4:0.5 Bb4:0.5 A4:0.5 A4:1 D5:2 C5:0.5 Bb4:0.5 Bb4:0.5 A4:0.5 A4:0.5 G4:0.5 G4:0.5 F4:0.5 F4:0.5 E4:0.5 E4:1 D4:1 R:1 G4:0.75 G4:0.25 A4:1 G4:1 R:0.5 G4:0.5 A4:0.5 G4:0.5 G4:1 C5:2 B4:0.5 A4:0.5 A4:0.5 G4:0.5 G4:0.5 F4:0.5 F4:0.5 E4:0.5 E4:0.5 D4:0.5 D4:1 C4:1 R:0.5 C4:0.5 E4:0.5 G4:0.5 Bb4:0.5 C4:0.5 E4:0.5 G4:0.5 Bb4:0.5 C4:0.5 E4:0.5 G4:0.5 Bb4:2 Bb4:1 C4:1 F4:0.75 E4:0.25 F4:0.75 G4:0.25 A4:0.75 G4:0.25 A4:0.75 Bb4:0.25 B4:1.5 C5:0.5 F4:1 C4:1 F4:0.75 E4:0.25 G4:0.75 F4:0.25 A4:0.75 G4:0.25 Bb4:0.75 A4:0.25 F#4:1 G4:1 R:1 C4:1 G4:0.75 F#4:0.25 G4:0.75 A4:0.25 Bb4:0.75 A4:0.25 Bb4:0.75 C5:0.25 C#5:1.5 D5:0.5 G4:1 C4:1 G4:0.75 F#4:0.25 A4:0.75 G4:0.25 Bb4:0.75 A4:0.25 C5:0.75 Bb4:0.25 Ab4:1 A4:1 R:1 R:0.75 F4:0.25 G4:0.75 F4:0.25 E4:0.75 F4:0.25 E4:0.75 F4:0.25 G4:0.75 F4:0.25 F4:1.5 Bb4:0.5 Bb4:1 R:0.75 G4:0.25 A4:0.75 G4:0.25 F#4:0.75 G4:0.25 F#4:0.75 G4:0.25 A4:0.75 G4:0.25 G4:1.5 C5:0.5 C5:1 R:0.75 A4:0.25 Bb4:0.75 A4:0.25 Ab4:0.75 A4:0.25 Ab4:0.75 A4:0.25 Bb4:0.75 A4:0.25 A4:1 D5:1 R:0.5 C5:0.5 Bb4:0.5 G4:0.5 G4:1 F4:1 R:0.5 E4:0.5 F4:0.5 G4:0.5 Bb4:0.5 A4:0.5 E4:0.5 F4:0.5 C#4:0.5 D4:0.5 Bb4:0.5 G4:0.5 G4:1 F4:1 R:0.5 G4:0.5 A4:0.5 Bb4:0.5 B4:0.5 C5:0.5 A4:0.5 F4:0.5 D4:1.5 Bb4:0.5 A4:1 F4:0.75 D4:0.25 C4:1 D4:0.75 E4:0.25 F4:1 R:1 R:2',
+  ch:'F:4 G7:2 F:6 C7:8 A7:2 C7:6 F:4 A7:2 Am:2 Dm:2 Gm:2 Am:2 F:2 Dm:2 Gm:2 G7:2 Gm:2 C7:2 F:2 Gm:4 C7:8 Bb:2 C7:2 F:4 G7:2 F:6 C7:8 A7:2 C7:6 F:4 C7:2 F:2 Bb:4 D7:2 G7:2 C7:4 A7:4 Dm:2 C7:6 F:2 Gm:2 C7:2 Bb:2 F:2 Gm:2 F:2 C7:2 F:4'},
+ // Nationalhymne: Melodie Alberich Zwyssig (1841), Text Leonhard Widmer; Notensatz nach cellist/Lilypond-Sheet-Music
+ {title:"Schweizerpsalm", meter:'34', bpm:72, pickup:0, style:'hymn', lang:'de', anthem:'ch', flagCat:'mx',
+  lyr:"Trittst im Mor-gen-rot da-her, / Seh ich dich im Strah-len-meer, / Dich, du Hoch-er-ha-be-ner, Herr-li-cher! / Wenn der Al-pen-firn-_ sich rö-tet, / Be-tet, frei-e Schwei-zer,-_ be-tet!-_ / Eu-re from-me See-le ahnt, / Eu-re from-me See-le ahnt / Gott im heh-ren Va-ter-land, / Gott, den Herrn, im heh-ren Va-ter-_-_-_-land.",
+  mel:'G4:0.75 G4:0.25 G4:1 C5:1 C5:0.75 B4:0.25 B4:1 R:1 G4:0.75 G4:0.25 G4:1 D5:1 D5:0.75 C5:0.25 C5:1 R:1 E5:1.5 E5:0.5 D5:0.5 D5:0.5 D5:1.5 C5:0.5 B4:1 A4:2 F#4:1 G4:2 R:1 B4:0.75 B4:0.25 B4:1 B4:1 C5:1.5 B4:0.5 A4:0.5 G4:0.5 G4:3 G4:2 R:1 B4:0.75 B4:0.25 B4:1 B4:1 C5:1.5 D5:0.5 E5:1 D5:2 C5:1 B4:2 R:1 G4:0.75 G4:0.25 G4:1 C5:1 Bb4:0.75 A4:0.25 A4:1 R:1 A4:0.75 A4:0.25 A4:1 D5:1 C5:0.75 B4:0.25 B4:1 R:1 E5:1.5 E5:0.5 F5:0.5 D5:0.5 C5:2 B4:1 C5:2 R:1 E5:1.5 E5:0.5 F5:0.5 D5:0.5 C5:2 C5:1 C5:1 B4:0.5 A4:0.5 B4:1 C5:2 R:1',
+  ch:'C:3 G:3 G:3 C:3 C:2 G:1 Am:1 D7:1 G:1 Am:2 D7:1 G:3 G:12 G:2 G7:1 C:3 G:2 C:1 G:3 C:3 F:3 Dm:3 G:3 C:2 Dm:1 C:2 E7:1 Am:3 C:2 Dm:1 C:3 G:3 C:3'},
+ // Nationalhymne: Melodie Michele Novaro (1847), Text Goffredo Mameli; Notensatz nach Wikipedia
+ {title:"Il Canto degli Italiani", meter:'44', bpm:112, pickup:2.25, style:'march', lang:'it', anthem:'it', flagCat:'lu',
+  lyr:"Fra-tel-li d'I-ta-lia, / l'I-ta-lia s'è de-sta, / del-l'el-mo di Sci-pio / s'è cin-ta la te-sta. / Dov'-è la Vit-to-ria? / Le por-ga la chio-ma, / ché schia-va di Ro-ma / Id-dio la cre-ò. / Strin-giam-ci‿a co-or-te, / siam pron-ti‿al-la mor-te, / siam pron-ti‿al-la mor-te, / l'I-ta-lia chia-mò. / Strin-giam-ci‿a co-or-te, / siam pron-ti‿al-la mor-te, / siam pron-ti al-la mor-te, / l'I-ta-lia chia-mò!",
+  mel:'G4:0.25 G4:1 G4:0.75 F4:0.25 Ab4:1 G4:0.5 R:0.25 Bb4:0.25 Bb4:1 Bb4:0.75 A4:0.25 C5:1 Bb4:0.5 R:0.25 Bb4:0.25 Bb4:1 C5:0.75 D5:0.25 Eb5:1 G4:0.75 Ab4:0.25 C5:1 Bb4:0.75 G4:0.25 Ab4:1 F4:0.5 R:0.25 F4:0.25 F4:1 F4:0.75 E4:0.25 G4:1 F4:0.5 R:0.25 Ab4:0.25 Ab4:1 Ab4:0.75 G4:0.25 Bb4:1 Ab4:0.5 R:0.25 F5:0.25 F5:1 F5:0.75 Eb5:0.25 D5:1 D5:0.75 C5:0.25 Bb4:1 Bb4:0.75 Ab4:0.25 G4:1 R:0.75 G4:0.25 G4:1 G4:0.75 F#4:0.25 Ab4:1 G4:0.5 R:0.25 G4:0.25 G4:1 F4:0.75 Eb4:0.25 F4:1 D4:0.5 R:0.25 G4:0.25 G4:1 G4:0.75 F#4:0.25 Ab4:1 G4:0.5 R:0.25 G4:0.25 G4:1 F4:0.75 Eb4:0.25 D4:1 R:0.75 G4:0.25 G4:1 G4:0.75 F4:0.25 Ab4:1 G4:0.5 R:0.25 Bb4:0.25 Bb4:1 A4:0.75 Bb4:0.25 D5:1 C5:0.5 R:0.25 C5:0.25 C5:0.75 D5:0.25 Eb5:0.75 F5:0.25 G5:1 G5:0.75 G5:0.25 F5:1 F5:0.75 F5:0.25 Eb5:0.5 R:0.5 R:1 R:2',
+  ch:'Eb:4 Ab:2 Bb7:2 Eb:2 Cm:2 Fm:2 Bb7:2 Eb:2 Ab:2 Bb7:8 Eb:4 Ab:2 Eb:2 Bb7:2 Eb:2 Ab:2 Eb:2 Bb7:2 Eb:2 Ab:2 Eb:2 Bb7:2 Ab:2 Eb:2 Bb7:2 Eb:4'},
+ // Nationalhymne: Melodie und Text 16. Jh.; Notensatz nach der Wikifonia-Vorlage
+ {title:"Wilhelmus", meter:'44', bpm:76, pickup:1, style:'hymn', lang:'nl', anthem:'nl', flagCat:'cl',
+  lyr:"Wil-hel-mus van-_ Nas-_-sou-we / ben ik, van Duit-_-sen bloed, / den va-der-land-_ ge-_-trou-we / blijf ik tot in-_ den dood. / Een-_ Prin-se van O-ran-je / ben ik, vrij, on-ver-veerd, / den Ko-_-_-_-ning van His-pan-je / heb ik al-tijd ge-eerd.",
+  mel:'D4:1 G4:1 G4:1 A4:0.5 B4:0.5 C5:0.5 A4:0.5 B4:1 A4:0.5 B4:0.5 C5:1 B4:1 A4:0.5 G4:0.5 A4:1 G4:2 R:1 D4:1 G4:1 G4:1 A4:0.5 B4:0.5 C5:0.5 A4:0.5 B4:1 A4:0.5 B4:0.5 C5:1 B4:1 A4:0.5 G4:0.5 A4:1 G4:2 R:1 B4:0.5 C5:0.5 D5:2 E5:1 D5:2 C5:1 B4:1 A4:0.5 B4:0.5 C5:1 B4:1 A4:1 G4:1 A4:1 R:1 D4:1 G4:0.5 F#4:0.5 G4:0.5 A4:0.5 B4:1 A4:2 G4:1 F#4:1 D4:1 E4:0.5 F#4:0.5 G4:1 G4:1 F#4:1 G4:2 R:3',
+  ch:'G:2 D7:2 G:2 C:2 D7:2 G:6 D7:2 G:2 C:2 D7:2 G:4 D7:2 C:2 D7:2 G:2 C:2 D7:4 G:4 D7:2 G:2 D7:2 G:2 D7:2 G:4'},
+ // Nationalhymne: Melodie W. A. Mozart / J. Holzer zugeschrieben (1791), Text Paula von Preradović (1947, Fassung 2012); Notensatz nach Wikipedia
+ {title:"Land der Berge, Land am Strome", meter:'34', bpm:84, pickup:0, style:'hymn', lang:'de', anthem:'at', flagCat:'cl',
+  lyr:"Land der Ber-ge,-_ Land am Stro-_-me, / Land der Ä-cker,-_ Land der Do-_-me, / Land der Häm-mer, zu-_-kunfts-reich! / Hei-mat gro-_-ßer Töch-ter und Söh-ne, / Volk, be-gna-_-det für das-_ Schö-ne: / viel-ge-rühm-tes Ös-_-_-ter-reich. / Viel-ge-rühm-tes-_ Ös-_-_-ter-reich.",
+  mel:'C5:2 Bb4:1 A4:2 Bb4:0.5 C5:0.5 D5:2 C5:1 C5:0.5 Bb4:0.5 Bb4:1 R:1 Bb4:2 A4:1 G4:2 A4:0.5 Bb4:0.5 C5:2 Bb4:1 Bb4:0.5 A4:0.5 A4:1 R:1 B4:2 C5:1 D5:2 E5:1 F5:1 D5:1 B4:1 C5:2 R:1 G4:2 A4:1 C5:1 Bb4:1 G4:1 A4:2 D5:0.5 Bb4:0.5 A4:1 G4:1 R:1 G4:2 A4:1 C5:1 Bb4:1 G4:1 A4:2 D5:0.5 Bb4:0.5 A4:1 G4:1 R:1 Bb4:2 A4:1 D5:2 C5:1 C5:0.5 Bb4:0.5 A4:1 G4:1 A4:2 R:1 D5:2 C5:1 E5:2 F5:0.5 C5:0.5 C5:0.5 Bb4:0.5 A4:1 G4:1 F4:2 R:1',
+  ch:'F:6 Bb:3 C7:3 Bb:3 Gm:3 C7:3 F:3 G7:3 Bb:3 G7:3 C7:9 Dm:3 F:3 C7:6 Dm:3 F:3 Bb:6 C7:3 F:3 Bb:3 C7:6 F:3'},
+ // Nationalhymne: traditionell (18. Jh.)
+ {title:"God Save the King", meter:'34', bpm:76, pickup:0, style:'hymn', lang:'en', anthem:'uk', flagCat:'lu',
+  lyr:"God save our gra-cious King, / long live our no-ble King, / God save the King! / Send him vic-to-ri-ous, / hap-py and glo-ri-ous, / long to-_ reign-_ o-ver us, / God-_ save the King!",
+  mel:'G4:1 G4:1 A4:1 F#4:1.5 G4:0.5 A4:1 B4:1 B4:1 C5:1 B4:1.5 A4:0.5 G4:1 A4:1 G4:1 F#4:1 G4:3 D5:1 D5:1 D5:1 D5:1.5 C5:0.5 B4:1 C5:1 C5:1 C5:1 C5:1.5 B4:0.5 A4:1 B4:1 C5:0.5 B4:0.5 A4:0.5 G4:0.5 B4:1.5 C5:0.5 D5:1 E5:0.5 C5:0.5 B4:1 A4:1 G4:3',
+  ch:'G:3 D7:3 G:2 C:1 G:2 D7:1 Am:1 G:1 D7:1 G:6 D7:2 G:1 C:3 D7:3 G:6 C:1 G:1 D7:1 G:3'}
 ];
 
 /* ---------- Musiker ---------- */
@@ -778,6 +808,7 @@ function catSvg(d){
     ${pat}
     <ellipse cx="0" cy="-${by - 8}" rx="${bx * .5}" ry="${by * .68}" fill="${L}"/>
     <ellipse cx="-17" cy="-5" rx="14" ry="8" fill="${coon ? L : F}"/><ellipse cx="17" cy="-5" rx="14" ry="8" fill="${coon ? L : F}"/>
+    <g class="flag" display="none"></g>
     ${ear(-1)}${ear(1)}
     <circle cx="0" cy="${hy}" r="${r}" fill="${F}"/>
     ${head}${ruff}
@@ -981,10 +1012,45 @@ function drawStage(){
     vis[d.id].g = g; vis[d.id].bob = g.querySelector('.bob'); vis[d.id].mouth = g.querySelector('.mouth'); vis[d.id].bell = d.cat ? [0, d.cat === 'coon' ? -92 : -84] : instrument(d).bell;
     vis[d.id].hat = g.querySelector('.hat');
   });
+  flagOn = null;
   STG.fl = [...document.querySelectorAll('#snow .fl')]; STG.sm = [...document.querySelectorAll('#smoke .sm')];
   STG.bt = [...document.querySelectorAll('.bt')]; STG.cl = [...document.querySelectorAll('#clouds .cl')];
   STG.win = [...document.querySelectorAll('.win')]; STG.glow = [...document.querySelectorAll('.glow')];
   applySky();
+}
+
+/* ---------- Fahnen zu den Nationalhymnen ---------- */
+// Tuch 72 x 48 (Schweiz quadratisch), Ursprung oben an der Stange
+const FLAGS = {
+  br:`<rect width="72" height="48" fill="#009c3b"/><path d="M36,5 L67,24 L36,43 L5,24Z" fill="#ffdf00"/><circle cx="36" cy="24" r="11" fill="#002776"/><path d="M25.5,21 Q36,17 46.5,26" stroke="#fff" stroke-width="2.4" fill="none"/>${[[31,27],[36,30],[41,28],[33,31],[39,25]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".9" fill="#fff"/>`).join('')}`,
+  ch:`<rect width="48" height="48" fill="#da291c"/><rect x="19" y="9" width="10" height="30" fill="#fff"/><rect x="9" y="19" width="30" height="10" fill="#fff"/>`,
+  it:`<rect width="24" height="48" fill="#009246"/><rect x="24" width="24" height="48" fill="#fff"/><rect x="48" width="24" height="48" fill="#ce2b37"/>`,
+  nl:`<rect width="72" height="16" fill="#ae1c28"/><rect y="16" width="72" height="16" fill="#fff"/><rect y="32" width="72" height="16" fill="#21468b"/>`,
+  at:`<rect width="72" height="16" fill="#c8102e"/><rect y="16" width="72" height="16" fill="#fff"/><rect y="32" width="72" height="16" fill="#c8102e"/>`,
+  uk:`<rect width="72" height="48" fill="#012169"/><path d="M0,0 L72,48 M72,0 L0,48" stroke="#fff" stroke-width="10"/><path d="M0,0 L72,48 M72,0 L0,48" stroke="#c8102e" stroke-width="3.5"/><path d="M36,0 V48 M0,24 H72" stroke="#fff" stroke-width="14"/><path d="M36,0 V48 M0,24 H72" stroke="#c8102e" stroke-width="8"/>`
+};
+let flagOn = null;
+function drawFlag(){
+  const want = cur.anthem ? cur.flagCat : null, key = want && want + cur.anthem;
+  if (key === flagOn) return;
+  flagOn = key;
+  MUS.filter(d => d.cat).forEach(d => {
+    const f = vis[d.id].g && vis[d.id].g.querySelector('.flag'); if (!f) return;
+    if (d.id !== want) { f.setAttribute('display', 'none'); f.innerHTML = ''; return; }
+    f.innerHTML = `<g class="pole"><rect x="24" y="-192" width="4" height="168" rx="2" fill="#7a5230"/><circle cx="26" cy="-195" r="4.5" fill="#f2c14e"/>
+      <g class="cloth" transform="translate(28,-190) scale(1.3)"><clipPath id="fc-${d.id}"><rect width="72" height="48"/></clipPath><g clip-path="url(#fc-${d.id})">${FLAGS[cur.anthem]}</g></g>
+      <ellipse cx="26" cy="-44" rx="11" ry="9" fill="${d.tortie ? '#e0863a' : d.fur}"/></g>`;
+    f.setAttribute('display', 'inline');
+    vis[d.id].pole = f.querySelector('.pole'); vis[d.id].cloth = f.querySelector('.cloth');
+  });
+}
+function flagFrame(now){
+  if (!flagOn || REDUCED) return;
+  const v = vis[cur.flagCat]; if (!v || !v.pole) return;
+  const sp = playing ? 1 : .25, w = 1 + wx * 3;
+  v.pole.setAttribute('transform', `rotate(${(14 * Math.sin(now * 3.2) * sp).toFixed(2)} 26 -30)`);
+  const k = Math.sin(now * 7 * w);
+  v.cloth.setAttribute('transform', `translate(28,-190) skewY(${(5 * k * (.4 + .6 * sp)).toFixed(2)}) scale(${(1.3 * (1 - .07 * Math.abs(k))).toFixed(3)},1.3)`);
 }
 
 /* ---------- Wetter und Tageszeit ---------- */
@@ -1118,7 +1184,7 @@ function toggleMute(i){
 }
 function tapMusician(i){ if (mode === 'q' && Q && !Q.done) accuse(i); else toggleMute(i); }
 // Auswahlliste nach Gruppen; ‹ › blättern in derselben Reihenfolge
-const GROUPS = [['Deutsch', s => !s.rec && s.lang === 'de'], ['Englisch', s => !s.rec && s.lang === 'en'], ['Brasilianisch', s => !s.rec && s.lang === 'pt'], ['Eigene Aufnahme', s => s.rec]];
+const GROUPS = [['Deutsch', s => !s.rec && !s.anthem && s.lang === 'de'], ['Englisch', s => !s.rec && !s.anthem && s.lang === 'en'], ['Brasilianisch', s => !s.rec && !s.anthem && s.lang === 'pt'], ['Nationalhymnen', s => s.anthem], ['Eigene Aufnahme', s => s.rec]];
 const ORDER = GROUPS.flatMap(([, f]) => SONGS.filter(f));
 function pickSong(s){
   if (s === cur) return;
@@ -1141,6 +1207,7 @@ function drawSongs(){
 function drawState(){
   $('nowT').textContent = cur.title;
   $('stage').classList.toggle('br', !!cur.br);
+  drawFlag();
   const rp = $('recPanel');
   if (rp.hidden === !!cur.rec || rp.dataset.s !== String(cur.idx)) {
     rp.hidden = !cur.rec; rp.dataset.s = cur.idx;
@@ -1242,6 +1309,7 @@ function showLyrics(p){
 function frame(){
   requestAnimationFrame(frame);
   weatherFrame();
+  flagFrame(performance.now() / 1000);
   if (!ctx) return;
   windAudio();
   const now = ctx.currentTime;

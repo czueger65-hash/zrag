@@ -4,7 +4,7 @@
 Ablauf: Noten + Liedtext aus index.html (tools/dump-notes.js) -> Phoneme je Wort (espeak-ng)
 -> Silben auf Noten legen, Tonhöhe der Note + Vibrato setzen -> MBROLA singt -> MP3 in voices/.
 
-Benötigt: espeak-ng, mbrola, mbrola-de6/de7/us1/us2/br3/br4, ffmpeg, node + playwright.
+Benötigt: espeak-ng, mbrola, mbrola-de6/de7/us1/us2/br3/br4/it3/it4/nl2/nl3, ffmpeg, node + playwright.
 Aufruf:   python3 tools/sing.py
 """
 import json, math, os, subprocess, sys, tempfile, wave
@@ -12,17 +12,20 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'voices')
-VOICE = {('de', 'al'): 'de7', ('de', 'ba'): 'de6', ('en', 'al'): 'us1', ('en', 'ba'): 'us2', ('pt', 'al'): 'br4', ('pt', 'ba'): 'br3'}
+VOICE = {('de', 'al'): 'de7', ('de', 'ba'): 'de6', ('en', 'al'): 'us1', ('en', 'ba'): 'us2', ('pt', 'al'): 'br4', ('pt', 'ba'): 'br3',
+         ('it', 'al'): 'it4', ('it', 'ba'): 'it3', ('nl', 'al'): 'nl3', ('nl', 'ba'): 'nl2'}
 VOWELS = {
   'de': {'a', 'a:', 'e', 'e:', 'E', 'E:', 'i', 'i:', 'I', 'o', 'o:', 'O', 'u', 'u:', 'U', 'y', 'y:', 'Y',
          '2', '2:', '9', '@', '6', 'aI', 'aU', 'OY'},
   'en': {'i', 'I', 'E', '{', 'A', 'V', 'O', 'U', 'u', '@', 'r=', 'EI', 'AI', 'OI', '@U', 'aU', '3', '3`', '@`',
          'e', 'o', 'a', 'Q', 'i:', 'u:', 'A:', 'O:', 'I@', 'e@', 'U@'},
   # brasilianisches Portugiesisch (MBROLA br3/br4); w und y sind auch Gleitlaute, überzählige werden verworfen
+  'it': {'i/', 'a', 'a1', 'e', 'e1', 'E', 'E1', 'i', 'i1', 'o', 'o1', 'O', 'O1', 'u', 'u1'},
+  'nl': {'a', 'a:', 'e', 'e:', 'i', 'o', 'o:', 'u', 'y', '@', 'A', 'E', 'I', 'O', 'Y', 'Au', 'Ei', '9y', '2:'},
   'pt': {'a', 'e', 'ee', 'E', 'i', 'o', 'oo', 'O', 'u', 'y', 'w', '@', 'an', 'am', 'en', 'em', 'in', 'im', 'on', 'om', 'un', 'um'},
 }
 # Aussprache-Hilfen für espeak (Anzeige im Spiel bleibt unverändert)
-SAY = {"heav'n": 'heaven', 'Tis': 'tiz', 'Bateo': 'bate o', 'parao': 'para o', 'pedeo': 'pede o', 'alegrea': 'alegre a'}
+SAY = {"heav'n": 'heaven', 'Tis': 'tiz'}
 
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
 
@@ -66,7 +69,7 @@ def render(song, part):
     lang, voice = song['lang'], VOICE[(song['lang'], part)]
     notes = sorted(({**n, **s} for n, s in zip(song[part], song['syl'])), key=lambda x: x['off'])
     words = song['words']
-    sy = {w: syllables(''.join(c for c in words[w]['text'] if c.isalpha() or c == "'"), words[w]['n'], voice, lang)
+    sy = {w: syllables(''.join(c for c in words[w]['text'] if c.isalpha() or c in "'‿").replace('‿', ' '), words[w]['n'], voice, lang)
           for w in {n['w'] for n in notes}}
     # Silben-Spannen: eine Silbe beginnt auf ihrer Note, "_"-Noten verlängern sie
     spans, cnt = [], {}
@@ -108,7 +111,7 @@ def render(song, part):
         pts = sorted({(round(max(0, min(100, x / V * 100))), y) for x, y in pts if V > 0})
         emit(vow[0], V, pts or [(0, f0), (100, f1)])
         for p, d in co: emit(p, d * f, [(0, f1), (100, f1)])
-    if total > cur: emit('_', total - cur, [])
+    emit('_', max(1, total - cur), [])   # MBROLA braucht eine Schlusspause
     with tempfile.TemporaryDirectory() as tmp:
         pho, wav = os.path.join(tmp, 'x.pho'), os.path.join(tmp, 'x.wav')
         open(pho, 'w').write('\n'.join(lines) + '\n')
