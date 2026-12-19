@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xmas Song Chaos</title>
-<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne in der Mitte miaut eine Katze die Melodie mit gemeinfreie Weihnachtslieder auf einer verschneiten Bühne. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
+<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne in der Mitte miaut eine Katze die Melodie mit. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, sowie ein eigener Song, auf einer verschneiten Bühne. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
@@ -52,6 +52,9 @@ main{padding-bottom:28px}
 .chip[aria-pressed=true]{background:var(--snow);color:#14231d;border-color:var(--snow)}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .chip:focus-visible,.btn:focus-visible,.play:focus-visible,.tabs button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.songsel{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.songsel select{font-weight:700;border-radius:999px;padding:0 16px}
+.btn.nav{padding:0;font-size:24px;line-height:1}
 .sl{display:grid;grid-template-columns:auto minmax(120px,240px) 4.5em;gap:10px;align-items:center;font-weight:700}
 .sl output{color:var(--gold);font-variant-numeric:tabular-nums}
 input[type=range]{accent-color:var(--red);height:44px;width:100%}
@@ -112,7 +115,7 @@ footer p{margin:4px 0}
     <div class="grid2">
       <div>
         <h2>Lied</h2>
-        <div class="chips" id="songs"></div>
+        <div class="songsel"><button id="sPrev" class="btn nav" aria-label="Vorheriges Lied">‹</button><select id="songs" aria-label="Lied wählen"></select><button id="sNext" class="btn nav" aria-label="Nächstes Lied">›</button></div>
         <div class="row" style="margin-top:14px">
           <label class="sl" for="tempo">Tempo <input id="tempo" type="range" min="50" max="150" step="5" value="100"><output id="tempoO">100 %</output></label>
           <label class="sl" for="chaos">Chaos-Automatik <input id="chaos" type="range" min="0" max="100" step="5" value="30"><output id="chaosO">30 %</output></label>
@@ -160,8 +163,8 @@ footer p{margin:4px 0}
 </div></main>
 
 <footer class="band"><div class="wrap">
-  <p>Die sieben klassischen Lieder sind gemeinfrei: Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
-  <p>Xmas Song Chaos · Version 1.06 · 19.12.2026 · © Chrizzz</p>
+  <p>Die 14 klassischen Lieder sind gemeinfrei (Notensätze u. a. nach Musikpiraten und bbloomf/christmas-carols): Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
+  <p>Xmas Song Chaos · Version 1.07 · 19.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -203,7 +206,36 @@ const SONGS = [
  // Aufnahme (eigener Song von Chrizzz, erstellt mit Suno): wird als Ganzes abgespielt, die Kapelle bewegt sich im Takt.
  // 6/8-Takt mit 100 punktierten Vierteln pro Minute = 150 Viertel pro Minute; der erste Takt beginnt bei 0 s.
  {title:'Peace on This Christmas', rec:'songs/peace-on-this-christmas.mp3', dur:158.184, meter:'68', bpm:150, pickup:0,
-  by:'Chrizzz, erstellt mit Suno', lyrText:"[Verse 1]\nSnow rests softly on the garden wall\nWarm bread waits beside the window pane\nLittle hands hang paper stars inside\nAnd we hear the sleigh bells far away\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Verse 2]\nGrandma tells us stories by the tree\nCousins pass the ribbons, red and green\nSomeone brought a mitten for a friend\nThere is room for all to join our scene\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Bridge]\nIf a neighbor’s far from home tonight\nWe can share a candle, share a song\nSmall acts of love can travel far\nAnd help the winter feel less long\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Outro]\nGoodnight, dear winter, goodnight, dear friends\nMay peace stay with us when the carol ends"}
+  by:'Chrizzz, erstellt mit Suno', lyrText:"[Verse 1]\nSnow rests softly on the garden wall\nWarm bread waits beside the window pane\nLittle hands hang paper stars inside\nAnd we hear the sleigh bells far away\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Verse 2]\nGrandma tells us stories by the tree\nCousins pass the ribbons, red and green\nSomeone brought a mitten for a friend\nThere is room for all to join our scene\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Bridge]\nIf a neighbor’s far from home tonight\nWe can share a candle, share a song\nSmall acts of love can travel far\nAnd help the winter feel less long\n[Chorus]\nPeace on this Christmas, peace for everyone\nKindness in our home, joy for everyone\nSing a little softly, let the good news start\nChristmas brings a welcome to each heart\n[Outro]\nGoodnight, dear winter, goodnight, dear friends\nMay peace stay with us when the carol ends"},
+ // Die folgenden Lieder nach gemeinfreien Notensätzen: Musikpiraten (public-domain-season-songs) bzw. bbloomf/christmas-carols
+ {title:'O du fröhliche', meter:'44', bpm:92, pickup:0, style:'hymn', lang:'de',
+  lyr:'O du fröh-li-che,-_ o du se-li-ge,-_ / gna-den-brin-gen-de Weih-nachts-zeit! / Welt _ ging ver-lo-_-ren, Christ _ ist ge-bo-_-ren: / Freu-_-e,-_ freu-e dich, o Chri-sten-heit!',
+  mel:'A4:2 B4:2 | A4:1.5 G4:.5 F#4:1 G4:1 | A4:2 B4:2 | A4:1.5 G4:.5 F#4:1 G4:1 | A4:2 A4:2 | B4:2 C#5:1 D5:1 | C#5:2 B4:2 | A4:4 | E4:1.5 F#4:.5 E4:1 F#4:1 | G4:1.5 A4:.5 G4:2 | F#4:1.5 G4:.5 F#4:1 G4:1 | A4:1.5 B4:.5 A4:2 | D5:1 C#5:1 B4:1 A4:1 | D5:1 B4:1 A4:1 G4:1 | F#4:2 E4:2 | D4:4',
+  ch:'D:2 G:2 D:4 D:2 G:2 D:4 D:2 A:2 G:2 A:1 D:1 A:2 E:2 A:4 A:4 A7:4 D:8 Bm:4 G:2 A:2 D:2 A:2 D:4'},
+ {title:'Leise rieselt der Schnee', meter:'68', bpm:96, pickup:0, style:'hymn', lang:'de',
+  lyr:'Lei-se rie-selt der Schnee, / still und starr liegt der See, / weih-nacht-lich glän-zet der Wald: / Freu-e dich, Christ-kind kommt bald.',
+  mel:'A4:1 A4:.5 G4:.5 A4:.5 G4:.5 | F4:2.5 R:.5 | F4:1 D4:.5 F4:.5 E4:.5 D4:.5 | C4:2.5 R:.5 | G4:.5 F#4:.5 G4:.5 Bb4:.5 A4:.5 G4:.5 | F4:2.5 R:.5 | G4:.75 D4:.25 D4:.5 E4:.5 D4:.5 E4:.5 | F4:2.5 R:.5',
+  ch:'F:1.5 C:1.5 F:3 Bb:3 F:3 C:1.5 C7:1.5 Dm:3 Gm:1.5 C:1.5 F:3'},
+ {title:'Alle Jahre wieder', meter:'44', bpm:100, pickup:0, style:'hymn', lang:'de',
+  lyr:'Al-le Jah-re wie-der / kommt das _ Chri-stus-kind / auf die Er-de nie-der,-_ / wo wir _ Men-schen sind.',
+  mel:'A4:1.5 B4:.5 A4:1 G4:1 | F#4:2 E4:2 | D4:1 E4:.5 F#4:.5 G4:1 F#4:1 | E4:3 R:1 | F#4:1 A4:1 B4:1 A4:1 | D5:2 C#5:1 B4:1 | A4:1 G4:.5 F#4:.5 G4:1 A4:1 | F#4:3 R:1',
+  ch:'D:3 A7:1 D:2 A7:2 D:2 A7:1 D:1 A:4 D:2 G:1 D:1 G:4 D:2 A:2 D:4'},
+ {title:'Kling, Glöckchen', meter:'44', bpm:126, pickup:0, style:'march', lang:'de',
+  lyr:'Kling, Glöck-chen, klin-ge-lin-ge-ling, kling, Glöck-chen, kling! / Lasst mich ein, ihr Kin-der, ist so kalt der Win-ter, / öff-net mir die Tü-ren, lasst mich nicht er-frie-ren! / Kling, Glöck-chen, klin-ge-lin-ge-ling, kling, Glöck-chen, kling!',
+  mel:'C5:2 A4:1 Bb4:1 | C5:.5 D5:.5 C5:.5 D5:.5 C5:2 | Bb4:2 G4:1 C5:1 | A4:4 | G4:1 G4:1 A4:1 F4:1 | A4:2 G4:2 | Bb4:1 Bb4:1 C5:1 G4:1 | Bb4:2 A4:2 | G4:1 G4:1 A4:1 B4:1 | C5:2 G4:2 | A4:1 D5:1 C5:1 B4:1 | D5:2 C5:2 | C5:2 A4:1 Bb4:1 | C5:.5 D5:.5 C5:.5 D5:.5 C5:2 | Bb4:2 G4:1 C5:1 | A4:4',
+  ch:'F:8 C7:4 F:4 C7:2 F:4 C7:2 Bb:2 C7:4 F:2 G:4 C7:4 Dm:2 G:4 C7:2 F:8 C7:4 F:4'},
+ {title:'Morgen kommt der Weihnachtsmann', meter:'44', bpm:126, pickup:0, style:'march', lang:'de',
+  lyr:'Mor-gen kommt der Weih-nachts-mann, kommt mit sei-nen Ga-ben. / Trom-mel, Pfei-fe und Ge-wehr, Fahn und Sä-bel und noch mehr, / ja ein gan-zes Krie-ges-heer möcht ich ger-ne ha-ben.',
+  mel:'G4:1 G4:1 D5:1 D5:1 | E5:1 E5:1 D5:2 | C5:1 C5:1 B4:1 B4:1 | A4:2 G4:2 | D5:1 D5:1 C5:1 C5:1 | B4:1 B4:1 A4:2 | D5:1 D5:1 C5:1 C5:1 | B4:1 B4:1 A4:2 | G4:1 G4:1 D5:1 D5:1 | E5:1 E5:1 D5:2 | C5:1 C5:1 B4:1 B4:1 | A4:2 G4:2',
+  ch:'G:4 C:2 G:2 D7:2 G:2 D7:2 G:2 G:2 D7:2 G:2 D7:2 G:2 D7:2 G:2 D7:2 G:4 C:2 G:2 D7:2 G:2 D7:2 G:2'},
+ {title:'God Rest Ye Merry Gentlemen', meter:'44', bpm:132, pickup:1, style:'march', lang:'en',
+  lyr:'God rest ye mer-ry, gen-tle-men, let noth-ing you dis-may, / re-mem-ber Christ our Sav-_-ior was born on Christ-mas Day, / to save us all from Sa-tan\'s pow\'r when we were gone a-stray. / O _ ti-dings of com-_-fort and joy, com-fort and joy, / O _ ti-_-dings of com-_-fort and joy!',
+  mel:'E4:1 | E4:1 B4:1 B4:1 A4:1 | G4:1 F#4:1 E4:1 D4:1 | E4:1 F#4:1 G4:1 A4:1 | B4:3 E4:1 | E4:1 B4:1 B4:1 A4:1 | G4:1 F#4:1 E4:1 D4:1 | E4:1 F#4:1 G4:1 A4:1 | B4:2 R:1 B4:1 | C5:1 A4:1 B4:1 C5:1 | D5:1 E5:1 B4:1 A4:1 | G4:1 E4:1 F#4:1 G4:1 | A4:2 G4:1 A4:1 | B4:2 C5:1 B4:1 | B4:1 A4:1 G4:1 F#4:1 | E4:2 G4:.5 F#4:.5 E4:1 | A4:2 G4:1 A4:1 | B4:1 C5:1 D5:1 E5:1 | B4:1 A4:1 G4:1 F#4:1 | E4:3',
+  ch:'Em:2 B7:2 Em:2 C:1 G:1 C:1 B7:1 Em:1 Am:1 B:3 Em:1 Em:2 B7:2 Em:2 C:1 G:1 C:1 B7:1 Em:1 Am:1 B:3 Em:1 Am:1 D:1 G:1 C:1 G:1 C:1 G:1 B7:1 Em:2 D:1 G:1 D:2 Em:1 D:1 G:2 C:1 G:1 G:1 Am:1 Em:1 B:1 Em:4 D:1 C:1 G:1 Am:1 G:1 C:1 G:1 C:1 G:1 Am:1 Em:1 B7:1 Em:4'},
+ {title:'Away in a Manger', meter:'34', bpm:108, pickup:1, style:'hymn', lang:'en',
+  lyr:'A-way in a man-ger, no crib for His bed, / the lit-tle Lord Je-sus laid down His sweet head. / The stars in the heav-ens looked down where He lay, / the lit-tle Lord Je-sus, a-sleep in the hay.',
+  mel:'C5:1 | C5:1.5 Bb4:.5 A4:1 | A4:1 G4:1 F4:1 | F4:1 E4:1 D4:1 | C4:2 C4:1 | C4:1.5 D4:.5 C4:1 | C4:1 G4:1 E4:1 | D4:1 C4:1 F4:1 | A4:2 C5:1 | C5:1.5 Bb4:.5 A4:1 | A4:1 G4:1 F4:1 | F4:1 E4:1 D4:1 | C4:2 C4:1 | Bb4:1.5 A4:.5 G4:1 | A4:1 G4:1 F4:1 | G4:1 D4:1 E4:1 | F4:2',
+  ch:'F:3 F:1 C:1 Dm:1 Bb:1 C:1 C7:1 F:3 C7:3 C7:3 Bb:1 F:2 F:3 F:3 F:1 C:1 Dm:1 Bb:1 C:1 C7:1 F:2 C7:1 C7:3 F:1 C:1 Dm:1 Bb:2 C:1 F:3'}
 ];
 
 /* ---------- Musiker ---------- */
@@ -867,14 +899,26 @@ function toggleMute(i){
   drawState();
 }
 function tapMusician(i){ if (mode === 'q' && Q && !Q.done) accuse(i); else toggleMute(i); }
+// Auswahlliste nach Gruppen; ‹ › blättern in derselben Reihenfolge
+const GROUPS = [['Deutsch', s => !s.rec && s.lang === 'de'], ['Englisch', s => !s.rec && s.lang === 'en'], ['Eigene Aufnahme', s => s.rec]];
+const ORDER = GROUPS.flatMap(([, f]) => SONGS.filter(f));
+function pickSong(s){
+  if (s === cur) return;
+  cur = s; drawSongs(); drawState(); save();
+  // Unfug "Falsches Lied" darf nicht auf das neue Lied zeigen
+  IDS.forEach(i => { if (manual[i] && manual[i].mode === 'song' && manual[i].song === s.idx) manual[i] = makeChaos(i, 'song', 3); });
+  if (playing) start();
+}
 function drawSongs(){
-  $('songs').innerHTML = SONGS.map(s => `<button class="chip" id="s-${s.idx}" aria-pressed="${s === cur}">${s.title}</button>`).join('');
-  SONGS.forEach(s => $('s-' + s.idx).addEventListener('click', () => {
-    cur = s; drawSongs(); drawState(); save();
-    // Unfug "Falsches Lied" darf nicht auf das neue Lied zeigen
-    IDS.forEach(i => { if (manual[i] && manual[i].mode === 'song' && manual[i].song === s.idx) manual[i] = makeChaos(i, 'song', 3); });
-    if (playing) start();
-  }));
+  const sel = $('songs');
+  if (!sel.options.length) {
+    sel.innerHTML = GROUPS.map(([g, f]) => `<optgroup label="${g}">${SONGS.filter(f).map(s => `<option value="${s.idx}">${s.title}</option>`).join('')}</optgroup>`).join('');
+    sel.addEventListener('change', () => pickSong(SONGS[+sel.value]));
+    const step = d => pickSong(ORDER[(ORDER.indexOf(cur) + d + ORDER.length) % ORDER.length]);
+    $('sPrev').addEventListener('click', () => step(-1));
+    $('sNext').addEventListener('click', () => step(1));
+  }
+  sel.value = cur.idx;
 }
 function drawState(){
   $('nowT').textContent = cur.title;

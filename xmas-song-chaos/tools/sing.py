@@ -38,8 +38,11 @@ def syllables(word, n, voice, lang):
     isv = lambda p: p in VOWELS[lang]
     nuc = [k for k, (p, _) in enumerate(ph) if isv(p)]
     # silbisches l/n/m am Wortende ("jingle", "carol"): Schwa einfügen
-    if len(nuc) < n and len(ph) > 1 and ph[-1][0] in ('l', 'n', 'm') and not isv(ph[-2][0]):
-        ph.insert(len(ph) - 1, ('@', 50)); nuc = [k for k, (p, _) in enumerate(ph) if isv(p)]
+    # silbisches l/n/m zwischen Konsonanten ("gentlemen"): ebenso
+    for k in range(len(ph) - 1, 0, -1):
+        if len(nuc) >= n: break
+        if ph[k][0] in ('l', 'n', 'm') and not isv(ph[k - 1][0]) and (k + 1 == len(ph) or not isv(ph[k + 1][0])):
+            ph.insert(k, ('@', 50)); nuc = [j for j, (p, _) in enumerate(ph) if isv(p)]
     while len(nuc) > n:   # zu viele Vokale: die kürzesten werden wie Konsonanten behandelt
         nuc.remove(min(nuc, key=lambda k: ph[k][1]))
     if len(nuc) < n:

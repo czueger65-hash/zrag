@@ -17,7 +17,7 @@ Browser-Spiel: Eine Blaskapelle mit fünf Musikern und zwei Sängern musiziert g
 | 7 | Bruno | Gesang (Bariton) | Melodie eine Oktave tiefer |
 | 8 | Mauzi | Katze (vorne in der Mitte) | Melodie eine Oktave höher: kurze Noten „la“, lange Noten „miau“ (Formant-Synthese im Browser) |
 
-Die Stimmen singen den echten (gemeinfreien) Liedtext: „Stille Nacht“, „O Tannenbaum“ und „Ihr Kinderlein kommet“ auf Deutsch, die übrigen Lieder auf Englisch. Der Text läuft unter der Bühne mit, das aktuelle Wort ist hervorgehoben.
+Die Stimmen singen den echten (gemeinfreien) Liedtext: die deutschen Lieder auf Deutsch, die englischen auf Englisch. Der Text läuft unter der Bühne mit, das aktuelle Wort ist hervorgehoben.
 
 ### Gesang neu rendern
 
@@ -35,7 +35,14 @@ Im Spiel wird jede Silbe einzeln aus der Spur abgespielt, deshalb funktionieren 
 
 ## Lieder
 
-Jingle Bells · Stille Nacht · O Tannenbaum · We Wish You a Merry Christmas · Deck the Halls · Joy to the World · Ihr Kinderlein kommet (alle gemeinfrei, Endlosschleife). „Ihr Kinderlein kommet“ folgt der gemeinfreien Notenfassung der Musikpiraten (Melodie J. A. P. Schulz 1794, Text C. von Schmid 1798).
+Alle gemeinfrei, in Endlosschleife, jeweils erste Strophe:
+
+- **Deutsch:** Stille Nacht · O Tannenbaum · Ihr Kinderlein kommet · O du fröhliche · Leise rieselt der Schnee · Alle Jahre wieder · Kling, Glöckchen · Morgen kommt der Weihnachtsmann
+- **Englisch:** Jingle Bells · We Wish You a Merry Christmas · Deck the Halls · Joy to the World · God Rest Ye Merry Gentlemen · Away in a Manger
+
+Die deutschen Neuzugänge folgen den gemeinfreien Notensätzen der Musikpiraten (`public-domain-season-songs`), „God Rest Ye Merry Gentlemen“ und „Away in a Manger“ (Melodie W. J. Kirkpatrick) den Sätzen aus `bbloomf/christmas-carols`; die Akkorde dieser beiden sind aus der Bassstimme abgeleitet. Bei „Morgen kommt der Weihnachtsmann“ wird der Originaltext von Hoffmann von Fallersleben gesungen.
+
+Die Liedauswahl ist eine nach Sprache gruppierte Auswahlliste; ‹ und › blättern zum vorherigen bzw. nächsten Lied.
 
 Zusätzlich: **Peace on This Christmas** – eigener Song von Chrizzz, erstellt mit Suno (`songs/peace-on-this-christmas.mp3`, 2:38, 6/8-Takt, 100 punktierte Viertel pro Minute). Er wird als fertige Aufnahme abgespielt; die Kapelle bewegt sich im Takt, der Liedtext steht vollständig unter der Bühne. Stummschalten und Unfug pro Musiker wirken hier nicht; die Chaos-Automatik lässt stattdessen die Aufnahme leiern oder rasen, kurz aussetzen, zurückspringen, und ab und zu spielt ein Musiker ein anderes Lied dazwischen. Im Ratespiel kommt der Song nicht vor.
 
@@ -44,7 +51,7 @@ Urheberrechtlich geschützte Lieder (z. B. „White Christmas“, „Last Christ
 ## Modi
 
 **Konzert**
-- Lied wählen, Tempo 50–150 %.
+- Lied wählen (Liste oder ‹ ›), Tempo 50–150 %.
 - Musiker antippen (oder Taste 1–8) = stummschalten.
 - Unfug pro Musiker: Falsche Töne, Aus dem Takt, Falsche Tonart, Falsches Lied, Eingeschlafen (Trommel: Wildes Getrommel statt falscher Töne, keine Tonart).
 - Chaos-Automatik (0–100 %): Musiker stiften zufällig für 2–4 Takte Unfug; ab 50 % gerät auch das Tempo ausser Kontrolle. „Alle zur Ordnung!“ beendet jeden Unfug, „Totales Chaos“ lässt alle gleichzeitig danebenspielen.
