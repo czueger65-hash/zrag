@@ -15,6 +15,7 @@ Browser-Spiel: Eine Blaskapelle mit fünf Musikern und zwei Sängern musiziert g
 | 5 | Pia | Posaune | Nachschläge („Pa“) bzw. zweite Stimme bei Choralsätzen |
 | 6 | Ruedi | Trommel | Rhythmus mit Wirbel am Liedende |
 | 7 | Bruno | Gesang (Bariton) | Melodie eine Oktave tiefer |
+| 8 | Mauzi | Katze (vorne in der Mitte) | Melodie eine Oktave höher: kurze Noten „la“, lange Noten „miau“ (Formant-Synthese im Browser) |
 
 Die Stimmen singen den echten (gemeinfreien) Liedtext: „Stille Nacht“, „O Tannenbaum“ und „Ihr Kinderlein kommet“ auf Deutsch, die übrigen Lieder auf Englisch. Der Text läuft unter der Bühne mit, das aktuelle Wort ist hervorgehoben.
 
@@ -44,13 +45,13 @@ Urheberrechtlich geschützte Lieder (z. B. „White Christmas“, „Last Christ
 
 **Konzert**
 - Lied wählen, Tempo 50–150 %.
-- Musiker antippen (oder Taste 1–7) = stummschalten.
+- Musiker antippen (oder Taste 1–8) = stummschalten.
 - Unfug pro Musiker: Falsche Töne, Aus dem Takt, Falsche Tonart, Falsches Lied, Eingeschlafen (Trommel: Wildes Getrommel statt falscher Töne, keine Tonart).
 - Chaos-Automatik (0–100 %): Musiker stiften zufällig für 2–4 Takte Unfug; ab 50 % gerät auch das Tempo ausser Kontrolle. „Alle zur Ordnung!“ beendet jeden Unfug, „Totales Chaos“ lässt alle gleichzeitig danebenspielen.
 
 **Wer spielt falsch?**
-- Ein zufälliger Musiker sabotiert ein zufälliges Lied. Verdächtige stummschalten, dann den Schuldigen antippen („Der war's!“ oder Taste 1–7).
+- Ein zufälliger Musiker sabotiert ein zufälliges Lied. Verdächtige stummschalten, dann den Schuldigen antippen („Der war's!“ oder Taste 1–8).
 - Einfach: einschlafen, falsches Lied, völlig falsche Tonart. Mittel: falsche Töne, Halb-/Ganzton daneben, deutlich zu spät, falsches Lied. Hart: vereinzelte Halbtonfehler, leicht verschleppt, Halbton daneben.
 - Richtig = Tusch, falsch = traurige Posaune. Treffer und Runden werden im Browser gespeichert.
 
-Tasten: Leertaste = Abspielen/Stopp, 1–7 = Musiker, N = neue Runde.
+Tasten: Leertaste = Abspielen/Stopp, 1–8 = Musiker, N = neue Runde.
