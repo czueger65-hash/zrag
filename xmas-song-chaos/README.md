@@ -48,6 +48,8 @@ Alle gemeinfrei, in Endlosschleife, jeweils erste Strophe:
 
 - **Nationalhymnen:** Hino Nacional Brasileiro · Schweizerpsalm · Il Canto degli Italiani · Wilhelmus · Land der Berge, Land am Strome · God Save the King. Jeweils die erste Strophe in Landessprache (Gesang: MBROLA br4/br3, de7/de6, it4/it3, nl3/nl2, us1/us2). Während einer Hymne schwenkt eine Katze die Landesfahne: Teena (Brasilien), Maxx (Schweiz), Luna (Italien, Grossbritannien), Cleo (Niederlande, Österreich). Notensätze: Brasilien nach `samuelsantanaoficial/LilyPond`, Schweiz nach `cellist/Lilypond-Sheet-Music`, Italien und Österreich nach den LilyPond-Sätzen der englischen Wikipedia, Wilhelmus nach einer ABC-Vorlage, God Save the King traditionell. Die Akkorde wurden aus Melodie (und, wo vorhanden, Bass) abgeleitet; Schweiz und Grossbritannien von Hand.
 
+- **Oper:** La donna è mobile (Verdi, „Rigoletto“, 1851; Text F. M. Piave) – erste Strophe auf Italienisch, Melodie und Akkorde nach `SBurrell23/Sheets`.
+
 Die deutschen Neuzugänge folgen den gemeinfreien Notensätzen der Musikpiraten (`public-domain-season-songs`), „God Rest Ye Merry Gentlemen“ und „Away in a Manger“ (Melodie W. J. Kirkpatrick) den Sätzen aus `bbloomf/christmas-carols`; die Akkorde dieser beiden sind aus der Bassstimme abgeleitet. Bei „Morgen kommt der Weihnachtsmann“ wird der Originaltext von Hoffmann von Fallersleben gesungen.
 
 Die Liedauswahl ist eine nach Sprache gruppierte Auswahlliste; ‹ und › blättern zum vorherigen bzw. nächsten Lied.
