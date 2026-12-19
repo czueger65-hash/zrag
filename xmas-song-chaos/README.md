@@ -53,6 +53,19 @@ Zusätzlich: **Peace on This Christmas** – eigener Song von Chrizzz, erstellt 
 
 Urheberrechtlich geschützte Lieder (z. B. „White Christmas“, „Last Christmas“) werden bewusst nicht aufgenommen.
 
+## Wetter und Tageszeit
+
+Die Regler gelten in beiden Modi und werden gespeichert.
+
+**Wetter** (0–100 %): Schön und ruhig · Leichter Schneefall · Schneegestöber · Sturm · Orkan.
+- Bild: Schneemenge und Windrichtung der Flocken, Wolken verdecken Sonne, Mond und Sterne, Bäume biegen sich, Kaminrauch weht seitwärts. Die Musiker neigen sich im Wind; im Orkan fliegen bei starken Böen die Mützen.
+- Ton: Windrauschen, das mit den Böen an- und abschwillt. Ab Schneegestöber werden Töne verweht (fallen aus), schwanken in Tonhöhe und Lautstärke und kommen ungenau; die Blechbläser und die Flöte rutschen mit klammen Fingern etwas zu tief. Ab Sturm erwischt eine Böe einzelne Musiker (Meldung im Protokoll), deren Töne dann besonders danebengehen. Bei der Aufnahme leiert die Wiedergabe leicht und Böen verwehen sie kurz.
+- Im Ratespiel wirkt das Wetter ebenfalls und macht es schwerer.
+
+**Tageszeit** (00:00–23:45): Himmelsfarben von Nacht über Morgenrot und Tageshimmel bis Abendrot, Sonne und Mond auf ihrer Bahn, Sterne nur bei Dunkelheit, Fenster und Laternen leuchten am Abend. Nachts zieht gelegentlich ein Rentierschlitten über den Himmel.
+
+Kulisse: Bergkette mit Schneegipfeln, Dorf mit Kirche, Häusern mit Kaminrauch und Laternen, Tannengirlande, Kränze an den Vorhängen, Geschenke unter dem Christbaum.
+
 ## Modi
 
 **Konzert**
