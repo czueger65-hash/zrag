@@ -40,7 +40,7 @@ Im Spiel wird jede Silbe einzeln aus der Spur abgespielt, deshalb funktionieren 
 
 ## Lieder
 
-Alle gemeinfrei, in Endlosschleife, jeweils erste Strophe:
+Alle gemeinfrei (ausser der eigenen Wiehnachts-Gugge), in Endlosschleife, jeweils erste Strophe:
 
 - **Deutsch:** Stille Nacht · O Tannenbaum · Ihr Kinderlein kommet · O du fröhliche · Leise rieselt der Schnee · Alle Jahre wieder · Kling, Glöckchen · Morgen kommt der Weihnachtsmann
 - **Englisch:** Jingle Bells · We Wish You a Merry Christmas · Deck the Halls · Joy to the World · God Rest Ye Merry Gentlemen · Away in a Manger
@@ -49,6 +49,8 @@ Alle gemeinfrei, in Endlosschleife, jeweils erste Strophe:
 - **Nationalhymnen:** Hino Nacional Brasileiro · Schweizerpsalm · Il Canto degli Italiani · Wilhelmus · Land der Berge, Land am Strome · God Save the King. Jeweils die erste Strophe in Landessprache (Gesang: MBROLA br4/br3, de7/de6, it4/it3, nl3/nl2, us1/us2). Während einer Hymne schwenkt eine Katze die Landesfahne: Teena (Brasilien), Maxx (Schweiz), Luna (Italien, Grossbritannien), Cleo (Niederlande, Österreich). Notensätze: Brasilien nach `samuelsantanaoficial/LilyPond`, Schweiz nach `cellist/Lilypond-Sheet-Music`, Italien und Österreich nach den LilyPond-Sätzen der englischen Wikipedia, Wilhelmus nach einer ABC-Vorlage, God Save the King traditionell. Die Akkorde wurden aus Melodie (und, wo vorhanden, Bass) abgeleitet; Schweiz und Grossbritannien von Hand.
 
 - **Oper:** La donna è mobile (Verdi, „Rigoletto“, 1851; Text F. M. Piave) – erste Strophe auf Italienisch, Melodie und Akkorde nach `SBurrell23/Sheets`.
+
+- **Guggenmusig:** Wiehnachts-Gugge – eigene Komposition für dieses Spiel im Stil einer Schweizer Guggenmusig (Fasnacht), Text auf Schweizerdeutsch, F-Dur, 126 Schläge pro Minute. Arrangement: Trompete und Posaune schmettern die Melodie im Oktavabstand, das Sousaphon stampft auf jeden Schlag, die Trommel spielt Pauke auf jedem Schlag mit Schnarre und grossem Becken zu Beginn jedes Teils. Das Blech spielt lauter und absichtlich leicht schräg. Während des Lieds fallen Räppli (bunte Konfetti) über die Bühne.
 
 Die deutschen Neuzugänge folgen den gemeinfreien Notensätzen der Musikpiraten (`public-domain-season-songs`), „God Rest Ye Merry Gentlemen“ und „Away in a Manger“ (Melodie W. J. Kirkpatrick) den Sätzen aus `bbloomf/christmas-carols`; die Akkorde dieser beiden sind aus der Bassstimme abgeleitet. Bei „Morgen kommt der Weihnachtsmann“ wird der Originaltext von Hoffmann von Fallersleben gesungen.
 
