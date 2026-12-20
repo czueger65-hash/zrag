@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xmas Song Chaos</title>
-<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne miauen vier Katzen mit Weihnachtsmützen mit, die Bengalkatzen Luna und Cleo und die Maine Coons Maxx und Teena, jede mit eigener Stimme. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, dazu das brasilianische Bate o Sino als Samba (die Katzen tragen dann grün-gelbe Mützen), die Nationalhymnen von Brasilien, der Schweiz, Italien, den Niederlanden, Österreich und Grossbritannien, zu denen eine Katze die passende Landesfahne schwenkt, Verdis La donna è mobile sowie ein eigener Song, auf einer verschneiten Bühne mit Glühweinstand vor einem Bergdorf mit Kirche, Laternen und Schlitten am Nachthimmel. Ein Wetterregler reicht von schön und ruhig bis Orkan: Wind verweht Töne, Musiker stemmen sich dagegen, Mützen fliegen. Ein Tageszeitregler ändert Himmel, Sonne, Mond und beleuchtete Fenster. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
+<meta name="claude:search" content="Weihnachtliches Musikspiel im Browser: Eine Blaskapelle aus fünf gezeichneten Musikern mit Flöte, Trompete, Sousaphon, Posaune und Trommel sowie eine Altistin und ein Baritonsänger musizieren mit echtem Liedtext, vorne miauen vier Katzen mit Weihnachtsmützen mit, die Bengalkatzen Luna und Cleo und die Maine Coons Maxx und Teena, jede mit eigener Stimme. Gespielt werden 14 gemeinfreie Weihnachtslieder auf Deutsch und Englisch, darunter Stille Nacht, O du fröhliche, Leise rieselt der Schnee, Alle Jahre wieder, Kling Glöckchen, Morgen kommt der Weihnachtsmann, God Rest Ye Merry Gentlemen und Away in a Manger, dazu das brasilianische Bate o Sino als Samba (die Katzen tragen dann grün-gelbe Mützen), die Nationalhymnen von Brasilien, der Schweiz, Italien, den Niederlanden, Österreich und Grossbritannien, zu denen eine Katze die passende Landesfahne schwenkt, Verdis La donna è mobile sowie ein eigener Song, auf einer verschneiten Bühne mit Glühweinstand vor einem Bergdorf mit Kirche, Laternen und Schlitten am Nachthimmel. Ein Wetterregler reicht von schön und ruhig über Orkan bis Sintflut mit Blitz und Donner: Wind verweht Töne, Musiker stemmen sich dagegen, Mützen fliegen. Ein Tageszeitregler ändert Himmel, Sonne, Mond und beleuchtete Fenster. Ein Promille-Regler (0 bis 5 Promille) lässt die Kapelle immer schlechter spielen, die Katzen bleiben nüchtern; der Glühweinstand zeigt den Pegel an. Im Konzertmodus schaltet man Musiker stumm und stiftet Unfug wie falsche Töne, falsche Tonart oder ein falsches Lied; im Ratemodus findet man heraus, wer falsch spielt. Partyspiel, Hörquiz, Weihnachtsband.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
@@ -106,7 +106,7 @@ footer p{margin:4px 0}
 
 <main class="band"><div class="wrap">
   <section class="stage" aria-label="Bühne mit der Blaskapelle">
-    <svg id="stage" viewBox="0 0 1200 790" role="img" aria-label="Zwei Sänger, fünf Musiker und vier miauende Katzen mit Weihnachtsmützen auf einer verschneiten Weihnachtsbühne"></svg>
+    <svg id="stage" viewBox="0 0 1200 830" role="img" aria-label="Zwei Sänger, fünf Musiker und vier miauende Katzen mit Weihnachtsmützen auf einer verschneiten Weihnachtsbühne"></svg>
   </section>
   <div class="nowbar">
     <button id="play" class="play" aria-pressed="false">Abspielen</button>
@@ -115,8 +115,9 @@ footer p{margin:4px 0}
 
   <section class="panel" aria-label="Wetter und Tageszeit">
     <div class="row">
-      <label class="sl w" for="wx">Wetter <input id="wx" type="range" min="0" max="100" step="5" value="15"><output id="wxO">Leichter Schneefall</output></label>
+      <label class="sl w" for="wx">Wetter <input id="wx" type="range" min="0" max="120" step="5" value="15"><output id="wxO">Leichter Schneefall</output></label>
       <label class="sl w" for="tod">Tageszeit <input id="tod" type="range" min="0" max="23.75" step="0.25" value="21"><output id="todO">21:00 · Abend</output></label>
+      <label class="sl w" for="prom">Promille <input id="prom" type="range" min="0" max="5" step="0.1" value="0"><output id="promO">0,0 ‰ · nüchtern</output></label>
     </div>
   </section>
 
@@ -173,7 +174,7 @@ footer p{margin:4px 0}
 
 <footer class="band"><div class="wrap">
   <p>Die 14 klassischen Lieder sind gemeinfrei (Notensätze u. a. nach Musikpiraten und bbloomf/christmas-carols): Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Bate o Sino“: Melodie J. L. Pierpont (1857), brasilianischer Text Evaldo Rui, hier als Samba. Nationalhymnen (alle gemeinfrei): Brasilien (F. M. da Silva / O. Duque-Estrada), Schweiz (A. Zwyssig / L. Widmer), Italien (M. Novaro / G. Mameli), Niederlande (Wilhelmus, 16. Jh.), Österreich (Mozart/Holzer zugeschrieben / P. von Preradović), Grossbritannien (traditionell). „La donna è mobile“: Giuseppe Verdi, Rigoletto (1851), Text F. M. Piave. „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
-  <p>Xmas Song Chaos · Version 1.13 · 19.12.2026 · © Chrizzz</p>
+  <p>Xmas Song Chaos · Version 1.14 · 19.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -296,10 +297,10 @@ const MUS = [
  {id:'tb', name:'Pia',     inst:'Posaune',          x:712,  jacket:'#1f7a4d', skin:'#8d5a3b', hair:'#1a1a1a', hat:'bobble',  c:'#7fb2ff'},
  {id:'dr', name:'Ruedi',   inst:'Trommel',          x:912,  jacket:'#c8202f', skin:'#e9b98f', hair:'#c9772e', hat:'tophat',  c:'#e8f1ff'},
  {id:'ba', name:'Bruno',   inst:'Bariton',          x:1040, jacket:'#1d3a6b', skin:'#c98d66', hair:'#3a2a1e', hat:'beanie',  c:'#9fc4ff', singer:1, mustache:1},
- {id:'lu', name:'Luna',  inst:'Bengalkatze',  key:'L', x:285, y:742, s:.9,  c:'#e0a24c', singer:1, cat:'bengal', fur:'#d99a45', dark:'#4a2a12', light:'#f6e2b8', eye:'#9bd65a'},
- {id:'cl', name:'Cleo',  inst:'Bengalkatze',  key:'C', x:480, y:742, s:.9,  c:'#c58a4e', singer:1, cat:'bengal', fur:'#b97f45', dark:'#33200f', light:'#ead0a2', eye:'#f0b432'},
- {id:'mx', name:'Maxx',  inst:'Maine Coon',   key:'M', x:715, y:742, s:1,   c:'#a9b0b8', singer:1, cat:'coon',   fur:'#8e959c', dark:'#555b62', light:'#dfe2e6', eye:'#c8d84a'},
- {id:'te', name:'Teena', inst:'Maine Coon',   key:'T', x:925, y:742, s:1,   c:'#f0a868', singer:1, cat:'coon',   fur:'#d9b98c', dark:'#2a2422', light:'#f7f1e6', eye:'#e2a93a', tortie:1}
+ {id:'lu', name:'Luna',  inst:'Bengalkatze',  key:'L', x:300, y:782, s:.9,  c:'#e0a24c', singer:1, cat:'bengal', fur:'#d99a45', dark:'#4a2a12', light:'#f6e2b8', eye:'#9bd65a'},
+ {id:'cl', name:'Cleo',  inst:'Bengalkatze',  key:'C', x:468, y:782, s:.9,  c:'#c58a4e', singer:1, cat:'bengal', fur:'#b97f45', dark:'#33200f', light:'#ead0a2', eye:'#f0b432'},
+ {id:'mx', name:'Maxx',  inst:'Maine Coon',   key:'M', x:672, y:782, s:1,   c:'#a9b0b8', singer:1, cat:'coon',   fur:'#8e959c', dark:'#555b62', light:'#dfe2e6', eye:'#c8d84a'},
+ {id:'te', name:'Teena', inst:'Maine Coon',   key:'T', x:870, y:782, s:1,   c:'#f0a868', singer:1, cat:'coon',   fur:'#d9b98c', dark:'#2a2422', light:'#f7f1e6', eye:'#e2a93a', tortie:1}
 ];
 const IDS = MUS.map(m => m.id);
 MUS.forEach((d, n) => d.key = d.key || String(n + 1));   // Taste und Nummer im Namensschild
@@ -672,6 +673,7 @@ function fire(i, x, e, o){
     if (o.mode === 'late') t += o.off + (Math.random() - .5) * o.jit;
   }
   const wn = weatherNote(i, t, m, v); if (!wn) return; [t, m, v] = wn;
+  const dn = drunkNote(i, t, m, v); if (!dn) return; [t, m, v] = dn;
   if (t < ctx.currentTime) return;
   tone(i, m, t, d, v, null, e);
   nq.push({t, i, m, d});
@@ -694,7 +696,7 @@ function onBar(n){
     const bars = cur.len / cur.bl, inSong = ((n % bars) + bars) % bars;
     $('nowB').textContent = `Takt ${inSong + 1} von ${bars}` + (tempoChaos !== 1 ? ' · Tempo außer Kontrolle' : '');
   }
-  weatherBar();
+  weatherBar(); drunkBar(n);
   if (mode !== 'k') return;
   IDS.forEach(i => {
     const a = auto[i];
@@ -944,7 +946,7 @@ function drawStage(){
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const stars = Array.from({length:70}, () => `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 280 + 40).toFixed(0)}" r="${(rnd() * 1.6 + .6).toFixed(1)}" fill="#fff" opacity="${(rnd() * .6 + .3).toFixed(2)}"/>`).join('');
   FLK.length = 0;
-  const flakes = Array.from({length:170}, (_, k) => { FLK.push({x:rnd() * W, y:rnd() * 790, r:rnd() * 2.4 + 1.1, vy:rnd() * 40 + 45, ph:rnd() * 6.3, on:rnd()}); return `<circle class="fl" r="${FLK[k].r.toFixed(1)}" fill="#fff" opacity=".85"/>`; }).join('');
+  const flakes = Array.from({length:320}, (_, k) => { FLK.push({x:rnd() * W, y:rnd() * 830, r:rnd() * 2.6 + 1.1, vy:rnd() * 40 + 45, ph:rnd() * 6.3, on:k < 170 ? rnd() : 1 + rnd()}); return `<circle class="fl" r="${FLK[k].r.toFixed(1)}" fill="#fff" opacity=".85"/>`; }).join('');
   const trees = [[60, 360, 1], [170, 372, .7], [760, 364, .8], [820, 372, .6], [395, 378, .55], [1010, 366, .75], [1090, 374, .5]].map(([x, y, s]) => `<path class="bt" data-x="${x}" data-y="${y}" d="M${x},${y - 120 * s} L${x + 40 * s},${y} L${x - 40 * s},${y}Z" fill="#183a52"/><path class="bt" data-x="${x}" data-y="${y}" d="M${x},${y - 120 * s} L${x + 14 * s},${y - 78 * s} L${x - 14 * s},${y - 78 * s}Z" fill="#e8f1ff" opacity=".8"/>`).join('');
   const bulbs = ['#ff4d5e', '#4fd27a', '#ffd34d', '#5ab0ff'];
   const lights = Array.from({length:Math.floor((W - 60) / 41)}, (_, k) => { const x = 40 + k * 41, y = 58 + (k % 2 ? 10 : 4); return `<circle class="lt" cx="${x}" cy="${y + 10}" r="6.5" fill="${bulbs[k % 4]}" style="animation-delay:${(k % 5) * .3}s"/>`; }).join('');
@@ -963,7 +965,7 @@ function drawStage(){
   const HOUSES = [[236, 322, 34, 24, '#a05a3c', 1], [278, 326, 28, 20, '#8a4b6b', 0], [620, 330, 32, 22, '#7a5a3a', 1], [662, 328, 26, 19, '#a05a3c', 0], [860, 333, 34, 24, '#5d6f8a', 1], [1065, 328, 30, 22, '#8a4b6b', 1]];
   SMOKE.length = 0; HOUSES.forEach(([x, y, w, h, , ch]) => { if (ch) SMOKE.push({x:x + w * .18 + 3.5, y:y - h - w * .42}); });
   // Glühweinstand links vorne; Dampf aus dem Topf weht wie der Kaminrauch mit dem Wind
-  const SX = 122, SY = 770, SS = .82, stalls = Array.from({length:8}, (_, k) => k);
+  const SX = 128, SY = 810, SS = 1.04, stalls = Array.from({length:8}, (_, k) => k);
   SMOKE.push({x:SX - 38 * SS, y:SY - 102 * SS, s:1.6, stall:1});
   const stall = `<g id="stall" transform="translate(${SX},${SY}) scale(${SS})" tabindex="0" role="button" aria-label="Glühweinstand">
     <ellipse cx="0" cy="2" rx="104" ry="10" fill="#000" opacity=".3"/>
@@ -976,9 +978,11 @@ function drawStage(){
     <text x="0" y="-128" text-anchor="middle" font-size="11" font-weight="800" fill="#6b3a1f" font-family="Nunito,sans-serif">heiss &amp; süss</text>
     <rect x="-86" y="-200" width="8" height="200" fill="#5a3019"/><rect x="78" y="-200" width="8" height="200" fill="#5a3019"/>
     <rect x="-88" y="-62" width="176" height="62" fill="#8a5230"/><rect x="-94" y="-68" width="188" height="9" rx="2" fill="#a8683a"/>
-    <path d="M-60,-40 h24 M-14,-40 h28 M36,-40 h24" stroke="#6b3a1f" stroke-width="3"/>
-    <path d="M-84,-30 Q-40,-16 0,-30 Q40,-16 84,-30" stroke="#1f6b45" stroke-width="7" fill="none"/>
-    ${[-62, -30, 0, 30, 62].map((x, k) => `<circle cx="${x}" cy="${-22 - (k % 2) * 3}" r="4" fill="#e0262f"/>`).join('')}
+    <rect x="-66" y="-58" width="132" height="42" rx="3" fill="#1d2a22" stroke="#a8683a" stroke-width="3"/>
+    <text x="0" y="-46" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfd8cf" font-family="Nunito,sans-serif">Pegel der Kapelle</text>
+    <text id="pegel" x="0" y="-22" text-anchor="middle" font-size="21" font-weight="800" fill="#f4f8ff" font-family="Nunito,sans-serif">0,0 ‰</text>
+    <path d="M-84,-10 Q-40,4 0,-10 Q40,4 84,-10" stroke="#1f6b45" stroke-width="7" fill="none"/>
+    ${[-62, -30, 0, 30, 62].map((x, k) => `<circle cx="${x}" cy="${-2 - (k % 2) * 3}" r="4" fill="#e0262f"/>`).join('')}
     <rect x="-62" y="-100" width="46" height="32" rx="7" fill="#3a3d45"/><ellipse cx="-39" cy="-100" rx="23" ry="5" fill="#7a1030"/>
     <path d="M-66,-92 q-8,4 0,10 M-12,-92 q8,4 0,10" stroke="#3a3d45" stroke-width="3" fill="none"/>
     <path d="M-50,-104 v-14 q12,-8 24,0 v14" stroke="#8b8f99" stroke-width="3" fill="none"/>
@@ -1003,7 +1007,7 @@ function drawStage(){
     ${Array.from({length:10}, (_, k) => `<circle cx="${-90 - k * 14}" cy="${6 + (k % 3) * 3}" r="${2 - k * .15}" fill="#ffe9a8" opacity="${1 - k * .09}"/>`).join('')}</g>`;
   const wreath = x => `<g transform="translate(${x},300)"><circle r="20" fill="none" stroke="#1f6b45" stroke-width="11"/><circle r="20" fill="none" stroke="#2fa36b" stroke-width="5" stroke-dasharray="4 6"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(20 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(20 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="3.5" fill="#e0262f"/>`).join('')}<path d="M-8,18 L0,24 L8,18 L12,34 L0,26 L-12,34Z" fill="#d62839"/></g>`;
   const clouds = Array.from({length:9}, (_, k) => { const x = k * 150 - 40, y = 70 + (k % 3) * 45; return `<g class="cl" data-x="${x}"><ellipse cx="0" cy="${y}" rx="110" ry="34"/><ellipse cx="-50" cy="${y + 10}" rx="70" ry="26"/><ellipse cx="60" cy="${y - 10}" rx="80" ry="30"/></g>`; }).join('');
-  const planks = Array.from({length:30}, (_, k) => `<line x1="0" y1="${478 + k * 10}" x2="${W}" y2="${478 + k * 10}" stroke="#4a2a14" stroke-width="1.5" opacity=".5"/>`).join('');
+  const planks = Array.from({length:34}, (_, k) => `<line x1="0" y1="${478 + k * 10}" x2="${W}" y2="${478 + k * 10}" stroke="#4a2a14" stroke-width="1.5" opacity=".5"/>`).join('');
   $('stage').innerHTML = `
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sky0" offset="0" stop-color="#0d1838"/><stop id="sky1" offset="1" stop-color="#2b3f72"/></linearGradient>
@@ -1014,7 +1018,7 @@ function drawStage(){
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6136"/><stop offset="1" stop-color="#5b3319"/></linearGradient>
     <linearGradient id="cur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0f18"/><stop offset=".5" stop-color="#c41e2b"/><stop offset="1" stop-color="#7d0f18"/></linearGradient>
   </defs>
-  <rect width="${W}" height="790" fill="url(#sky)"/>
+  <rect width="${W}" height="830" fill="url(#sky)"/>
   <g id="stars">${stars}</g>
   <circle id="sun" r="70" fill="url(#sunG)"/>
   <g id="moon"><circle r="34" fill="#f6f2dc"/><circle cx="-12" cy="-8" r="7" fill="#e3dcbd"/><circle cx="12" cy="14" r="5" fill="#e3dcbd"/></g>
@@ -1027,9 +1031,10 @@ function drawStage(){
   ${trees}
   <path d="M0,390 Q220,350 470,385 T1000,375 T1200,380 L1200,480 L0,480Z" fill="#dfe9f5"/>
   <g id="clouds" fill="#8a94a6">${clouds}</g>
+  <path id="bolt" d="" stroke="#fffbe0" stroke-width="5" fill="none" stroke-linejoin="round" display="none"/>
   <rect id="tint" width="${W}" height="470" fill="#0a1230" opacity="0"/>
-  <rect y="470" width="${W}" height="320" fill="url(#wood)"/>${planks}
-  <rect y="774" width="${W}" height="16" fill="#3d220f"/>
+  <rect y="470" width="${W}" height="360" fill="url(#wood)"/>${planks}
+  <rect y="814" width="${W}" height="16" fill="#3d220f"/>
   <path d="M0,0 L48,0 Q36,250 58,470 L0,470Z" fill="url(#cur)"/><path d="M1200,0 L1152,0 Q1164,250 1142,470 L1200,470Z" fill="url(#cur)"/>
   ${wreath(28)}${wreath(W - 28)}
   <path d="M0,0 H${W} V44 ${Array.from({length:W / 100}, (_, k) => `Q${W - k * 100 - 50},84 ${W - (k + 1) * 100},44`).join(' ')} Z" fill="#a3161f"/>
@@ -1040,7 +1045,8 @@ function drawStage(){
   ${stall}<g id="steam">${steam}</g>
   ${MUS.map((d, n) => musician(d, n + 1)).join('')}
   <g id="fx"></g>
-  <g id="snow">${flakes}</g>`;
+  <g id="snow">${flakes}</g>
+  <rect id="flash" width="${W}" height="830" fill="#f4f6ff" opacity="0" pointer-events="none"/>`;
   MUS.forEach(d => {
     const g = $('m-' + d.id);
     g.addEventListener('click', () => tapMusician(d.id));
@@ -1056,7 +1062,7 @@ function drawStage(){
   STG.fl = [...document.querySelectorAll('#snow .fl')]; STG.sm = [...document.querySelectorAll('.sm')];
   STG.bt = [...document.querySelectorAll('.bt')]; STG.cl = [...document.querySelectorAll('#clouds .cl')];
   STG.win = [...document.querySelectorAll('.win')]; STG.glow = [...document.querySelectorAll('.glow')];
-  applySky();
+  applySky(); setPegel();
 }
 
 /* ---------- Fahnen zu den Nationalhymnen ---------- */
@@ -1095,14 +1101,15 @@ function flagFrame(now){
 
 /* ---------- Wetter und Tageszeit ---------- */
 const FLK = [], SMOKE = [], STG = {};
-let wx = .15, tod = 21, wxTier = -1;
+let wx = .15, wxV = 15, flood = 0, tod = 21, wxTier = -1, promille = 0;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WXT = [[0, 'Schön und ruhig'], [.1, 'Leichter Schneefall'], [.3, 'Schneegestöber'], [.55, 'Sturm'], [.8, 'Orkan']];
+const WXT = [[0, 'Schön und ruhig'], [.1, 'Leichter Schneefall'], [.3, 'Schneegestöber'], [.55, 'Sturm'], [.8, 'Orkan'], [1.05, 'Sintflut']];
 const wxTierOf = w => WXT.reduce((k, [x], n) => w >= x ? n : k, 0);
-const WXLOG = ['Das Wetter beruhigt sich: klare Luft, die Kapelle spielt entspannt.', 'Es schneit leise – richtiges Weihnachtswetter.', 'Schneegestöber! Die Finger werden klamm, die Blechbläser rutschen etwas tiefer.', 'Sturm! Böen verwehen Töne, die Musiker stemmen sich gegen den Wind.', 'Orkan! Mützen fliegen, Noten verwehen – die Kapelle kämpft ums Überleben.'];
+const WXLOG = ['Das Wetter beruhigt sich: klare Luft, die Kapelle spielt entspannt.', 'Es schneit leise – richtiges Weihnachtswetter.', 'Schneegestöber! Die Finger werden klamm, die Blechbläser rutschen etwas tiefer.', 'Sturm! Böen verwehen Töne, die Musiker stemmen sich gegen den Wind.', 'Orkan! Mützen fliegen, Noten verwehen – die Kapelle kämpft ums Überleben.', 'Sintflut! Blitz und Donner, alles ist weiss – von der Kapelle hört man kaum noch etwas.'];
 const BLOW = {al:'Vreni hält ihr Notenblatt fest – der Wind will es haben.', fl:'Flurina bekommt Schnee in die Flöte.', tp:'Toni pustet gegen den Sturm an – vergeblich.', su:'Der Wind pfeift durch Sepps Sousaphon.', tb:'Pias Posaunenzug friert fest.', dr:'Ruedi verliert fast die Trommelstöcke.', ba:'Bruno verschluckt eine Schneeflocke.', lu:'Luna duckt sich vor dem Wind.', cl:'Cleo faucht den Sturm an.', mx:'Maxx’ Fell steht im Wind wie ein Besen.', te:'Teena verkriecht sich hinter Maxx.'};
 // Böen: weiche Überlagerung von Sinuswellen, 0..1
 const gustAt = t => Math.max(0, Math.min(1, .5 + .26 * Math.sin(t * .9) + .16 * Math.sin(t * 2.3 + 1.3) + .1 * Math.sin(t * 5.1 + .4)));
+function setWx(v){ wxV = v; wx = Math.min(1, v / 100); flood = clamp01((v - 100) / 20); }
 const storm = () => Math.max(0, (wx - .25) / .75);
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
@@ -1123,7 +1130,7 @@ function applySky(){
   $('stars').setAttribute('opacity', (dark * (1 - cloud)).toFixed(2));
   const arc = (a, el, r) => { const x = 120 + a * 960, y = 310 - Math.sin(a * Math.PI) * 220; el.setAttribute('transform', `translate(${x.toFixed(0)},${y.toFixed(0)})`); el.setAttribute('display', a > -0.05 && a < 1.05 ? 'inline' : 'none'); el.setAttribute('opacity', (1 - cloud * .8).toFixed(2)); };
   arc((tod - 6) / 12, $('sun')); arc(((tod + 6) % 24) / 12, $('moon'));
-  $('tint').setAttribute('opacity', (dark * .3 + cloud * .12).toFixed(2));
+  $('tint').setAttribute('opacity', (dark * .3 + cloud * .12 + flood * .15).toFixed(2));
   $('clouds').setAttribute('fill', dark > .5 ? '#3a4152' : '#9aa3b2');
   STG.win.forEach(w => w.setAttribute('opacity', (.12 + .88 * dark).toFixed(2)));
   STG.glow.forEach(w => w.setAttribute('opacity', dark.toFixed(2)));
@@ -1134,12 +1141,12 @@ function weatherFrame(){
   const now = performance.now() / 1000, dt = Math.min(.05, now - (lastT || now)); lastT = now;
   const g = gustAt(now), wind = wx * (.5 + .5 * g);
   // Schnee
-  const snow = wx < .05 ? 0 : Math.min(1, .15 + wx * .95);
+  const snow = wx < .05 ? 0 : Math.min(1, .15 + wx * .95) + flood;
   STG.fl.forEach((el, k) => {
     const f = FLK[k];
     if (REDUCED || f.on > snow) { el.setAttribute('display', 'none'); return; }
-    f.y += f.vy * (1 + wx * 1.6) * dt; f.x += (12 * Math.sin(now * 1.3 + f.ph) + wind * (60 + 900 * wx)) * dt;
-    if (f.y > 790) { f.y = -10; f.x = Math.random() * W - wx * 400; }
+    f.y += f.vy * (1 + wx * 1.6 + flood * 1.4) * dt; f.x += (12 * Math.sin(now * 1.3 + f.ph) + wind * (60 + 900 * wx)) * dt;
+    if (f.y > 830) { f.y = -10; f.x = Math.random() * W - wx * 400; }
     if (f.x > W + 20) f.x -= W + 40; if (f.x < -20) f.x += W + 40;
     el.setAttribute('display', 'inline'); el.setAttribute('cx', f.x.toFixed(1)); el.setAttribute('cy', f.y.toFixed(1));
   });
@@ -1158,10 +1165,42 @@ function weatherFrame(){
     const x = ((+el.dataset.x + now * (8 + wx * 160)) % (W + 300)) - 150;
     el.setAttribute('transform', `translate(${x.toFixed(0)},0)`); el.setAttribute('opacity', (cloud * (.55 + .1 * (k % 3))).toFixed(2));
   });
+  // Sintflut: Blitze mit Donner
+  lightning(now);
   // Schlitten am Nachthimmel, alle 40 s
   const sl = $('sleigh'), ph = (now % 40) / 14;
   if (dark > .5 && cloud < .6 && ph < 1) { sl.setAttribute('display', 'inline'); sl.setAttribute('transform', `translate(${(-200 + ph * 1600).toFixed(0)},${(150 - Math.sin(ph * Math.PI) * 50).toFixed(0)}) scale(.8)`); }
   else sl.setAttribute('display', 'none');
+}
+let nextBolt = 0, flashT = -9;
+function lightning(now){
+  const fl = $('flash'), bo = $('bolt');
+  if (flood > 0 && now >= nextBolt) {
+    if (nextBolt) {
+      flashT = now;
+      let x = 150 + Math.random() * 900, y = 60, d = `M${x.toFixed(0)},${y}`;
+      while (y < 330) { y += 18 + Math.random() * 26; x += (Math.random() - .5) * 70; d += ` L${x.toFixed(0)},${y.toFixed(0)}`; }
+      bo.setAttribute('d', d);
+      setTimeout(thunder, 250 + Math.random() * 900);
+    }
+    nextBolt = now + (2.5 + Math.random() * 4) * (1.6 - flood * .8);
+  }
+  const a = now - flashT, op = a < .09 ? .8 : a < .16 ? .15 : a < .24 ? .55 : Math.max(0, .55 - (a - .24) * 2.2);
+  fl.setAttribute('opacity', (op * flood).toFixed(2));
+  bo.setAttribute('display', a < .3 ? 'inline' : 'none');
+}
+// Donner: tiefes, abklingendes Rauschen mit Krachen am Anfang
+function thunder(){
+  if (!ctx || ctx.state !== 'running' || !noise) return;
+  const t = ctx.currentTime, k = .45 + .55 * flood;
+  const n = ctx.createBufferSource(); n.buffer = noise; n.loop = true;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(90, t + 2.8);
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1.3 * k, t + .04);
+  g.gain.setTargetAtTime(.5 * k, t + .2, .3); g.gain.setTargetAtTime(0, t + 1.2, .7);
+  n.connect(lp); lp.connect(g); g.connect(master); n.start(t); n.stop(t + 4.5);
+  const n2 = ctx.createBufferSource(); n2.buffer = noise; const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+  const g2 = ctx.createGain(); g2.gain.setValueAtTime(.6 * k, t); g2.gain.exponentialRampToValueAtTime(.001, t + .25);
+  n2.connect(hp); hp.connect(g2); g2.connect(master); n2.start(t); n2.stop(t + .3);
 }
 // Wind im Ton: gefiltertes Rauschen, das mit den Böen an- und abschwillt
 let windG = null, windF = null;
@@ -1172,7 +1211,10 @@ function windAudio(){
     windF = ctx.createBiquadFilter(); windF.type = 'bandpass'; windF.Q.value = .9;
     windG = ctx.createGain(); windG.gain.value = 0; n.connect(windF); windF.connect(windG); windG.connect(master); n.start();
   }
-  const g = gustAt(ctx.currentTime), lv = playing ? wx ** 1.6 * .32 * (.35 + .65 * g) : 0;
+  const g = gustAt(ctx.currentTime), lv = playing ? wx ** 1.6 * .32 * (.35 + .65 * g) + flood * .3 : 0;
+  // Sintflut: die Kapelle geht im Unwetter unter
+  if (playing && sg) sg.gain.setTargetAtTime(1 - .85 * flood, ctx.currentTime, .3);
+  if (playing && recGain && cur.rec) recGain.gain.setTargetAtTime(1 - .85 * flood, ctx.currentTime, .3);
   windG.gain.setTargetAtTime(lv, ctx.currentTime, .08);
   windF.frequency.setTargetAtTime(280 + 1100 * g * wx, ctx.currentTime, .1);
   if (cur.rec && recSrc) recSrc.playbackRate.setTargetAtTime(tempoF * tempoChaos * (1 + .035 * storm() * (g - .5)), ctx.currentTime, .1);
@@ -1182,13 +1224,42 @@ function weatherNote(i, t, m, v){
   const S = storm(), b = vis[i].blow > t;
   if (!S && !b) return [t, m, v];
   const k = S * gustAt(t);
-  if (Math.random() < .25 * k * k + (b ? .45 : 0)) return null;
+  if (Math.random() < .25 * k * k + .2 * flood + (b ? .45 : 0)) return null;
   t += (Math.random() - .5) * .09 * k;
   if (i !== 'dr') {
     m += (Math.random() - .5) * 1.4 * k + (b ? pick([-2, -1, 1, 2]) * (Math.random() < .5) : 0);
     if (i === 'tp' || i === 'tb' || i === 'su' || i === 'fl') m -= .35 * S;
   }
   return [t, m, v * (1 - .45 * k)];
+}
+// Promille: nur die Kapelle (nicht die Katzen) spielt unsauberer, später, verstimmter, vergisst Töne
+const PROM = [[0, 'nüchtern'], [.3, 'angeheitert'], [.8, 'beschwipst'], [1.5, 'betrunken'], [2.5, 'sturzbetrunken'], [3.5, 'volltrunken'], [4.5, 'hinüber']];
+const promText = p => `${p.toFixed(1).replace('.', ',')} ‰ · ${PROM.reduce((a, [x, t]) => p >= x ? t : a, '')}`;
+function drunkNote(i, t, m, v){
+  const p = promille;
+  if (!p || M[i].cat) return [t, m, v];
+  if (Math.random() < .016 * p + (p > 3 ? .04 * (p - 3) : 0)) return null;
+  t += Math.random() * .03 * p + (Math.random() - .5) * .02 * p;
+  if (i !== 'dr') {
+    m += (Math.random() - .5) * .14 * p;
+    if (Math.random() < .045 * p) m += pick([-2, -1, 1, 2]);
+  }
+  return [t, m, v * (1 + (Math.random() - .5) * .14 * p)];
+}
+const HICK = n => pick([`${n}: Hicks!`, `${n} sieht die Noten doppelt.`, `${n} hält sich am Notenständer fest.`, `${n} prostet dem Publikum zu.`, `${n} findet den Takt nicht mehr.`, `${n} summt lieber mit, als zu spielen.`]);
+function drunkBar(n){
+  if (mode !== 'k' || cur.rec || promille < 1) return;
+  const band = IDS.filter(x => !M[x].cat && !muted[x]);
+  if (Math.random() < promille * .06) log(HICK(M[pick(band)].name));
+  if (promille >= 3 && Math.random() < (promille - 2.5) * .08) {
+    const i = pick(band.filter(x => !auto[x] && !(manual[x] && manual[x].mode !== 'none'))); if (!i) return;
+    auto[i] = makeChaos(i, 'sleep', 3); auto[i].until = n + 2;
+    log(`${M[i].name} (${M[i].inst}) ist über dem Notenständer eingeschlafen.`);
+  }
+}
+function setPegel(){
+  $('promO').textContent = promText(promille);
+  const pg = $('pegel'); if (pg) { pg.textContent = promille.toFixed(1).replace('.', ',') + ' ‰'; pg.setAttribute('fill', mixC('#f4f8ff', '#ff6b6b', clamp01(promille / 3))); }
 }
 function weatherBar(){
   if (mode !== 'k' || wx < .55 || Math.random() >= (wx - .5) * .9) return;
@@ -1381,6 +1452,7 @@ function frame(){
       lean = wx ** 1.5 * (3 + 11 * g) + (v.blow > now ? 6 * Math.sin(now * 9) : 0) + (wx > .8 ? (Math.random() - .5) * 1.5 : 0);
       hatUp = clamp01((wx - .78) / .22) * clamp01((g - .62) / .3);
     }
+    if (!REDUCED && promille > 0 && !M[i].cat) { const ph = IDS.indexOf(i) * 1.7; lean += Math.sin(performance.now() / 1000 * (.9 + .15 * IDS.indexOf(i)) + ph) * promille * 2.4; }
     v.bob.setAttribute('transform', `translate(0,${(-y).toFixed(2)}) rotate(${lean.toFixed(2)})`);
     if (v.hat) v.hat.setAttribute('transform', hatUp ? `translate(${(hatUp * 70).toFixed(1)},${(-hatUp * 60).toFixed(1)}) rotate(${(hatUp * 40).toFixed(1)} 0 ${M[i].cat ? -150 : -240})` : '');
     if (M[i].singer && v.mouth) v.mouth.setAttribute('ry', playing && !muted[i] && now < (v.until || 0) ? 8 : 3.5);
@@ -1400,7 +1472,7 @@ function frame(){
 }
 
 /* ---------- Speichern ---------- */
-function state(){ return {mode, song:cur.idx, tempo:Math.round(tempoF * 100), chaos:Math.round(chaosL * 100), level, hits, rounds, wx:Math.round(wx * 100), tod}; }
+function state(){ return {mode, song:cur.idx, tempo:Math.round(tempoF * 100), chaos:Math.round(chaosL * 100), level, hits, rounds, wx:wxV, tod, prom:promille}; }
 function save(){ try { localStorage.setItem('xsc1', JSON.stringify(state())); } catch (e) {} }
 function boot(d){
   if (!d || d.song == null) { try { d = JSON.parse(localStorage.getItem('xsc1')) || {}; } catch (e) { d = {}; } }
@@ -1408,8 +1480,9 @@ function boot(d){
   if (d.tempo) tempoF = d.tempo / 100;
   if (d.chaos != null) chaosL = d.chaos / 100;
   hits = d.hits | 0; rounds = d.rounds | 0;
-  if (d.wx != null) wx = d.wx / 100; if (d.tod != null) tod = +d.tod;
-  $('wx').value = Math.round(wx * 100); $('wxO').textContent = WXT[wxTierOf(wx)][1]; wxTier = wxTierOf(wx);
+  if (d.wx != null) setWx(+d.wx); if (d.tod != null) tod = +d.tod; if (d.prom != null) promille = +d.prom;
+  $('prom').value = promille;
+  $('wx').value = wxV; $('wxO').textContent = WXT[wxTierOf(wxV / 100)][1]; wxTier = wxTierOf(wxV / 100);
   $('tod').value = tod; $('todO').textContent = todText(tod);
   $('tempo').value = Math.round(tempoF * 100); $('tempoO').textContent = Math.round(tempoF * 100) + ' %';
   $('chaos').value = Math.round(chaosL * 100); $('chaosO').textContent = Math.round(chaosL * 100) + ' %';
@@ -1424,9 +1497,13 @@ $('play').addEventListener('click', () => {
 });
 $('tempo').addEventListener('input', e => { reanchor(); tempoF = e.target.value / 100; rateSync(); $('tempoO').textContent = e.target.value + ' %'; save(); });
 $('wx').addEventListener('input', e => {
-  wx = e.target.value / 100; const k = wxTierOf(wx); $('wxO').textContent = WXT[k][1];
+  setWx(+e.target.value); const k = wxTierOf(wxV / 100); $('wxO').textContent = WXT[k][1];
   if (k !== wxTier) { wxTier = k; log(WXLOG[k]); }
   applySky(); save();
+});
+$('prom').addEventListener('input', e => {
+  const old = promille; promille = +e.target.value; setPegel(); save();
+  if (Math.floor(old) !== Math.floor(promille) || (old === 0) !== (promille === 0)) log(promille ? `Pegel der Kapelle: ${promText(promille)}.` : 'Die Kapelle ist wieder nüchtern.');
 });
 $('tod').addEventListener('input', e => { tod = +e.target.value; $('todO').textContent = todText(tod); applySky(); save(); });
 $('chaos').addEventListener('input', e => { chaosL = e.target.value / 100; $('chaosO').textContent = e.target.value + ' %'; save(); });
