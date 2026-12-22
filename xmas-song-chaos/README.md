@@ -40,9 +40,9 @@ Im Spiel wird jede Silbe einzeln aus der Spur abgespielt, deshalb funktionieren 
 
 ## Lieder
 
-Alle gemeinfrei (ausser der eigenen Wiehnachts-Gugge), in Endlosschleife, jeweils erste Strophe:
+Alle Melodien gemeinfrei (ausser der eigenen Wiehnachts-Gugge), in Endlosschleife, jeweils erste Strophe:
 
-- **Deutsch:** Stille Nacht · O Tannenbaum · Ihr Kinderlein kommet · O du fröhliche · Leise rieselt der Schnee · Alle Jahre wieder · Kling, Glöckchen · Morgen kommt der Weihnachtsmann
+- **Deutsch:** Stille Nacht · O Tannenbaum · Ihr Kinderlein kommet · O du fröhliche · Leise rieselt der Schnee · Alle Jahre wieder · Kling, Glöckchen · Morgen kommt der Weihnachtsmann · Schneewalzer
 - **Englisch:** Jingle Bells · We Wish You a Merry Christmas · Deck the Halls · Joy to the World · God Rest Ye Merry Gentlemen · Away in a Manger
 - **Brasilianisch:** Bate o Sino – die brasilianische Fassung von „Jingle Bells“ (Text Evaldo Rui), als Samba arrangiert: Surdo-artiger Bass, Tamborim-Rhythmus auf der Trommel, synkopierte Posaune. Gesungen auf Portugiesisch (MBROLA br4/br3). Bei diesem Lied tragen die Katzen grün-gelbe Mützen mit blauem Bommel.
 
@@ -52,7 +52,7 @@ Alle gemeinfrei (ausser der eigenen Wiehnachts-Gugge), in Endlosschleife, jeweil
 
 - **Guggenmusig:** Wiehnachts-Gugge – eigene Komposition für dieses Spiel im Stil einer Schweizer Guggenmusig (Fasnacht), Text auf Schweizerdeutsch, F-Dur, 126 Schläge pro Minute. Arrangement: Trompete und Posaune schmettern die Melodie im Oktavabstand, das Sousaphon stampft auf jeden Schlag, die Trommel spielt Pauke auf jedem Schlag mit Schnarre und grossem Becken zu Beginn jedes Teils. Das Blech spielt lauter und absichtlich leicht schräg. Während des Lieds fallen Räppli (bunte Konfetti) über die Bühne.
 
-Die deutschen Neuzugänge folgen den gemeinfreien Notensätzen der Musikpiraten (`public-domain-season-songs`), „God Rest Ye Merry Gentlemen“ und „Away in a Manger“ (Melodie W. J. Kirkpatrick) den Sätzen aus `bbloomf/christmas-carols`; die Akkorde dieser beiden sind aus der Bassstimme abgeleitet. Bei „Morgen kommt der Weihnachtsmann“ wird der Originaltext von Hoffmann von Fallersleben gesungen.
+Die deutschen Neuzugänge folgen den gemeinfreien Notensätzen der Musikpiraten (`public-domain-season-songs`), „God Rest Ye Merry Gentlemen“ und „Away in a Manger“ (Melodie W. J. Kirkpatrick) den Sätzen aus `bbloomf/christmas-carols`; die Akkorde dieser beiden sind aus der Bassstimme abgeleitet. Bei „Morgen kommt der Weihnachtsmann“ wird der Originaltext von Hoffmann von Fallersleben gesungen. Der **Schneewalzer** von Thomas Koschat (1845–1914) folgt dem ABC-Satz von John Chambers (2018, über `syntithenai/abc2book`): beide Teile mit Wiederholung und erster/zweiter Klammer, ohne die zwei Einleitungstakte. Als Walzer im 3/4-Takt mit Humtata-Begleitung (Sousaphon auf 1, Posaune und Trommel auf 2 und 3). Da der Walzer instrumental überliefert ist, singen Vreni und Bruno einen eigenen Text für dieses Spiel.
 
 Die Liedauswahl ist eine nach Sprache gruppierte Auswahlliste; ‹ und › blättern zum vorherigen bzw. nächsten Lied.
 
