@@ -86,6 +86,17 @@ footer p{margin:4px 0}
 @keyframes tw{50%{opacity:.3}}
 #stall{cursor:pointer}#stall:focus:not(:focus-visible){outline:none}
 /* Brasilianisches Lied: Katzenmützen grün-gelb mit blauem Bommel */
+/* HD-Grafik: Licht, Texturen, Tiefenunschärfe, Nachbearbeitung */
+.hdx{display:none}#stage.hd .hdx{display:inline}
+#stage.hd:not(.lite) .mus .bob{filter:url(#hd3d)}
+#stage.hd .mus > ellipse{fill:url(#shadowG);opacity:1}
+#stage.hd #farland{filter:url(#haze)}
+#stage.hd #lightsG,#stage.hd #bigTree .lt,#stage.hd #stall .lt{filter:url(#bloom)}
+#stage.hd .fl{fill:url(#flakeG);opacity:1}
+#stage.hd .fl.bk{opacity:.55}
+.spot{transform-box:view-box;animation:spot 9s ease-in-out infinite alternate}
+@keyframes spot{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.spot{animation:none}}
 #stage.br .chat{fill:#009c3b}#stage.br .cbrim{fill:#ffdf00}#stage.br .cpom{fill:#1e40af}
 .heart{animation:heart 2.6s ease-out forwards;pointer-events:none}
 @keyframes heart{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1}50%{transform:translate(10px,-110px) scale(1)}100%{transform:translate(-8px,-220px) scale(1.15);opacity:0}}
@@ -120,6 +131,7 @@ footer p{margin:4px 0}
       <label class="sl w" for="wx">Wetter <input id="wx" type="range" min="0" max="120" step="5" value="15"><output id="wxO">Leichter Schneefall</output></label>
       <label class="sl w" for="tod">Tageszeit <input id="tod" type="range" min="0" max="23.75" step="0.25" value="21"><output id="todO">21:00 · Abend</output></label>
       <label class="sl w" for="prom">Promille <input id="prom" type="range" min="0" max="5" step="0.1" value="0"><output id="promO">0,0 ‰ · nüchtern</output></label>
+      <label class="sl w" for="hd">HD-Grafik <input id="hd" type="checkbox" checked style="justify-self:start;width:22px;height:22px"><output id="hdO">an</output></label>
     </div>
   </section>
 
@@ -176,7 +188,7 @@ footer p{margin:4px 0}
 
 <footer class="band"><div class="wrap">
   <p>Die 14 klassischen Lieder sind gemeinfrei (Notensätze u. a. nach Musikpiraten und bbloomf/christmas-carols): Instrumente entstehen live im Browser, der Gesang wurde mit espeak-ng und MBROLA auf die Noten gerendert. „Bate o Sino“: Melodie J. L. Pierpont (1857), brasilianischer Text Evaldo Rui, hier als Samba. Nationalhymnen (alle gemeinfrei): Brasilien (F. M. da Silva / O. Duque-Estrada), Schweiz (A. Zwyssig / L. Widmer), Italien (M. Novaro / G. Mameli), Niederlande (Wilhelmus, 16. Jh.), Österreich (Mozart/Holzer zugeschrieben / P. von Preradović), Grossbritannien (traditionell). „La donna è mobile“: Giuseppe Verdi, Rigoletto (1851), Text F. M. Piave. „Schneewalzer“: Melodie Thomas Koschat, Text eigene Dichtung. „Wiehnachts-Gugge“: eigene Komposition für dieses Spiel im Stil einer Guggenmusig. „Peace on This Christmas“: Chrizzz, erstellt mit Suno.</p>
-  <p>Xmas Song Chaos · Version 1.17 · 19.12.2026 · © Chrizzz</p>
+  <p>Xmas Song Chaos · Version 1.18 · 19.12.2026 · © Chrizzz</p>
 </div></footer>
 
 <script>
@@ -971,13 +983,46 @@ function musician(d, n){
   <text x="0" y="46" text-anchor="middle" font-size="29" font-weight="800" fill="#fff6e0" font-family="Nunito,sans-serif">${d.key}. ${d.name}</text>
   </g>`;
 }
+/* ---------- HD-Texturen: einmal per Canvas erzeugt (günstiger als SVG-Rauschfilter in jedem Bild) ---------- */
+const TEX = (() => {
+  const mk = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h); fn(im.data, w, h); g.putImageData(im, 0, 0); return c.toDataURL(); };
+  let sd = 3; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  // weiches Wertrauschen
+  const vn = (W0, H0) => { const a = Float32Array.from({length:W0 * H0}, r); return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, q = (i, j) => a[((j % H0 + H0) % H0) * W0 + ((i % W0) + W0) % W0], s = t => t * t * (3 - 2 * t);
+    const u = s(fx), v = s(fy); return (q(xi, yi) * (1 - u) + q(xi + 1, yi) * u) * (1 - v) + (q(xi, yi + 1) * (1 - u) + q(xi + 1, yi + 1) * u) * v; }; };
+  try {
+    const n1 = vn(64, 64), n2 = vn(64, 64);
+    const wood = mk(1200, 360, (d, w, h) => {
+      const tone = Array.from({length:40}, () => .82 + r() * .18), off = Array.from({length:40}, () => r() * 400);
+      for (let y = 0; y < h; y++) { const pl = Math.floor(y / 10), py = (y % 10) / 10, gap = y % 10 === 0 ? .55 : 1;
+        for (let x = 0; x < w; x++) {
+          const xx = x + off[pl], gr = n1(xx / 90, y / 2.2) * .6 + n2(xx / 18, y / .9) * .4;
+          const ring = .5 + .5 * Math.sin((gr * 9 + y * .35 + xx * .004) * 2.2);
+          const joint = ((xx + pl * 137) % 300) < 2 ? .6 : 1;
+          const v = tone[pl] * (.78 + .22 * ring) * gap * joint * (1 - .06 * Math.abs(py - .5)) * (1.08 - .5 * y / h);
+          const i = (y * w + x) * 4; d[i] = 168 * v; d[i + 1] = 104 * v; d[i + 2] = 58 * v; d[i + 3] = 255;
+        } }
+    });
+    const rock = mk(600, 70, (d, w, h) => {
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const v = n1(x / 30, y / 12) * .5 + n2(x / 9, y / 4) * .3 + r() * .2;
+        const i = (y * w + x) * 4; d[i] = 20; d[i + 1] = 28; d[i + 2] = 48; d[i + 3] = 255 * Math.max(0, v - .25) * .9;
+      }
+    });
+    const grain = mk(256, 256, (d, w, h) => { for (let i = 0; i < w * h * 4; i += 4) { const q = r(); d[i] = d[i + 1] = d[i + 2] = q < .5 ? 0 : 255; d[i + 3] = Math.abs(q - .5) * 2 * 13; } });
+    return {wood, rock, grain};
+  } catch (e) { return {wood:'', rock:'', grain:''}; }
+})();
+let hdOn = true, hdLite = false;
+function setHd(on){ hdOn = on; hdLite = false; $('stage').classList.remove('lite'); $('stage').classList.toggle('hd', on); $('hd').checked = on; $('hdO').textContent = on ? 'an' : 'aus'; }
 function drawStage(){
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const stars = Array.from({length:70}, () => `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 280 + 40).toFixed(0)}" r="${(rnd() * 1.6 + .6).toFixed(1)}" fill="#fff" opacity="${(rnd() * .6 + .3).toFixed(2)}"/>`).join('');
   FLK.length = 0; RP.length = 0;
   const rpc = ['#ff3b5c', '#ffd23f', '#3bceac', '#4d7cff', '#ff8c1a', '#c86bfa', '#ffffff'];
   for (let k = 0; k < 140; k++) RP.push({x:rnd() * W, y:rnd() * 830, w:(rnd() * 3 + 4).toFixed(1), c:rpc[k % rpc.length], vy:rnd() * 30 + 40, ph:rnd() * 6.3, sp:rnd() * 8 + 3});
-  const flakes = Array.from({length:320}, (_, k) => { FLK.push({x:rnd() * W, y:rnd() * 830, r:rnd() * 2.6 + 1.1, vy:rnd() * 40 + 45, ph:rnd() * 6.3, on:k < 170 ? rnd() : 1 + rnd()}); return `<circle class="fl" r="${FLK[k].r.toFixed(1)}" fill="#fff" opacity=".85"/>`; }).join('');
+  const flakes = Array.from({length:320}, (_, k) => { FLK.push({x:rnd() * W, y:rnd() * 830, r:rnd() * 2.6 + 1.1, vy:rnd() * 40 + 45, ph:rnd() * 6.3, on:k < 170 ? rnd() : 1 + rnd()}); const bk = k % 11 === 0; if (bk) FLK[k].r *= 3.2;
+    return `<circle class="fl${bk ? ' bk' : ''}" r="${FLK[k].r.toFixed(1)}" fill="#fff" opacity=".85"/>`; }).join('');
   const trees = [[60, 360, 1], [170, 372, .7], [760, 364, .8], [820, 372, .6], [395, 378, .55], [1010, 366, .75], [1090, 374, .5]].map(([x, y, s]) => `<path class="bt" data-x="${x}" data-y="${y}" d="M${x},${y - 120 * s} L${x + 40 * s},${y} L${x - 40 * s},${y}Z" fill="#183a52"/><path class="bt" data-x="${x}" data-y="${y}" d="M${x},${y - 120 * s} L${x + 14 * s},${y - 78 * s} L${x - 14 * s},${y - 78 * s}Z" fill="#e8f1ff" opacity=".8"/>`).join('');
   const bulbs = ['#ff4d5e', '#4fd27a', '#ffd34d', '#5ab0ff'];
   const lights = Array.from({length:Math.floor((W - 60) / 41)}, (_, k) => { const x = 40 + k * 41, y = 58 + (k % 2 ? 10 : 4); return `<circle class="lt" cx="${x}" cy="${y + 10}" r="6.5" fill="${bulbs[k % 4]}" style="animation-delay:${(k % 5) * .3}s"/>`; }).join('');
@@ -1047,6 +1092,28 @@ function drawStage(){
     <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e6ad2e"/><stop offset="1" stop-color="#a87414"/></linearGradient>
     <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa8b8"/></linearGradient>
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6136"/><stop offset="1" stop-color="#5b3319"/></linearGradient>
+    <filter id="hd3d" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <!-- Volumen ohne teure Lichtfilter: Glanzkante oben links, Schattenkante unten rechts, Kontaktschatten innen -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feOffset in="b" dx="6" dy="7" result="dr"/><feOffset in="b" dx="-7" dy="-8" result="ul"/>
+      <feComposite in="SourceAlpha" in2="dr" operator="arithmetic" k2="1" k3="-1" result="hm"/>
+      <feComposite in="SourceAlpha" in2="ul" operator="arithmetic" k2="1" k3="-1" result="sm"/>
+      <feFlood flood-color="#fff6e0" flood-opacity=".42"/><feComposite in2="hm" operator="in" result="hl"/>
+      <feFlood flood-color="#1a0c06" flood-opacity=".5"/><feComposite in2="sm" operator="in" result="sh"/>
+      <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/><feMergeNode in="hl"/></feMerge>
+      <feComposite in="m" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="haze" x="-2%" y="-5%" width="104%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="shadowG"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".6" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="flakeG"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#eaf2ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vign" cx=".5" cy=".46" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+    <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".34"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".3"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8" stop-opacity="0"/><stop offset="1" stop-color="#ffd9a8" stop-opacity=".22"/></linearGradient>
+    <pattern id="grainP" width="256" height="256" patternUnits="userSpaceOnUse"><image href="${TEX.grain}" width="256" height="256"/></pattern>
+    <clipPath id="mtnClip"><path d="M0,300 L90,236 L150,268 L250,200 L340,262 L430,226 L520,280 L640,214 L730,262 L830,222 L930,270 L1030,210 L1120,258 L1200,232 L1200,340 L0,340Z"/></clipPath>
     <linearGradient id="cur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0f18"/><stop offset=".5" stop-color="#c41e2b"/><stop offset="1" stop-color="#7d0f18"/></linearGradient>
   </defs>
   <rect width="${W}" height="830" fill="url(#sky)"/>
@@ -1054,8 +1121,10 @@ function drawStage(){
   <circle id="sun" r="70" fill="url(#sunG)"/>
   <g id="moon"><circle r="34" fill="#f6f2dc"/><circle cx="-12" cy="-8" r="7" fill="#e3dcbd"/><circle cx="12" cy="14" r="5" fill="#e3dcbd"/></g>
   ${sleigh}
-  <path d="M0,300 L90,236 L150,268 L250,200 L340,262 L430,226 L520,280 L640,214 L730,262 L830,222 L930,270 L1030,210 L1120,258 L1200,232 L1200,340 L0,340Z" fill="#6f86ad"/>
+  <g id="farland"><path d="M0,300 L90,236 L150,268 L250,200 L340,262 L430,226 L520,280 L640,214 L730,262 L830,222 L930,270 L1030,210 L1120,258 L1200,232 L1200,340 L0,340Z" fill="#6f86ad"/>
   <path d="M250,200 L272,216 L262,214 L250,224 L238,214 L228,216Z M640,214 L660,228 L650,227 L640,236 L630,227 L620,229Z M1030,210 L1050,224 L1040,223 L1030,232 L1020,223 L1010,226Z M430,226 L446,238 L430,242 L416,237Z M830,222 L846,234 L830,238 L816,234Z" fill="#eef3fb"/>
+  <image class="hdx" href="${TEX.rock}" x="0" y="200" width="${W}" height="140" preserveAspectRatio="none" clip-path="url(#mtnClip)" opacity=".7"/>
+  <rect class="hdx" y="180" width="${W}" height="170" fill="url(#horizon)"/></g>
   <path d="M0,350 Q180,290 380,335 T760,320 T1000,330 T1200,325 L1200,480 L0,480Z" fill="#9fb6d6"/>
   ${church}${HOUSES.map(h => house(...h)).join('')}${lantern(330)}${lantern(560)}${lantern(960)}
   <g id="smoke">${smoke}</g>
@@ -1065,13 +1134,17 @@ function drawStage(){
   <path id="bolt" d="" stroke="#fffbe0" stroke-width="5" fill="none" stroke-linejoin="round" display="none"/>
   <rect id="tint" width="${W}" height="470" fill="#0a1230" opacity="0"/>
   <rect y="470" width="${W}" height="360" fill="url(#wood)"/>${planks}
+  <image class="hdx" href="${TEX.wood}" x="0" y="470" width="${W}" height="360" preserveAspectRatio="none"/>
+  <rect class="hdx" y="470" width="${W}" height="360" fill="url(#sheen)"/>
+  <g class="hdx">${MUS.filter(d => !d.cat).map(d => `<ellipse cx="${d.x}" cy="508" rx="95" ry="26" fill="url(#pool)"/>`).join('')}</g>
   <rect y="814" width="${W}" height="16" fill="#3d220f"/>
   <path d="M0,0 L48,0 Q36,250 58,470 L0,470Z" fill="url(#cur)"/><path d="M1200,0 L1152,0 Q1164,250 1142,470 L1200,470Z" fill="url(#cur)"/>
   ${wreath(28)}${wreath(W - 28)}
   <path d="M0,0 H${W} V44 ${Array.from({length:W / 100}, (_, k) => `Q${W - k * 100 - 50},84 ${W - (k + 1) * 100},44`).join(' ')} Z" fill="#a3161f"/>
   <path d="M0,44 ${Array.from({length:W / 100}, (_, k) => `Q${k * 100 + 50},84 ${(k + 1) * 100},44`).join(' ')}" stroke="#f2c14e" stroke-width="4" fill="none"/>
   <path d="M0,40 ${Array.from({length:W / 100}, (_, k) => `Q${k * 100 + 50},70 ${(k + 1) * 100},40`).join(' ')}" stroke="#1f6b45" stroke-width="9" fill="none" stroke-dasharray="3 3"/>
-  ${lights}
+  <g id="lightsG">${lights}</g>
+  <g class="hdx" pointer-events="none">${[[250, 0], [600, -2.5], [950, -5]].map(([x, dl]) => `<path class="spot glow" style="transform-origin:${x}px 60px;animation-delay:${dl}s" d="M${x - 22},60 L${x + 22},60 L${x + 170},520 L${x - 170},520Z" fill="url(#cone)"/>`).join('')}</g>
   ${tree}
   ${stall}<g id="steam">${steam}</g>
   ${MUS.map((d, n) => musician(d, n + 1)).join('')}
@@ -1079,7 +1152,9 @@ function drawStage(){
   <g id="fx"></g>
   <g id="snow">${flakes}</g>
   <g id="rappli">${RP.map((r, k) => `<rect class="rp" width="${r.w}" height="${r.w}" x="${-r.w / 2}" y="${-r.w / 2}" fill="${r.c}" display="none"/>`).join('')}</g>
-  <rect id="flash" width="${W}" height="830" fill="#f4f6ff" opacity="0" pointer-events="none"/>`;
+  <rect id="flash" width="${W}" height="830" fill="#f4f6ff" opacity="0" pointer-events="none"/>
+  <g class="hdx" pointer-events="none"><rect width="${W}" height="830" fill="url(#vign)"/>
+  <rect width="${W}" height="830" fill="url(#grainP)"/></g>`;
   MUS.forEach(d => {
     const g = $('m-' + d.id);
     g.addEventListener('click', () => tapMusician(d.id));
@@ -1486,6 +1561,7 @@ function frame(){
   const p = playing ? posAt(now) : null;
   showLyrics(p);
   catFrame(p);
+  hdWatch();
   if (playing && p >= -cur.pickup) $('progI').style.width = (((p % cur.len) + cur.len) % cur.len / cur.len * 100).toFixed(1) + '%';
   IDS.forEach(i => {
     const v = vis[i]; if (!v.bob) return;
@@ -1527,6 +1603,18 @@ function catPaw(i, side){
   // Pfote seitlich auf Brusthöhe, in Bühnenkoordinaten
   const v = vis[i], k = M[i].s * v.psc, a = v.pr * Math.PI / 180, lx = side * 36 * k, ly = -58 * k;
   return [v.px + lx * Math.cos(a) - ly * Math.sin(a), v.py + lx * Math.sin(a) + ly * Math.cos(a)];
+}
+/* Läuft die Darstellung mit HD-Grafik zu langsam, wird sie automatisch in zwei Stufen reduziert */
+const FPSW = {n:0, t:0, last:0};
+function hdWatch(){
+  const now = performance.now(), dt = now - FPSW.last; FPSW.last = now;
+  if (!hdOn || !playing || dt > 250) { FPSW.n = 0; FPSW.t = 0; return; }
+  FPSW.n++; FPSW.t += dt;
+  if (FPSW.t < 4000) return;
+  const fps = FPSW.n / FPSW.t * 1000; FPSW.n = 0; FPSW.t = 0;
+  if (fps >= 28) return;
+  if (!hdLite) { hdLite = true; $('stage').classList.add('lite'); log('Grafik automatisch vereinfacht (Licht auf den Figuren aus), damit alles flüssig läuft.'); }
+  else if (fps < 22) { setHd(false); save(); log('HD-Grafik automatisch ausgeschaltet, das Gerät kommt nicht mit. Sie lässt sich bei „HD-Grafik“ wieder einschalten.'); }
 }
 function catFrame(p){
   if (!STG.pw || !vis.lu.nm) return;
@@ -1595,7 +1683,7 @@ function catFrame(p){
 }
 
 /* ---------- Speichern ---------- */
-function state(){ return {mode, song:cur.idx, tempo:Math.round(tempoF * 100), chaos:Math.round(chaosL * 100), level, hits, rounds, wx:wxV, tod, prom:promille}; }
+function state(){ return {mode, song:cur.idx, tempo:Math.round(tempoF * 100), chaos:Math.round(chaosL * 100), level, hits, rounds, wx:wxV, tod, prom:promille, hd:hdOn}; }
 function save(){ try { localStorage.setItem('xsc1', JSON.stringify(state())); } catch (e) {} }
 function boot(d){
   if (!d || d.song == null) { try { d = JSON.parse(localStorage.getItem('xsc1')) || {}; } catch (e) { d = {}; } }
@@ -1603,7 +1691,7 @@ function boot(d){
   if (d.tempo) tempoF = d.tempo / 100;
   if (d.chaos != null) chaosL = d.chaos / 100;
   hits = d.hits | 0; rounds = d.rounds | 0;
-  if (d.wx != null) setWx(+d.wx); if (d.tod != null) tod = +d.tod; if (d.prom != null) promille = +d.prom;
+  if (d.wx != null) setWx(+d.wx); if (d.tod != null) tod = +d.tod; if (d.prom != null) promille = +d.prom; setHd(d.hd !== false);
   $('prom').value = promille;
   $('wx').value = wxV; $('wxO').textContent = WXT[wxTierOf(wxV / 100)][1]; wxTier = wxTierOf(wxV / 100);
   $('tod').value = tod; $('todO').textContent = todText(tod);
@@ -1628,6 +1716,7 @@ $('prom').addEventListener('input', e => {
   const old = promille; promille = +e.target.value; setPegel(); save();
   if (Math.floor(old) !== Math.floor(promille) || (old === 0) !== (promille === 0)) log(promille ? `Pegel der Kapelle: ${promText(promille)}.` : 'Die Kapelle ist wieder nüchtern.');
 });
+$('hd').addEventListener('change', e => { setHd(e.target.checked); save(); });
 $('tod').addEventListener('input', e => { tod = +e.target.value; $('todO').textContent = todText(tod); applySky(); save(); });
 $('chaos').addEventListener('input', e => { chaosL = e.target.value / 100; $('chaosO').textContent = e.target.value + ' %'; save(); });
 $('order').addEventListener('click', () => {

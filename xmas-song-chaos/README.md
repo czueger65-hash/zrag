@@ -76,6 +76,15 @@ Die Regler gelten in beiden Modi und werden gespeichert.
 
 Kulisse: Glühweinstand links vorne (dampfender Topf, Lichterkette, Becher, Tafel «Pegel der Kapelle»; antippen für eine Runde Glühwein im Protokoll), Bergkette mit Schneegipfeln, Dorf mit Kirche, Häusern mit Kaminrauch und Laternen, Tannengirlande, Kränze an den Vorhängen, Geschenke unter dem Christbaum.
 
+## HD-Grafik
+
+Schalter «HD-Grafik» im Wetter-Bereich (Standard: an, wird gespeichert). Er schaltet eine aufwendigere Darstellung ein:
+- Volumen auf allen Figuren: Glanzkante oben links, Schattenkante unten rechts (SVG-Filter aus Weichzeichner und Versatz, ohne die teuren Lichtfilter).
+- Weiche Kontaktschatten am Boden, Bühnenboden mit Holzmaserung, Fugen und Glanz, Felsstruktur und Dunst in den Bergen, Tiefenunschärfe für die ferne Landschaft.
+- Scheinwerferkegel in der Dunkelheit, Leuchten (Bloom) der Lichterketten, weiche Schneeflocken mit grossen unscharfen Flocken im Vordergrund, Vignette und feines Filmkorn.
+- Texturen werden einmal per Canvas erzeugt, nicht in jedem Bild neu berechnet.
+- Läuft die Darstellung beim Abspielen langsamer als 28 Bilder pro Sekunde, wird zuerst das Licht auf den Figuren abgeschaltet und bei unter 22 Bildern die HD-Grafik ganz (Meldung im Protokoll).
+
 ## Modi
 
 **Konzert**
