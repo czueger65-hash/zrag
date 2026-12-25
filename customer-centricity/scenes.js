@@ -224,6 +224,73 @@ S.s3x={draw(s){const t=s.t;dhead(s,'Strategy 3: Close the loop','Show what their
  s.after=()=>face(1500,575,130,mix(1,-1,pr(t,s.c(2)-.3,.9)),po(t,.5,.5))},
  dot(s){const h=cl((s.t-s.c(2)-.3)/.8);return{x:1500,y:575,r:130*(1+.05*Math.sin(h*Math.PI)),a:1}}};
 
+// ---- "For your company" slides: one per point, marked by the yellow badge ----
+function yhead(s,label,title){al(po(s.t,.1,.5),()=>{box(140,88,316,58,29,Y);T('For your company',298,128,34,'#000000',700,'center');T(label,484,129,34,GR,500)});
+ const k=po(s.t,.25,.6);al(k,()=>T(title,137,225+(1-k)*24,76,WH,700))}
+function pill(x,y,w,h,txt,k,c=WH,size=48){al(k,()=>{box(x,y+(1-k)*30,w,h,h/2,null,c,6);T(txt,x+w/2,y+(1-k)*30+h/2+size*.35,size,WH,600,'center')})}
+function dash(x,y,w,h,r,c){g.setLineDash([10,16]);box(x,y,w,h,r,null,c,4);g.setLineDash([])}
+function head2(x,y,a,c){const q=(v)=>[x-Math.cos(a+v)*26,y-Math.sin(a+v)*26];line([q(.6),[x,y],q(-.6)],c,7)}
+
+S.b1y={f:s=>mix(.04,.7,pr(s.t,s.c(1)-.1,1.8)),draw(s){const t=s.t,f=S.b1y.f(s);yhead(s,'Benefit 1: Customers stay','Income you can plan with');
+ al(po(t,.3,.5),()=>{T('Next year’s income',140,365,42,GR,500);box(140,400,1640,140,24,null,DK,5);box(140,400,1640*f,140,24,GN)});
+ al(po(t,s.c(1)+1.1,.5),()=>T('Already under contract',200,487,50,'#000000',700));al(po(t,s.c(1)+1.8,.5),()=>T('Still to win',1580,487,44,GR,500,'center'));
+ ['Hire','Train','Invest'].forEach((n,i)=>pill(140+i*570,650,500,130,n,po(t,s.c(2)+s.d(2)*[.18,.32,.48][i],.5),WH,56))},
+ dot(s){return{x:140+1640*S.b1y.f(s),y:470,r:46,a:1}}};
+
+S.b2y={draw(s){const t=s.t;yhead(s,'Benefit 2: You grow faster','Less effort for each sale');
+ const row=(names,y,at,dt)=>names.forEach((n,i)=>{const k=po(t,at+i*dt,.45),x=140+i*336,l=i==names.length-1;al(k,()=>{if(i)line([[x-36,y+55],[x-6,y+55]],GR,5);box(x,y,296,110,18,l?GN:null,l?null:WH,5);T(n,x+148,y+69,40,l?'#000000':WH,l?700:600,'center')})});
+ al(po(t,s.c(1)-.2,.5),()=>T('New customer',140,350,42,GR,500));row(['First call','Meeting','Tender','Negotiation','Contract'],380,s.c(1),.45);
+ al(po(t,s.c(2)-.2,.5),()=>T('Customer who trusts you',140,630,42,Y,600));row(['Conversation','Contract'],660,s.c(2)+.3,.9)},
+ dot(s){const k=pr(s.t,s.c(2)-.3,.8),h=cl((s.t-s.c(3))/1);return{x:mix(960,880,k),y:mix(560,715,k),r:mix(56,48,k)*(1+.12*Math.sin(h*Math.PI)),a:1}}};
+
+S.b3y={j:s=>pr(s.t,s.c(1)+s.d(1)*.5,1.2),draw(s){const t=s.t,j=S.b3y.j(s),X=[300,740,1180,1620];yhead(s,'Benefit 3: You become a partner','You are invited earlier');
+ al(po(t,.3,.6),()=>line([[300,560],[1620,560]],DK,6));['Idea','Plan','Budget','Order'].forEach((n,i)=>al(po(t,.35+i*.12,.5),()=>{disc(X[i],560,14,GR);T(n,X[i],420,54,WH,600,'center')}));
+ const x=mix(1620,740,j);al(po(t,s.c(0)+.3,.5),()=>{arc(x,560,92,0,TAU,WH,7);T('You',x,715,48,WH,600,'center')});
+ al(po(t,s.c(2)+.3,.5),()=>T('Shape the solution',740,800,50,GN,600,'center'));al(po(t,s.c(2)+s.d(2)*.6,.5),()=>T('Lower your price',1620,800,50,GR,600,'center'))},
+ dot(s){return{x:mix(300,740,S.b3y.j(s)),y:560,r:54,a:1}}};
+
+function melon(x,y,R){disc(x,y,R,'#1E8A4A');disc(x,y,R*.93,'#EAF5DC');disc(x,y,R*.85,RD);for(let i=0;i<12;i++){const a=i/12*TAU+.2,r=R*(i%2?.62:.38);g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(r,0,R*.05,R*.027,0,0,TAU);g.fillStyle='#000000';g.fill();g.restore()}}
+S.m1y={draw(s){const t=s.t,z=pr(t,s.c(3)+s.d(3)*.45,.6);yhead(s,'Mistake 1: Measuring only the service','Check your monthly report');
+ al(po(t,s.c(0),.5),()=>{box(140,290,790,560,28,null,GR,5);T('About us',190,372,48,WH,600);box(990,290,790,560,28,null,GR,5);T('About the customer',1040,372,48,WH,600)});
+ ['Tickets','Response time','Uptime'].forEach((n,i)=>{const k=po(t,s.c(1)+s.d(1)*[.42,.6,.83][i],.4);al(k,()=>{box(190,420+i*135,690,110,18,'#1C1C1C');T(n,225,490+i*135,46,WH,600);check(825,474+i*135,42,GN,k,9)});
+  al(po(t,s.c(2)+.3+i*.3,.4)*(1-z),()=>dash(1040,420+i*135,690,110,18,GR))});
+ if(z>0)al(z*2,()=>melon(1385,610,190*back(z)))},
+ dot(s){const z=pr(s.t,s.c(3)+s.d(3)*.45,.6);return{x:mix(1700,1385,z),y:mix(357,610,z),r:mix(30,40,z),a:1}}};
+
+S.m2y={draw(s){const t=s.t,cx=960,cy=590,R=250,z=po(t,s.e(1)-.75,.5);yhead(s,'Mistake 2: Leaving it to one department','Who owns this customer?');
+ [['Sales','“Ask Delivery.”'],['Delivery','“Ask Support.”'],['Support','“Ask Sales.”']].forEach(([n,q],i)=>{const x=cx+Math.cos(PA[i])*R,y=cy+Math.sin(PA[i])*R;
+  al(po(t,.4+i*.12,.5),()=>box(x-160,y-62,320,124,24,'#000000',WH,6));const k=po(t,s.c(1)+.1+i*.55,.4);
+  al(po(t,.4+i*.12,.5),()=>T(n,x,y+mix(17,-8,k),48,WH,700,'center'));al(k,()=>T(q,x,y+40,36,GR,500,'center'));
+  const a0=[172,307,56][i]*Math.PI/180,a1=a0+[54,53,65][i]*Math.PI/180,u=pr(t,s.c(1)+.35+i*.55,.5);if(u>0){const e=mix(a0,a1,u);arc(cx,cy,R,a0,e,RD,7);if(u>.6)head2(cx+Math.cos(e)*R,cy+Math.sin(e)*R,e+Math.PI/2-.08,RD)}});
+ al(z,()=>T('Owner: nobody',1400,612,58,RD,700));s.after=()=>al(po(t,s.c(0)+s.d(0)*.55,.4),()=>T('?',cx,cy+3,88,'#000000',700,'center'))},
+ dot(s){return{x:960,y:562,r:62,a:1}}};
+
+S.m3y={draw(s){const t=s.t;yhead(s,'Mistake 3: You ask, but never act','Check your last survey');
+ ['What did you learn?','What did you change?','Who told the customer?'].forEach((n,i)=>{const at=s.c(1)+s.d(1)*[0,.34,.66][i],k=po(t,at,.45),y=300+i*185,m=po(t,at+.75,.4);
+  al(k,()=>{box(140,y+(1-k)*24,1100,150,26,null,i&&m>.5?RD:WH,6);T(n,195,y+(1-k)*24+94,56,WH,600)});if(i==0)check(1155,y+74,52,GN,m,11);else al(m,()=>T('?',1155,y+103,84,RD,700,'center'))});
+ s.after=()=>face(1510,560,125,pr(t,s.c(1)+s.d(1)*.4,1),po(t,.5,.5))},
+ dot(s){return{x:1510,y:560,r:125,a:1}}};
+
+S.s1y={draw(s){const t=s.t,z=pr(t,s.c(2)+.5,.9);yhead(s,'Strategy 1: Measure outcomes','First step: one new question');
+ al(po(t,s.c(0)+.3,.5),()=>{box(140,300,780,520,28,null,WH,6);T('Ticket closed',195,385,42,GR,500)});
+ al(po(t,s.c(1)-.1,.5),()=>T('Can you work again?',195,520,66,WH,700));
+ const y=po(t,s.c(1)+s.d(1)*.5,.4),n=po(t,s.c(1)+s.d(1)*.75,.4);al(y,()=>{box(195,620,320,120,24,Y);T('Yes',355,699,54,'#000000',700,'center')});al(n,()=>{box(545,620,320,120,24,null,GR,5);T('No',705,699,54,WH,600,'center')});
+ al(po(t,s.c(2)-.2,.5),()=>{box(1000,300,780,520,28,null,GR,5);T('Monthly report',1055,385,42,GR,500);
+  ['Response time','Uptime'].forEach((q,i)=>{const yy=420+(i+z)*128;box(1050,yy,680,108,18,'#1C1C1C');T(q,1140,yy+69,44,GR,600)})});
+ al((z-.5)*2,()=>{box(1050,420,680,108,18,'#000000',Y,6);T('Working again',1140,490,46,Y,700)})},
+ dot(s){const z=pr(s.t,s.c(2)+.3,1.1);return{x:mix(840,1095,z),y:mix(372,474,z)-Math.sin(z*Math.PI)*90,r:mix(36,24,z),a:1}}};
+
+S.s2y={draw(s){const t=s.t;yhead(s,'Strategy 2: One owner per customer','First step: ten names');
+ for(let i=0;i<10;i++){const x=i<5?140:1020,y=325+(i%5)*82,k=po(t,s.c(0)+.7+i*.14,.4),q=po(t,s.c(1)+.3+i*.24,.4);al(k,()=>{disc(x+30,y,19,Y);T('Customer '+(i+1),x+75,y+14,40,WH,600);g.setLineDash([3,13]);line([[x+340,y],[x+620,y]],DK,4);g.setLineDash([])});
+  if(q>0){line([[x+340,y],[mix(x+342,x+620,q),y]],WH,5);al(q,()=>{disc(x+690,y-15,14,WH);g.beginPath();g.arc(x+690,y+28,27,Math.PI,TAU);g.closePath();g.fillStyle=WH;g.fill()})}}
+ pill(140,745,760,110,'Time for the role',po(t,s.c(2)+.5,.5),Y);pill(1020,745,760,110,'The right to decide',po(t,s.c(2)+s.d(2)*.6,.5),Y)},
+ dot(s){return{x:170,y:325,r:21,a:1}}};
+
+const dayXY=i=>[140+(i%10)*164,300+Math.floor(i/10)*172];
+S.s3y={u:s=>19*pr(s.t,s.c(1)+.1,s.d(1)*.38)+10*pr(s.t,s.c(1)+s.d(1)*.52,s.d(1)*.38),draw(s){const t=s.t,u=S.s3y.u(s);yhead(s,'Strategy 3: Close the loop','First step: 30 days');
+ const M={0:['Survey',0],19:['Fix',19],29:['Tell',29]};for(let i=0;i<30;i++){const [x,y]=dayXY(i),on=u>=i-.05&&t>s.c(0);al(po(t,.3+i*.03,.35),()=>{const m=M[i];box(x,y,148,148,18,m&&on?WH:on?'#3A3A3A':'#161616');T(String(i+1),x+18,y+44,32,m&&on?'#000000':on?WH:'#8C8C8C',600);if(m&&on)T(m[0],x+74,y+122,40,'#000000',700,'center')})}},
+ dot(s){const u=S.s3y.u(s),i=Math.min(28,Math.floor(u)),a=dayXY(i),b=dayXY(i+1),k=u-i;return{x:mix(a[0],b[0],k)+108,y:mix(a[1],b[1],k)+42,r:24,a:1}}};
+
 let TL;const mk=(i,t)=>{const s=TL.scenes[i];return{t:t-s.t0,c:j=>s.lines[j].t0-s.t0,d:j=>s.lines[j].t1-s.lines[j].t0,e:j=>s.lines[j].t1-s.t0,len:s.t1-s.t0}};
 function subtitle(t){for(const s of TL.scenes)for(const l of s.lines)if(t>=l.t0-.05&&t<l.t1+.25){
   g.font='600 44px Inter';const w=l.text.split(' ');let rows=[l.text];
