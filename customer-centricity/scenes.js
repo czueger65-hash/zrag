@@ -25,8 +25,12 @@ const S={};
 S.hook={draw(s){const n=9,m=5,p=118,x0=960-(n-1)*p/2,y0=460-(m-1)*p/2;
  for(let j=0;j<m;j++)for(let i=0;i<n;i++){if(i==4&&j==2)continue;const d=Math.hypot(i-4,j-2);
   const a=po(s.t,.0+d*.04,.35),k=po(s.t,s.c(0)+.1+d*.22,.35),x=x0+i*p,y=y0+j*p;
-  al(a,()=>{box(x-46,y-46,92,92,18,lerpHex('#1C1C1C',GN,k));check(x,y,40,'#000000',k,9)})}},
- dot(s){const k=pr(s.t,s.c(1)+.35,1.7);return{x:mix(960,2050,k),y:460-Math.sin(k*Math.PI)*70,r:40*back(po(s.t,0,.6)),a:1}}};
+  al(a,()=>{box(x-46,y-46,92,92,18,lerpHex('#1C1C1C',GN,k));check(x,y,40,'#000000',k,9)})}
+  // the customer turns unhappy: eyes appear, mouth bends down
+  const f=pr(s.t,s.c(1)+.45,.5),sad=pr(s.t,s.c(1)+.8,.6);if(f>0)s.after=()=>{const d=S.hook.dot(s);al(f,()=>{
+   disc(d.x-20,d.y-12,6.5,'#000000');disc(d.x+20,d.y-12,6.5,'#000000');
+   g.beginPath();g.moveTo(d.x-23,d.y+20+sad*8);g.quadraticCurveTo(d.x,d.y+20-sad*16,d.x+23,d.y+20+sad*8);g.strokeStyle='#000000';g.lineWidth=6;g.lineCap='round';g.stroke()})}},
+ dot(s){const k=pr(s.t,s.c(1)+.2,.6),q=cl((s.t-s.c(1)-.9)/.8);return{x:960+Math.sin(q*Math.PI*5)*7*(1-q),y:460,r:mix(40,58,k)*back(po(s.t,0,.6)),a:1}}};
 
 S.title={draw(s){const t=s.t,e=pr(t,s.c(2)-.15,.8),k=po(t,s.c(0),.8);
  al(k,()=>T('Customer Centricity',960,230+(1-k)*30,132,WH,700,'center'));
@@ -36,7 +40,7 @@ S.title={draw(s){const t=s.t,e=pr(t,s.c(2)-.15,.8),k=po(t,s.c(0),.8);
    al(q,()=>{g.font='600 32px "Inter Display"';const w=g.measureText(n).width+44;box(x-w/2,y-31,w,62,31,'#000000',WH,3);T(n,x,y+11,32,WH,600,'center')})})});
  [['3','benefits',.13],['3','mistakes',.32],['3','strategies',.52]].forEach(([n,w,f],i)=>{const q=po(t,s.c(2)+f*s.d(2),.6),x=960+(i-1)*440;
   al(q,()=>{T(n,x,690+(1-q)*40,220,WH,700,'center');T(w,x,770+(1-q)*40,56,GR,500,'center')})})},
- dot(s){const k=pr(s.t,s.c(0)-.1,1.0),e=pr(s.t,s.c(2)-.15,.8);return{x:mix(2050,960,k),y:mix(mix(460,560,k),370,e),r:mix(58,34,e)*(1+.05*Math.sin(s.t*3)),a:1}}};
+ dot(s){const k=pr(s.t,s.c(0)-.1,1.0),e=pr(s.t,s.c(2)-.15,.8);return{x:960,y:mix(mix(460,560,k),370,e),r:mix(58,34,e)*(1+.05*Math.sin(s.t*3)),a:1}}};
 
 function card(word){return{draw(s){const k=po(s.t,.15,.6);al(k,()=>T(word,960-20,600+(1-k)*50,230,WH,700,'center'))},
  dot(s){g.font='700 230px "Inter Display"';const w=g.measureText(word).width,k=cl((s.t-.35)/.7),b=k<.55?1-Math.pow(k/.55,2):Math.sin((k-.55)/.45*Math.PI)*.14;

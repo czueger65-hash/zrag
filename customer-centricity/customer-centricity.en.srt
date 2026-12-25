@@ -3,134 +3,134 @@
 Every dashboard is green.
 
 2
-00:00:02,306 --> 00:00:04,528
-And still, your customer is leaving.
+00:00:02,306 --> 00:00:04,665
+And still, your customer is unhappy.
 
 3
-00:00:05,428 --> 00:00:07,646
+00:00:05,564 --> 00:00:07,782
 Customer centricity changes that.
 
 4
-00:00:07,766 --> 00:00:11,542
+00:00:07,902 --> 00:00:11,679
 It puts the customer's outcome at the center of every decision.
 
 5
-00:00:11,662 --> 00:00:17,251
+00:00:11,799 --> 00:00:17,387
 Here are 3 benefits, 3 mistakes and 3 strategies for IT service companies.
 
 6
-00:00:18,151 --> 00:00:19,634
+00:00:18,287 --> 00:00:19,771
 First, the benefits.
 
 7
-00:00:20,534 --> 00:00:22,022
+00:00:20,671 --> 00:00:22,159
 1. Customers stay.
 
 8
-00:00:22,142 --> 00:00:28,070
+00:00:22,279 --> 00:00:28,207
 Forrester found 43% better retention at customer-obsessed B2B companies.
 
 9
-00:00:28,970 --> 00:00:30,547
+00:00:29,107 --> 00:00:30,684
 2. You grow faster.
 
 10
-00:00:30,667 --> 00:00:34,420
+00:00:30,804 --> 00:00:34,557
 In the same research, revenue grew 28% faster.
 
 11
-00:00:34,540 --> 00:00:37,742
+00:00:34,677 --> 00:00:37,879
 And profitability growth was 33% higher.
 
 12
-00:00:38,642 --> 00:00:40,447
+00:00:38,779 --> 00:00:40,584
 3. You become a partner.
 
 13
-00:00:40,567 --> 00:00:42,782
+00:00:40,704 --> 00:00:42,919
 A supplier gets compared on price.
 
 14
-00:00:42,902 --> 00:00:45,315
+00:00:43,039 --> 00:00:45,452
 A partner works on the customer's goals.
 
 15
-00:00:46,215 --> 00:00:47,816
+00:00:46,352 --> 00:00:47,953
 Now, the top mistakes.
 
 16
-00:00:48,716 --> 00:00:51,902
+00:00:48,853 --> 00:00:52,039
 1. Measuring the service, but not the experience.
 
 17
-00:00:52,022 --> 00:00:54,852
+00:00:52,159 --> 00:00:54,989
 In IT, it's called the watermelon effect.
 
 18
-00:00:54,972 --> 00:00:57,791
+00:00:55,109 --> 00:00:57,928
 Green on the outside. Red on the inside.
 
 19
-00:00:58,691 --> 00:01:01,351
+00:00:58,828 --> 00:01:01,488
 2. Leaving the customer to one department.
 
 20
-00:01:01,471 --> 00:01:04,568
+00:01:01,608 --> 00:01:04,704
 They get passed from sales to delivery to support.
 
 21
-00:01:04,688 --> 00:01:07,052
+00:01:04,824 --> 00:01:07,188
 And every time, they start from zero.
 
 22
-00:01:07,952 --> 00:01:09,983
+00:01:08,088 --> 00:01:10,120
 3. Asking, but not acting.
 
 23
-00:01:10,103 --> 00:01:13,822
+00:01:10,240 --> 00:01:13,959
 Surveys go out. Answers come in. And nothing changes.
 
 24
-00:01:14,722 --> 00:01:17,031
+00:01:14,859 --> 00:01:17,167
 So, what works? 3 strategies.
 
 25
-00:01:17,931 --> 00:01:19,569
+00:01:18,067 --> 00:01:19,706
 1. Measure outcomes.
 
 26
-00:01:19,689 --> 00:01:23,761
+00:01:19,826 --> 00:01:23,897
 Keep your service level agreements. They tell you if the system was up.
 
 27
-00:01:23,881 --> 00:01:28,735
+00:01:24,017 --> 00:01:28,871
 Then add experience level agreements. They tell you if people could do their work.
 
 28
-00:01:29,635 --> 00:01:31,863
+00:01:29,771 --> 00:01:31,999
 2. Give every customer one owner.
 
 29
-00:01:31,983 --> 00:01:35,725
+00:01:32,119 --> 00:01:35,862
 One person, accountable across sales, delivery and support.
 
 30
-00:01:36,625 --> 00:01:38,140
+00:01:36,762 --> 00:01:38,277
 3. Close the loop.
 
 31
-00:01:38,260 --> 00:01:41,454
+00:01:38,397 --> 00:01:41,591
 Ask. Fix it. Then tell the customer what changed.
 
 32
-00:01:42,354 --> 00:01:45,858
+00:01:42,491 --> 00:01:45,995
 Start small. Pick one customer and ask one question.
 
 33
-00:01:45,978 --> 00:01:47,596
+00:01:46,115 --> 00:01:47,733
 What would make your work easier?
 
 34
-00:01:47,716 --> 00:01:49,296
+00:01:47,853 --> 00:01:49,432
 Then act on the answer.
 
