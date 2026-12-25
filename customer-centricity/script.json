@@ -1,0 +1,17 @@
+[
+ {"id":"hook","lines":[["Every dashboard is green."],["And still, your customer is leaving."]]},
+ {"id":"title","lines":[["Customer centricity changes that."],["It puts the customer's outcome at the center of every decision."],["Here are three benefits, three mistakes, and three strategies for IT service companies.","Here are 3 benefits, 3 mistakes and 3 strategies for IT service companies."]]},
+ {"id":"cardB","lines":[["First, the benefits."]]},
+ {"id":"b1","lines":[["One. Customers stay.","1. Customers stay."],["Forrester found forty-three percent better retention at customer-obsessed B2B companies.","Forrester found 43% better retention at customer-obsessed B2B companies."]]},
+ {"id":"b2","lines":[["Two. You grow faster.","2. You grow faster."],["In the same research, revenue grew twenty-eight percent faster.","In the same research, revenue grew 28% faster."],["And profitability growth was thirty-three percent higher.","And profitability growth was 33% higher."]]},
+ {"id":"b3","lines":[["Three. You become a partner.","3. You become a partner."],["A supplier gets compared on price."],["A partner works on the customer's goals."]]},
+ {"id":"cardM","lines":[["Now, the top mistakes."]]},
+ {"id":"m1","lines":[["One. Measuring the service, but not the experience.","1. Measuring the service, but not the experience."],["In IT, it's called the watermelon effect."],["Green on the outside. Red on the inside."]]},
+ {"id":"m2","lines":[["Two. Leaving the customer to one department.","2. Leaving the customer to one department."],["They get passed from sales, to delivery, to support.","They get passed from sales to delivery to support."],["And every time, they start from zero."]]},
+ {"id":"m3","lines":[["Three. Asking, but not acting.","3. Asking, but not acting."],["Surveys go out. Answers come in. And nothing changes."]]},
+ {"id":"cardS","lines":[["So, what works? Three strategies.","So, what works? 3 strategies."]]},
+ {"id":"s1","lines":[["One. Measure outcomes.","1. Measure outcomes."],["Keep your service level agreements. They tell you if the system was up."],["Then add experience level agreements. They tell you if people could do their work."]]},
+ {"id":"s2","lines":[["Two. Give every customer one owner.","2. Give every customer one owner."],["One person, accountable across sales, delivery, and support.","One person, accountable across sales, delivery and support."]]},
+ {"id":"s3","lines":[["Three. Close the loop.","3. Close the loop."],["Ask. Fix it. Then tell the customer what changed."]]},
+ {"id":"outro","lines":[["Start small. Pick one customer, and ask one question.","Start small. Pick one customer and ask one question."],["What would make your work easier?"],["Then act on the answer."]]}
+]

@@ -1,0 +1,136 @@
+1
+00:00:00,550 --> 00:00:02,186
+Every dashboard is green.
+
+2
+00:00:02,306 --> 00:00:04,528
+And still, your customer is leaving.
+
+3
+00:00:05,428 --> 00:00:07,646
+Customer centricity changes that.
+
+4
+00:00:07,766 --> 00:00:11,542
+It puts the customer's outcome at the center of every decision.
+
+5
+00:00:11,662 --> 00:00:17,251
+Here are 3 benefits, 3 mistakes and 3 strategies for IT service companies.
+
+6
+00:00:18,151 --> 00:00:19,634
+First, the benefits.
+
+7
+00:00:20,534 --> 00:00:22,022
+1. Customers stay.
+
+8
+00:00:22,142 --> 00:00:28,070
+Forrester found 43% better retention at customer-obsessed B2B companies.
+
+9
+00:00:28,970 --> 00:00:30,547
+2. You grow faster.
+
+10
+00:00:30,667 --> 00:00:34,420
+In the same research, revenue grew 28% faster.
+
+11
+00:00:34,540 --> 00:00:37,742
+And profitability growth was 33% higher.
+
+12
+00:00:38,642 --> 00:00:40,447
+3. You become a partner.
+
+13
+00:00:40,567 --> 00:00:42,782
+A supplier gets compared on price.
+
+14
+00:00:42,902 --> 00:00:45,315
+A partner works on the customer's goals.
+
+15
+00:00:46,215 --> 00:00:47,816
+Now, the top mistakes.
+
+16
+00:00:48,716 --> 00:00:51,902
+1. Measuring the service, but not the experience.
+
+17
+00:00:52,022 --> 00:00:54,852
+In IT, it's called the watermelon effect.
+
+18
+00:00:54,972 --> 00:00:57,791
+Green on the outside. Red on the inside.
+
+19
+00:00:58,691 --> 00:01:01,351
+2. Leaving the customer to one department.
+
+20
+00:01:01,471 --> 00:01:04,568
+They get passed from sales to delivery to support.
+
+21
+00:01:04,688 --> 00:01:07,052
+And every time, they start from zero.
+
+22
+00:01:07,952 --> 00:01:09,983
+3. Asking, but not acting.
+
+23
+00:01:10,103 --> 00:01:13,822
+Surveys go out. Answers come in. And nothing changes.
+
+24
+00:01:14,722 --> 00:01:17,031
+So, what works? 3 strategies.
+
+25
+00:01:17,931 --> 00:01:19,569
+1. Measure outcomes.
+
+26
+00:01:19,689 --> 00:01:23,761
+Keep your service level agreements. They tell you if the system was up.
+
+27
+00:01:23,881 --> 00:01:28,735
+Then add experience level agreements. They tell you if people could do their work.
+
+28
+00:01:29,635 --> 00:01:31,863
+2. Give every customer one owner.
+
+29
+00:01:31,983 --> 00:01:35,725
+One person, accountable across sales, delivery and support.
+
+30
+00:01:36,625 --> 00:01:38,140
+3. Close the loop.
+
+31
+00:01:38,260 --> 00:01:41,454
+Ask. Fix it. Then tell the customer what changed.
+
+32
+00:01:42,354 --> 00:01:45,858
+Start small. Pick one customer and ask one question.
+
+33
+00:01:45,978 --> 00:01:47,596
+What would make your work easier?
+
+34
+00:01:47,716 --> 00:01:49,296
+Then act on the answer.
+
