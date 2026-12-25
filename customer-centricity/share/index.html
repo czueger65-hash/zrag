@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Customer Centricity</title>
+<meta name="claude:search" content="Explainer video on customer centricity for IT service companies: three benefits, three mistakes and three strategies. Watch the five-minute video or jump to a chapter. White text and a yellow dot on black.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#f5f4f0;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 16px 48px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+p{margin:0 0 22px;color:#b9b8b4;max-width:62ch}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #333;border-radius:10px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px;margin-top:28px}
+h2{margin:0 0 4px;font-size:inherit}
+button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;cursor:pointer}
+h2 button{font-size:24px;font-weight:700}
+button:hover{background:#1c1c1c}button:focus-visible{outline:3px solid #ffc629}button[aria-current]{background:#ffc629;color:#000}
+time{font-size:14px;font-weight:400;color:#b9b8b4;font-variant-numeric:tabular-nums}button[aria-current] time{color:#000}
+</style></head><body><main>
+<h1>Customer Centricity</h1>
+<p>Three benefits, three mistakes and three strategies for IT service companies. 5 minutes, with voice and subtitles.</p>
+<video id="v" src="customer-centricity.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<nav aria-label="Chapters">
+<section>
+<h2><button data-t="18.09"><span>Benefits</span><time>0:18</time></button></h2>
+<button data-t="22.92"><span>Customers stay</span><time>0:22</time></button>
+<button data-t="51.52"><span>You grow faster</span><time>0:51</time></button>
+<button data-t="83.28"><span>You become a partner</span><time>1:23</time></button>
+</section>
+<section>
+<h2><button data-t="115.01"><span>Mistakes</span><time>1:55</time></button></h2>
+<button data-t="120.06"><span>Measuring only the service</span><time>2:00</time></button>
+<button data-t="152.54"><span>Leaving it to one department</span><time>2:32</time></button>
+<button data-t="178.75"><span>You ask, but never act</span><time>2:58</time></button>
+</section>
+<section>
+<h2><button data-t="206.36"><span>Strategies</span><time>3:26</time></button></h2>
+<button data-t="211.64"><span>Measure outcomes</span><time>3:31</time></button>
+<button data-t="243.56"><span>One owner per customer</span><time>4:03</time></button>
+<button data-t="273.39"><span>Close the loop</span><time>4:33</time></button>
+</section>
+</nav></main>
+<script>{
+const v=document.getElementById('v'),B=[...document.querySelectorAll('button')].sort((a,b)=>a.dataset.t-b.dataset.t);
+for(const b of B)b.addEventListener('click',()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{});v.scrollIntoView({block:'nearest'})});
+v.addEventListener('timeupdate',()=>{const c=B.filter(b=>+b.dataset.t<=v.currentTime+.05).pop();for(const b of B)b===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+}</script></body></html>
