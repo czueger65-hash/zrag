@@ -23,114 +23,254 @@ Here are 3 benefits, 3 mistakes and 3 strategies for IT service companies.
 First, the benefits.
 
 7
-00:00:20,671 --> 00:00:22,159
-1. Customers stay.
+00:00:19,891 --> 00:00:22,222
+What do you gain when the customer comes first?
 
 8
-00:00:22,279 --> 00:00:28,207
-Forrester found 43% better retention at customer-obsessed B2B companies.
+00:00:23,122 --> 00:00:24,609
+1. Customers stay.
 
 9
-00:00:29,107 --> 00:00:30,684
-2. You grow faster.
+00:00:24,729 --> 00:00:30,658
+Forrester found 43% better retention at customer-obsessed B2B companies.
 
 10
-00:00:30,804 --> 00:00:34,557
-In the same research, revenue grew 28% faster.
+00:00:31,558 --> 00:00:34,348
+A service contract earns money every month.
 
 11
-00:00:34,677 --> 00:00:37,879
-And profitability growth was 33% higher.
+00:00:34,468 --> 00:00:37,089
+When a customer leaves, that income stops.
 
 12
-00:00:38,779 --> 00:00:40,584
-3. You become a partner.
+00:00:37,209 --> 00:00:40,784
+You pay to win a new one. And you learn their systems from zero.
 
 13
-00:00:40,704 --> 00:00:42,919
-A supplier gets compared on price.
+00:00:41,684 --> 00:00:43,262
+2. You grow faster.
 
 14
-00:00:43,039 --> 00:00:45,452
-A partner works on the customer's goals.
+00:00:43,382 --> 00:00:47,135
+In the same research, revenue grew 28% faster.
 
 15
-00:00:46,352 --> 00:00:47,953
-Now, the top mistakes.
+00:00:47,255 --> 00:00:50,457
+And profitability growth was 33% higher.
 
 16
-00:00:48,853 --> 00:00:52,039
-1. Measuring the service, but not the experience.
+00:00:51,357 --> 00:00:53,835
+Satisfied customers often buy more.
 
 17
-00:00:52,159 --> 00:00:54,989
-In IT, it's called the watermelon effect.
+00:00:53,955 --> 00:00:57,613
+They start with support. Then they add cloud. Then security.
 
 18
-00:00:55,109 --> 00:00:57,928
-Green on the outside. Red on the inside.
+00:00:57,733 --> 00:00:59,567
+And they recommend you to others.
 
 19
-00:00:58,828 --> 00:01:01,488
-2. Leaving the customer to one department.
+00:01:00,467 --> 00:01:02,272
+3. You become a partner.
 
 20
-00:01:01,608 --> 00:01:04,704
-They get passed from sales to delivery to support.
+00:01:02,392 --> 00:01:04,607
+A supplier gets compared on price.
 
 21
-00:01:04,824 --> 00:01:07,188
-And every time, they start from zero.
+00:01:04,727 --> 00:01:07,140
+A partner works on the customer's goals.
 
 22
-00:01:08,088 --> 00:01:10,120
-3. Asking, but not acting.
+00:01:08,040 --> 00:01:10,892
+Take a simple request: 10 new laptops.
 
 23
-00:01:10,240 --> 00:01:13,959
-Surveys go out. Answers come in. And nothing changes.
+00:01:11,012 --> 00:01:12,650
+A supplier sends a quote.
 
 24
-00:01:14,859 --> 00:01:17,167
-So, what works? 3 strategies.
+00:01:12,770 --> 00:01:16,643
+A partner asks why, and learns that a new team starts on Monday.
 
 25
-00:01:18,067 --> 00:01:19,706
-1. Measure outcomes.
+00:01:16,763 --> 00:01:20,303
+So laptops, accounts and access are ready on day one.
 
 26
-00:01:19,826 --> 00:01:23,897
-Keep your service level agreements. They tell you if the system was up.
+00:01:21,203 --> 00:01:22,804
+Now, the top mistakes.
 
 27
-00:01:24,017 --> 00:01:28,871
-Then add experience level agreements. They tell you if people could do their work.
+00:01:22,924 --> 00:01:25,351
+They are easy to make, and easy to miss.
 
 28
-00:01:29,771 --> 00:01:31,999
-2. Give every customer one owner.
+00:01:26,251 --> 00:01:29,437
+1. Measuring the service, but not the experience.
 
 29
-00:01:32,119 --> 00:01:35,862
-One person, accountable across sales, delivery and support.
+00:01:29,557 --> 00:01:32,387
+In IT, it's called the watermelon effect.
 
 30
-00:01:36,762 --> 00:01:38,277
-3. Close the loop.
+00:01:32,507 --> 00:01:35,326
+Green on the outside. Red on the inside.
 
 31
-00:01:38,397 --> 00:01:41,591
-Ask. Fix it. Then tell the customer what changed.
+00:01:36,226 --> 00:01:37,862
+Take one support ticket.
 
 32
-00:01:42,491 --> 00:01:45,995
-Start small. Pick one customer and ask one question.
+00:01:37,982 --> 00:01:43,027
+The report says: answered in 10 minutes. Solved in 4 hours. Target met.
 
 33
-00:01:46,115 --> 00:01:47,733
-What would make your work easier?
+00:01:43,147 --> 00:01:45,661
+The customer says: "I missed my deadline."
 
 34
-00:01:47,853 --> 00:01:49,432
+00:01:46,561 --> 00:01:49,221
+2. Leaving the customer to one department.
+
+35
+00:01:49,341 --> 00:01:52,438
+They get passed from sales to delivery to support.
+
+36
+00:01:52,558 --> 00:01:54,922
+And every time, they start from zero.
+
+37
+00:01:55,822 --> 00:01:57,392
+Sales knows the goals.
+
+38
+00:01:57,512 --> 00:01:59,277
+Delivery knows the system.
+
+39
+00:01:59,397 --> 00:02:01,190
+Support knows the problems.
+
+40
+00:02:01,310 --> 00:02:03,291
+But nobody sees the whole picture.
+
+41
+00:02:04,191 --> 00:02:06,222
+3. Asking, but not acting.
+
+42
+00:02:06,342 --> 00:02:10,061
+Surveys go out. Answers come in. And nothing changes.
+
+43
+00:02:10,961 --> 00:02:13,968
+When nothing changes, customers stop answering.
+
+44
+00:02:14,088 --> 00:02:16,864
+And often, the unhappy ones go quiet first.
+
+45
+00:02:16,984 --> 00:02:20,002
+The score looks fine. But the problem is still there.
+
+46
+00:02:20,902 --> 00:02:23,211
+So, what works? 3 strategies.
+
+47
+00:02:23,331 --> 00:02:25,278
+One answer to each mistake.
+
+48
+00:02:26,178 --> 00:02:27,816
+1. Measure outcomes.
+
+49
+00:02:27,936 --> 00:02:32,008
+Keep your service level agreements. They tell you if the system was up.
+
+50
+00:02:32,128 --> 00:02:36,982
+Then add experience level agreements. They tell you if people could do their work.
+
+51
+00:02:37,882 --> 00:02:39,493
+So, change the question.
+
+52
+00:02:39,613 --> 00:02:42,276
+Don't ask: how fast did we close the ticket?
+
+53
+00:02:42,396 --> 00:02:45,185
+Ask: how soon was the customer working again?
+
+54
+00:02:45,305 --> 00:02:47,028
+And then, shorten that time.
+
+55
+00:02:47,928 --> 00:02:50,157
+2. Give every customer one owner.
+
+56
+00:02:50,277 --> 00:02:54,019
+One person, accountable across sales, delivery and support.
+
+57
+00:02:54,919 --> 00:02:57,041
+The owner brings the knowledge together.
+
+58
+00:02:57,161 --> 00:02:58,926
+They know the customer's goals.
+
+59
+00:02:59,046 --> 00:03:00,751
+They lead the regular review.
+
+60
+00:03:00,871 --> 00:03:02,779
+And they can get problems fixed.
+
+61
+00:03:02,899 --> 00:03:05,263
+So the customer always knows who to call.
+
+62
+00:03:06,163 --> 00:03:07,678
+3. Close the loop.
+
+63
+00:03:07,798 --> 00:03:10,993
+Ask. Fix it. Then tell the customer what changed.
+
+64
+00:03:11,893 --> 00:03:15,374
+For example, you said: "Password resets take too long."
+
+65
+00:03:15,494 --> 00:03:18,868
+We changed it. Now you can do it yourself, in 2 minutes.
+
+66
+00:03:18,988 --> 00:03:21,738
+That's how customers see that their answer matters.
+
+67
+00:03:22,638 --> 00:03:26,142
+Start small. Pick one customer and ask one question.
+
+68
+00:03:26,262 --> 00:03:27,880
+What would make your work easier?
+
+69
+00:03:28,000 --> 00:03:29,579
 Then act on the answer.
 

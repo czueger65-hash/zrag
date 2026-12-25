@@ -1,6 +1,6 @@
 # Customer Centricity: explainer video
 
-`customer-centricity.mp4` (1920x1080, 30 fps, 1:52) has an English female voice-over and burned-in subtitles.
+`customer-centricity.mp4` (1920x1080, 30 fps, 3:33) has an English female voice-over and burned-in subtitles.
 `customer-centricity.en.srt` holds the same subtitles as a file.
 
 | File | Purpose |
