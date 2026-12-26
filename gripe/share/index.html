@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Sobreviver à gripe</title>
+<meta name="claude:search" content="Vídeo explicativo sobre a gripe em português, com voz e legendas. Quatro capítulos: reconhecer os primeiros sinais, agir cedo, aliviar os sintomas e não recair, além dos sinais de emergência. Texto branco sobre preto, com um rosto amarelo como personagem.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#f5f4f0;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 16px 48px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+p{margin:0 0 22px;color:#b9b8b4;max-width:68ch}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #333;border-radius:10px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px;margin:28px 0}
+h2{margin:0 0 4px;font-size:inherit}
+button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;cursor:pointer}
+h2 button{font-size:24px;font-weight:700}
+button:hover{background:#1c1c1c}button:focus-visible{outline:3px solid #ffc629}button[aria-current]{background:#ffc629;color:#000}
+time{font-size:14px;font-weight:400;color:#b9b8b4;font-variant-numeric:tabular-nums}button[aria-current] time{color:#000}
+h3{font-size:18px;margin:0 0 6px;padding-top:20px;border-top:1px solid #333}ul{margin:0;padding-left:20px;color:#b9b8b4;font-size:15px}li{margin:4px 0}a{color:#f5f4f0}
+</style></head><body><main>
+<h1>Sobreviver à gripe</h1>
+<p>Primeiros sinais, o que fazer no começo, como aliviar e como não recair. Vídeo de 3:23, com voz e legendas. Informação geral, não substitui uma consulta médica.</p>
+<video id="v" src="gripe.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<nav aria-label="Capítulos" id="n"></nav>
+<h3>Fontes</h3>
+<ul>
+<li>Sintomas, gripe ou resfriado, sinais de emergência: <a href="https://www.cdc.gov/flu/signs-symptoms/index.html">CDC, Signs and Symptoms of Flu</a></li>
+<li>Duração dos sintomas: <a href="https://www.cdc.gov/flu/hcp/clinical-signs/index.html">CDC, Clinical Signs and Symptoms of Influenza</a></li>
+<li>Antiviral nas primeiras 48 horas e grupos de risco: <a href="https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html">CDC, Influenza Antiviral Medications</a></li>
+<li>Paracetamol em antigripais e risco de superdosagem: <a href="https://www.msdmanuals.com/pt-br/casa/les%C3%B5es-e-envenenamentos/envenenamento/intoxica%C3%A7%C3%A3o-por-paracetamol">Manual MSD, Intoxicação por paracetamol</a></li>
+<li>Remédios a evitar na suspeita de dengue: <a href="https://www.cnnbrasil.com.br/nacional/caso-suspeito-de-dengue-saiba-qual-remedio-deve-ser-evitado/">CNN Brasil</a></li>
+<li>Mel para a tosse: <a href="https://www.cochrane.org/evidence/CD007094/honey-acute-cough-children">Cochrane, 2018</a> (estudos com crianças a partir de 1 ano)</li>
+<li>Volta à rotina após 24 horas sem febre: <a href="https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html">CDC, Preventing Spread of Respiratory Viruses</a></li>
+<li>Maior transmissão nos primeiros 3 dias: <a href="https://archive.cdc.gov/www_cdc_gov/flu/about/keyfacts.htm">CDC, Key Facts About Influenza</a></li>
+<li>Vacina, 40 a 60%: <a href="https://www.cdc.gov/flu/vaccines-work/vaccineeffect.htm">CDC, How Well Do Flu Vaccines Work?</a> O valor muda a cada temporada.</li>
+<li>Sono e resfriado, 39% contra 18%: <a href="https://www.ucsf.edu/news/2015/08/131411/short-sleepers-are-four-times-more-likely-catch-cold">Prather et al., Sleep, 2015</a></li>
+</ul></main>
+<script>{
+const K=[['Reconhecer','cardR',['De repente ou aos poucos','s1'],['O que você sente','s2'],['Gripe, covid ou dengue?','x1']],['Agir cedo','cardA',['As primeiras 48 horas','h1'],['Quem deve ligar logo','h2'],['Pare tudo','h3'],['Antibiótico contra gripe','h4']],['Aliviar','cardL',['Febre e dor','r1'],['Garganta, tosse, nariz','r2'],['Quanto tempo dura','r3'],['Sinais de emergência','alarm']],['Não recair','cardN',['Degrau por degrau','n1'],['Não passe adiante','n2'],['Vacina, todo ano','n3'],['Dormir bem protege','n4']]];
+const Z={"hook": 0.0, "title": 6.08, "cardR": 13.181, "s1": 15.694, "s2": 21.212, "x1": 33.769, "cardA": 41.428, "h1": 44.012, "h2": 56.5, "h3": 67.687, "h4": 80.936, "cardL": 87.462, "r1": 89.918, "r2": 107.5, "r3": 120.005, "alarm": 127.565, "cardN": 141.01, "n1": 143.465, "n2": 155.995, "n3": 166.823, "n4": 183.407, "outro": 193.591};
+const b=(n,i)=>`<button data-t="${Z[i]+.05}"><span>${n}</span><time>${Math.floor(Z[i]/60)}:${String(Math.floor(Z[i]%60)).padStart(2,'0')}</time></button>`;
+document.getElementById('n').innerHTML=K.map(([n,i,...p])=>`<section><h2>${b(n,i)}</h2>${p.map(q=>b(...q)).join('')}</section>`).join('');
+const v=document.getElementById('v'),B=[...document.querySelectorAll('button')];
+for(const x of B)x.addEventListener('click',()=>{v.currentTime=+x.dataset.t;v.play().catch(()=>{});v.scrollIntoView({block:'nearest'})});
+v.addEventListener('timeupdate',()=>{const c=B.filter(x=>+x.dataset.t<=v.currentTime+.05).pop();for(const x of B)x===c?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')});
+}</script></body></html>

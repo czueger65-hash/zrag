@@ -1,0 +1,200 @@
+1
+00:00:00,550 --> 00:00:02,777
+Ontem ainda estava tudo bem.
+
+2
+00:00:02,897 --> 00:00:05,730
+Hoje, parece que um caminhão passou por cima.
+
+3
+00:00:06,630 --> 00:00:08,780
+Assim se sobrevive a uma gripe.
+
+4
+00:00:08,900 --> 00:00:12,831
+Em quatro passos: reconhecer, agir cedo, aliviar e não recair.
+
+5
+00:00:13,731 --> 00:00:15,344
+Primeiro: reconhecer.
+
+6
+00:00:16,244 --> 00:00:18,229
+O resfriado chega aos poucos.
+
+7
+00:00:18,349 --> 00:00:20,862
+A gripe costuma derrubar de repente.
+
+8
+00:00:21,762 --> 00:00:27,944
+Os primeiros sinais são febre ou calafrios, dor no corpo, dor de cabeça e um cansaço muito forte.
+
+9
+00:00:28,064 --> 00:00:30,892
+Também aparecem tosse e dor de garganta.
+
+10
+00:00:31,012 --> 00:00:33,419
+Atenção: nem todo mundo tem febre.
+
+11
+00:00:34,319 --> 00:00:37,656
+Covid e dengue podem começar de um jeito parecido.
+
+12
+00:00:37,776 --> 00:00:41,078
+Na dúvida, faça um teste ou procure atendimento.
+
+13
+00:00:41,978 --> 00:00:43,662
+Segundo: agir cedo.
+
+14
+00:00:44,562 --> 00:00:48,462
+As primeiras 48 horas são as mais importantes.
+
+15
+00:00:48,582 --> 00:00:51,406
+É quando o remédio antiviral funciona melhor.
+
+16
+00:00:51,526 --> 00:00:56,150
+Ele pode encurtar a doença em cerca de um dia. Quem receita é o médico.
+
+17
+00:00:57,050 --> 00:01:03,808
+Idosos, gestantes, crianças pequenas e pessoas com asma, diabetes ou doença do coração correm mais risco.
+
+18
+00:01:03,928 --> 00:01:07,337
+Nesses casos, fale com um médico já no primeiro dia.
+
+19
+00:01:08,237 --> 00:01:10,833
+Para todos vale: no primeiro dia, pare.
+
+20
+00:01:10,953 --> 00:01:16,502
+Cancele o trabalho e o treino. Beba aos poucos, o dia todo. E durma o máximo que puder.
+
+21
+00:01:16,622 --> 00:01:20,586
+Isso não corta a gripe na hora. Mas ajuda o corpo a se defender.
+
+22
+00:01:21,486 --> 00:01:22,986
+E o antibiótico?
+
+23
+00:01:23,106 --> 00:01:27,112
+Ele age contra bactérias. Contra o vírus da gripe, não faz efeito.
+
+24
+00:01:28,012 --> 00:01:29,568
+Terceiro: aliviar.
+
+25
+00:01:30,468 --> 00:01:34,072
+Contra febre e dor, ajudam remédios como o paracetamol.
+
+26
+00:01:34,192 --> 00:01:39,693
+Siga a dose da bula. E confira a composição: muitos antigripais já contêm paracetamol.
+
+27
+00:01:39,813 --> 00:01:43,216
+Crianças e adolescentes não devem tomar aspirina.
+
+28
+00:01:43,336 --> 00:01:47,150
+E se houver suspeita de dengue, evite também o ibuprofeno.
+
+29
+00:01:48,050 --> 00:01:51,295
+Para a garganta e a tosse, bebidas mornas fazem bem.
+
+30
+00:01:51,415 --> 00:01:56,555
+Uma colher de mel pode acalmar a tosse. Mas nunca dê mel a bebês com menos de um ano.
+
+31
+00:01:56,675 --> 00:01:59,655
+Para o nariz entupido, use soro fisiológico.
+
+32
+00:02:00,555 --> 00:02:03,558
+O pior costuma passar em 3 a 7 dias.
+
+33
+00:02:03,678 --> 00:02:07,215
+A tosse e o cansaço podem durar mais de duas semanas.
+
+34
+00:02:08,115 --> 00:02:10,394
+Alguns sinais são de emergência.
+
+35
+00:02:10,514 --> 00:02:13,965
+Falta de ar. Dor no peito. Confusão. Quase não urinar.
+
+36
+00:02:14,085 --> 00:02:17,366
+Ou uma febre que melhora, e depois volta mais forte.
+
+37
+00:02:17,486 --> 00:02:20,660
+Nesses casos, não espere. Procure o pronto-socorro.
+
+38
+00:02:21,560 --> 00:02:23,115
+Quarto: não recair.
+
+39
+00:02:24,015 --> 00:02:29,877
+Volte à rotina só depois de 24 horas sem febre, e sem remédio para baixar a febre.
+
+40
+00:02:29,997 --> 00:02:35,645
+Depois, suba degrau por degrau. Primeiro caminhar. Depois trabalhar. O treino fica por último.
+
+41
+00:02:36,545 --> 00:02:39,011
+Proteja também quem mora com você.
+
+42
+00:02:39,131 --> 00:02:42,369
+Você transmite mais nos primeiros 3 dias.
+
+43
+00:02:42,489 --> 00:02:46,473
+Lave as mãos, abra as janelas e use máscara perto dos outros.
+
+44
+00:02:47,373 --> 00:02:51,671
+Contra a próxima gripe, a melhor proteção é a vacina, todos os anos.
+
+45
+00:02:51,791 --> 00:02:58,227
+Quando ela combina bem com os vírus da temporada, o risco de adoecer cai de 40 a 60 por cento.
+
+46
+00:02:58,347 --> 00:03:03,057
+E vale também para quem já teve gripe, porque circulam vírus diferentes.
+
+47
+00:03:03,957 --> 00:03:07,024
+E durma bem, também quando estiver com saúde.
+
+48
+00:03:07,144 --> 00:03:13,241
+Num estudo com o vírus do resfriado, quem dormia 6 horas ou menos adoeceu com o dobro da frequência.
+
+49
+00:03:14,141 --> 00:03:16,951
+Reconhecer. Agir cedo. Aliviar. Não recair.
+
+50
+00:03:17,071 --> 00:03:19,737
+E agora, já para a cama. Boa recuperação!
+
